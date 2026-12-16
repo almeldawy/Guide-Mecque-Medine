@@ -1,6 +1,6 @@
 /* Service worker : application disponible hors connexion, tuiles de carte consultées gardées en cache */
-const V = "mm-guide-v7";
-const COEUR = ["./", "index.html", "app.css", "app.js", "manifest.json", "data/mecque.js", "data/medine.js", "data/extras.js", "data/rites.js", "data/plus.js", "data/preparatifs.js", "data/restaurants.js", "prieres.js", "fonds/fond-mecque.json", "fonds/fond-medine.json",
+const V = "mm-guide-v8";
+const COEUR = ["./", "index.html", "app.css", "app.js", "manifest.json", "data/mecque.js", "data/medine.js", "data/extras.js", "data/rites.js", "data/plus.js", "data/preparatifs.js", "data/restaurants.js", "prieres.js", "pub.js", "fonds/fond-mecque.json", "fonds/fond-medine.json",
   "lib/leaflet.js", "lib/leaflet.css", "lib/images/layers.png", "lib/images/layers-2x.png", "icons/icon-192.png", "icons/icon-512.png",
   "fonts/figtree-latin-400-normal.woff2", "fonts/figtree-latin-600-normal.woff2", "fonts/figtree-latin-700-normal.woff2",
   "fonts/figtree-latin-ext-400-normal.woff2", "fonts/figtree-latin-ext-600-normal.woff2", "fonts/figtree-latin-ext-700-normal.woff2",
@@ -21,6 +21,8 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
+  /* Publicité : toujours lue sur le réseau (pub.js garde lui-même la dernière version) */
+  if (u.origin === location.origin && /\/(pub\.json|pubs\/)/.test(u.pathname)) return;
   if (u.origin === location.origin) {
     e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(m => m || fetch(e.request).then(r => { const cl = r.clone(); caches.open(V).then(c => c.put(e.request, cl)); return r; }).catch(() => caches.match("index.html"))));
   }

@@ -1,0 +1,19 @@
+{
+  "active": false,
+  "frequence": "jour",
+  "pubs": [
+    {
+      "id": "exemple-1",
+      "active": true,
+      "image": "pubs/exemple.jpg",
+      "titre": "Titre de l'annonce",
+      "texte": "Une ou deux phrases de présentation.",
+      "action": "En savoir plus",
+      "lien": "https://almeldawy.github.io/",
+      "duree": 5,
+      "passer_apres": 2,
+      "debut": "2027-01-01",
+      "fin": "2027-12-31"
+    }
+  ]
+}

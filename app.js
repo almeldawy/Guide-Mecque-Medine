@@ -439,6 +439,8 @@ async function verifierMaj(force) {
 }
 function proposerMaj(n, date) {
   if ($("#maj")) return;
+  /* une annonce d'ouverture est affichée : proposer la mise à jour juste après */
+  if (window.PUB_OUVERTE) { window.addEventListener("pub-fermee", () => proposerMaj(n, date), { once: true }); return; }
   const d = date ? new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
   document.body.insertAdjacentHTML("beforeend", `<div class="ov on maj-fond" id="maj" role="dialog" aria-modal="true" aria-labelledby="maj-t">
     <div class="maj-boite"><h3 id="maj-t">Mise à jour disponible</h3>

@@ -6,7 +6,7 @@ name: Construire et tester l'APK
 on:
   push:
     branches-ignore: [resultats-test]
-    paths-ignore: ['README.md', 'outils/**', '.github/workflows/osm.yml']
+    paths-ignore: ['README.md', 'outils/**', '.github/workflows/osm.yml', 'pub.json', 'pubs/**']
   workflow_dispatch:
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
       - name: Copier le site dans l'application
         run: |
           mkdir -p www
-          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='apk' --exclude='README.md' ../ www/
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='apk' --exclude='README.md' --exclude='pub.json' --exclude='pubs' --exclude='outils' ../ www/
           ls -R www | head -80
           test -f www/index.html && test -f www/data/mecque.js && test -f www/lib/leaflet.js
           # numéro de version inscrit dans l'application, pour qu'elle détecte les mises à jour publiées
