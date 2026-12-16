@@ -61,7 +61,10 @@ for z, (la, lo) in (HARAM.items() if PARTIE in ("tout", "restos") else []):
                   "addr": " ".join(x for x in [t.get("addr:housenumber"), t.get("addr:street")] if x) or None,
                   "level": t.get("level"), "website": t.get("website") or t.get("contact:website"), "phone": t.get("phone") or t.get("contact:phone")})
     restos[z] = L; print(z, len(L), "restaurants", flush=True); time.sleep(5)
-if restos: json.dump(restos, open(f"{OUT}/restaurants.json", "w"), ensure_ascii=False)
+anc = json.load(open(f"{OUT}/restaurants.json")) if os.path.exists(f"{OUT}/restaurants.json") else {}
+for k, v in restos.items():
+    if v: anc[k] = v
+if anc: json.dump(anc, open(f"{OUT}/restaurants.json", "w"), ensure_ascii=False)
 
 # 3. fond de carte vectoriel
 def simplif(pts, tol):

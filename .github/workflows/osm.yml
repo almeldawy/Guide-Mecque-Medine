@@ -4,6 +4,10 @@ name: Données OpenStreetMap
 # et les enregistre dans la branche « donnees-osm » (sans toucher au site).
 on:
   workflow_dispatch:
+    inputs:
+      partie:
+        description: "restos, fond, lieux ou tout"
+        default: "tout"
 
 permissions:
   contents: write
@@ -14,23 +18,28 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
+      - name: Reprendre les données existantes
+        run: git clone -q --depth 1 -b donnees-osm "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/osm || mkdir -p /tmp/osm
       - name: Restaurants
+        if: inputs.partie == 'tout' || inputs.partie == 'restos'
         run: python3 outils/osm.py /tmp/osm restos
         timeout-minutes: 30
         continue-on-error: true
       - name: Fond de carte
+        if: inputs.partie == 'tout' || inputs.partie == 'fond'
         run: python3 outils/osm.py /tmp/osm fond
         timeout-minutes: 40
         continue-on-error: true
       - name: Lieux nommés
+        if: inputs.partie == 'tout' || inputs.partie == 'lieux'
         run: python3 outils/osm.py /tmp/osm lieux
-        timeout-minutes: 40
+        timeout-minutes: 60
         continue-on-error: true
       - name: Enregistrer dans la branche « donnees-osm »
         if: always()
         run: |
-          mkdir -p /tmp/osm && cd /tmp/osm && touch .ok && ls -la
-          git init -q -b donnees-osm
+          cd /tmp/osm && ls -la
+          [ -d .git ] || { git init -q -b donnees-osm; git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"; }
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add -A && git commit -qm "Données OpenStreetMap du $(date -u '+%d/%m/%Y %H:%M')"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" donnees-osm
+          git add -A && git commit -qm "Données OpenStreetMap du $(date -u '+%d/%m/%Y %H:%M')" || true
+          git push -q origin HEAD:donnees-osm
