@@ -26,6 +26,7 @@ ui "window.APP_VERSION" | grep -qE "^[0-9]+$"; res "Numéro de version inscrit (
 ui "window.verifierMaj && (window.APP_VERSION = 1, localStorage.removeItem('mm-maj-ignoree'), verifierMaj(true), 'lancé')" >/dev/null; sleep 8; shot 1b-mise-a-jour
 ui "!!document.querySelector('#maj')" | grep -q true; res "Mise à jour : la fenêtre de proposition s'affiche (connexion à GitHub)" $?
 ui "document.querySelector('#maj') && document.querySelector('#maj').remove(); 'ok'" >/dev/null
+ui "document.querySelector('#btn-srch').getBoundingClientRect().right <= innerWidth && document.querySelector('#btn-regl').getBoundingClientRect().right <= innerWidth" | grep -q true; res "En-tête : boutons Réglages et Recherche visibles en entier" $?
 aller reglages
 ui "document.querySelector('#r-theme [data-v=dark]').click(); document.documentElement.dataset.theme" | grep -q dark; res "Réglages : thème sombre appliqué" $?
 shot 1c-reglages-sombre
