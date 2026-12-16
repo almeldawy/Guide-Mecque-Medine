@@ -36,6 +36,8 @@ ui "document.querySelectorAll('.leaflet-marker-icon').length" | grep -qE "^[1-9]
 ui "document.querySelectorAll('.leaflet-tile-loaded').length" | tee $OUT/tuiles.txt; grep -qE "^[1-9][0-9]*$" $OUT/tuiles.txt; res "Carte : fond de carte chargé (internet)" $?
 aller lieu-kaaba; shot 3-fiche-kaaba
 ui "document.querySelectorAll('#v-fiche .bloc-ar').length" | grep -qE "^[1-9]$"; res "Fiche : textes arabes en blocs séparés" $?
+ui "(document.querySelector('#v-fiche figure.photo img')||{}).naturalWidth || 0" | grep -qE "^[1-9][0-9]+$"; res "Fiche : photo affichée (hors connexion, depuis l'APK)" $?
+ui "document.querySelector('#v-fiche figure.photo figcaption').textContent" | grep -q "Wikimedia Commons"; res "Fiche : auteur et licence de la photo indiqués" $?
 aller parcours-ziyara; shot 4-parcours
 ui "document.querySelectorAll('.etapes li').length" | grep -q "^6$"; res "Parcours : étapes affichées" $?
 aller guide-chrono; shot 5-chronologie

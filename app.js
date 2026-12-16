@@ -12,6 +12,19 @@ const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } c
 let favs = new Set(lire("mm-favs", [])), vus = new Set(lire("mm-vus", []));
 const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 1800); };
 
+/* ---------- photos (Wikimedia Commons, gardées hors connexion) ---------- */
+const PH = window.PHOTOS || {};
+function credit(p) {
+  const aut = esc(p.auteur || "Auteur inconnu");
+  const lic = p.licence_url ? `<a href="${esc(p.licence_url)}" target="_blank" rel="noopener">${esc(p.licence)}</a>` : esc(p.licence);
+  return `Photo : ${aut} — ${lic} — <a href="${esc(p.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>`;
+}
+function figurePhoto(l) {
+  const p = PH[l.id]; if (!p) return "";
+  return `<figure class="photo"><img src="photos/${l.id}.webp" alt="${esc(p.legende || l.nom)}" loading="lazy" decoding="async" width="${p.w || 900}" height="${p.h || 600}">
+    <figcaption>${p.legende ? esc(p.legende) + " · " : ""}${credit(p)}</figcaption></figure>`;
+}
+
 /* ---------- outils ---------- */
 function dist(a, b, c, d) {
   const R = 6371, r = x => x * Math.PI / 180, dl = r(c - a), dg = r(d - b);
@@ -38,7 +51,7 @@ const ic = {
 /* ---------- cartes de lieux ---------- */
 function carteLieu(l) {
   return `<a class="carte-l" href="#lieu-${l.id}">
-    <div class="bandeau" style="background:${grad(l.cat)}"><small>${esc(C[l.cat].nom)}</small><span dir="rtl" class="ar">${esc(l.ar)}</span></div>
+    <div class="bandeau${PH[l.id] ? " a-photo" : ""}" style="background:${grad(l.cat)}">${PH[l.id] ? `<img src="photos/p/${l.id}.webp" alt="" loading="lazy" decoding="async">` : ""}<small>${esc(C[l.cat].nom)}</small><span dir="rtl" class="ar">${esc(l.ar)}</span></div>
     <div class="corps"><h3>${esc(l.nom)}</h3><p>${esc(l.resume)}</p>
     <div class="meta"><span>${esc(V[l.ville].nom)}</span>${distHaram(l) ? `<span><b>${esc(distHaram(l))}</b></span>` : ""}${favs.has(l.id) ? '<span class="fav-on">♥ Enregistré</span>' : ""}${vus.has(l.id) ? "<span>✓ Visité</span>" : ""}</div></div></a>`;
 }
@@ -201,6 +214,7 @@ function fiche(id) {
     </div>
     <div class="fiche">
       <article>
+        ${figurePhoto(l)}
         <p class="resume">${esc(l.resume)}</p>
         <section class="histoire"><h3>Histoire</h3>${l.histoire.map(p => `<p>${esc(p)}</p>`).join("")}</section>
         ${(l.textes || []).length ? `<section><h3>Dans les textes</h3>${l.textes.map(t => `<div class="texte">
@@ -481,6 +495,9 @@ function reglages() {
   $("#r-version").textContent = v ? "Version installée : 1." + v + "." : "Vous utilisez la version web : elle se met à jour toute seule. L’application Android se télécharge depuis la page d’accueil des livres (APK Store).";
   $("#r-maj-zone").hidden = !v;
   $("#r-maj-etat").textContent = "";
+  const ids = Object.keys(PH);
+  $("#r-credits").innerHTML = ids.length ? `<p class="regl-aide">${ids.length} photos libres de droits, issues de Wikimedia Commons, redimensionnées pour l’application et gardées sur l’appareil pour l’affichage hors connexion.</p>
+    <details><summary>Voir la liste des auteurs et des licences</summary><ul class="credits">${ids.map(i => parId[i] ? `<li><b>${esc(parId[i].nom)}</b> — ${credit(PH[i])}</li>` : "").join("")}</ul></details>` : "";
 }
 $("#r-maj").onclick = async () => {
   const b = $("#r-maj"), e = $("#r-maj-etat");

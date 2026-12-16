@@ -317,3 +317,15 @@ ul.coche input:checked+span{color:var(--mut);text-decoration:line-through}
 .top .logo b,.top .logo small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:380px){.top{gap:8px;padding-left:12px;padding-right:12px}.top .logo svg{width:32px;height:32px}.top .logo b{font-size:16px}.top .logo small{font-size:11px}.srch{width:40px;height:40px}#btn-regl+.srch{margin-inline-start:6px}}
 .seg .seg-lien{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px;color:inherit;text-decoration:none}
+/* photos */
+.carte-l .bandeau{overflow:hidden}
+.carte-l .bandeau.a-photo{height:132px}
+.carte-l .bandeau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.carte-l .bandeau.a-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.05) 70%);z-index:1}
+.carte-l .bandeau>small,.carte-l .bandeau>.ar{position:relative;z-index:2}
+figure.photo{margin:18px 0 20px;border-radius:var(--r);overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+figure.photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
+figure.photo figcaption{font-size:12.5px;line-height:1.45;color:var(--mut);padding:8px 12px}
+figure.photo figcaption a,.credits a{color:var(--mut)}
+.credits{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--mut);line-height:1.5}
+.credits li{margin-bottom:6px}
