@@ -38,7 +38,7 @@ const ic = {
 /* ---------- cartes de lieux ---------- */
 function carteLieu(l) {
   return `<a class="carte-l" href="#lieu-${l.id}">
-    <div class="bandeau" style="background:${grad(l.cat)}"><small>${esc(C[l.cat].nom)}</small><span class="ar">${esc(l.ar)}</span></div>
+    <div class="bandeau" style="background:${grad(l.cat)}"><small>${esc(C[l.cat].nom)}</small><span dir="rtl" class="ar">${esc(l.ar)}</span></div>
     <div class="corps"><h3>${esc(l.nom)}</h3><p>${esc(l.resume)}</p>
     <div class="meta"><span>${esc(V[l.ville].nom)}</span>${distHaram(l) ? `<span><b>${esc(distHaram(l))}</b></span>` : ""}${favs.has(l.id) ? '<span class="fav-on">♥ Enregistré</span>' : ""}${vus.has(l.id) ? "<span>✓ Visité</span>" : ""}</div></div></a>`;
 }
@@ -95,7 +95,7 @@ function icone(l, sel) {
     html: `<div class="pin${sel ? " sel" : ""}" style="background:${C[l.cat].coul}"><b>${initiale(l.cat)}</b></div>` });
 }
 function popup(l) {
-  return `<h4>${esc(l.nom)}</h4><div class="ar">${esc(l.ar)}</div><p>${esc(l.resume.length > 150 ? l.resume.slice(0, 147) + "…" : l.resume)}</p><a class="btn" href="#lieu-${l.id}">Lire la fiche</a>`;
+  return `<h4>${esc(l.nom)}</h4><div dir="rtl" class="ar">${esc(l.ar)}</div><p>${esc(l.resume.length > 150 ? l.resume.slice(0, 147) + "…" : l.resume)}</p><a class="btn" href="#lieu-${l.id}">Lire la fiche</a>`;
 }
 /* fond de carte vectoriel embarqué (OpenStreetMap), utilisable sans connexion */
 const STYLE_HL = { r1: [5.5, "#e9a53f"], r2: [4.5, "#f3c66a"], r3: [3.6, "#ffffff"], r4: [3, "#ffffff"], r5: [2.2, "#ffffff"], r6: [1.2, "#fbfaf6"], fer: [2, "#8b8b8b"], eau: [2, "#9ccbe8"] };
@@ -124,7 +124,7 @@ const iconeResto = sel => L_.divIcon({ className: "", iconSize: [24, 24], iconAn
 function initRestos() {
   if (restoCouche) return;
   restoCouche = L_.layerGroup();
-  (window.RESTOS || []).forEach(r => { r.m = L_.marker([r.lat, r.lng], { icon: iconeResto(), title: r.nom }).bindPopup(`<h4>${esc(r.nom)}</h4>${r.ar && r.ar !== r.nom ? `<div class="ar">${esc(r.ar)}</div>` : ""}<p>${esc({ restaurant: "Restaurant", fast_food: "Restauration rapide", cafe: "Café" }[r.type] || "")}${r.cuisine ? " · " + esc(r.cuisine) : ""}${r.horaires ? "<br>" + esc(r.horaires) : ""}</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}" target="_blank" rel="noopener">Itinéraire</a>`, { maxWidth: 240 }).addTo(restoCouche); });
+  (window.RESTOS || []).forEach(r => { r.m = L_.marker([r.lat, r.lng], { icon: iconeResto(), title: r.nom }).bindPopup(`<h4>${esc(r.nom)}</h4>${r.ar && r.ar !== r.nom ? `<div dir="rtl" class="ar">${esc(r.ar)}</div>` : ""}<p>${esc({ restaurant: "Restaurant", fast_food: "Restauration rapide", cafe: "Café" }[r.type] || "")}${r.cuisine ? " · " + esc(r.cuisine) : ""}${r.horaires ? "<br>" + esc(r.horaires) : ""}</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}" target="_blank" rel="noopener">Itinéraire</a>`, { maxWidth: 240 }).addTo(restoCouche); });
 }
 function voirResto(id) {
   const r = (window.RESTOS || []).find(x => x.id === id); if (!r) return;
@@ -188,7 +188,7 @@ function fiche(id) {
   $("#v-fiche").innerHTML = `
   <div class="fiche-tete" style="background:${grad(l.cat)}"><div class="wrap">
     <a class="ret" href="#lieux-${l.ville}">← ${esc(V[l.ville].nom)}</a>
-    <h1>${esc(l.nom)}</h1><div class="ar">${esc(l.ar)}</div>${l.translit && sans(l.translit) !== sans(l.nom) ? `<div class="tl">${esc(l.translit)}</div>` : ""}
+    <h1>${esc(l.nom)}</h1><div dir="rtl" class="ar">${esc(l.ar)}</div>${l.translit && sans(l.translit) !== sans(l.nom) ? `<div class="tl">${esc(l.translit)}</div>` : ""}
     <div class="tags"><span>${esc(C[l.cat].nom)}</span>${distHaram(l) ? `<span>${esc(distHaram(l))}</span>` : ""}${l.epoque && l.epoque !== "—" ? `<span>${esc(l.epoque)}</span>` : ""}</div>
   </div></div>
   <div class="wrap">
@@ -305,7 +305,7 @@ function prieresVue() {
     if (auj) proch = NOMS_P.filter(n => n[0] !== "lever").find(n => t[n[0]] > now.min);
     const reste = proch ? Math.round(t[proch[0]] - now.min) : 0;
     return `<div class="p-ville"><header><h3>${P.VILLES_P[v].nom}</h3>${proch ? `<span>${esc(proch[1])} dans ${reste >= 60 ? Math.floor(reste / 60) + " h " : ""}${reste % 60} min</span>` : ""}</header>
-      <ul>${NOMS_P.map(([k, f, a]) => `<li class="${proch && proch[0] === k ? "proch" : ""}${k === "lever" ? " lev" : ""}"><span>${f} <i class="ar">${a}</i></span><b>${P.hm(t[k])}</b>${decal ? `<small>${P.hm(t[k] + decal)} chez vous</small>` : ""}</li>`).join("")}</ul></div>`;
+      <ul>${NOMS_P.map(([k, f, a]) => `<li class="${proch && proch[0] === k ? "proch" : ""}${k === "lever" ? " lev" : ""}"><span>${f} <i dir="rtl" class="ar">${a}</i></span><b>${P.hm(t[k])}</b>${decal ? `<small>${P.hm(t[k] + decal)} chez vous</small>` : ""}</li>`).join("")}</ul></div>`;
   };
   const sem = [...Array(7)].map((_, i) => { const x = new Date(d); x.setDate(x.getDate() + i); return x; });
   $("#g-prieres").innerHTML = `<div class="p-tete"><div><h3 class="r-t">Horaires des prières</h3>
@@ -348,7 +348,7 @@ function restosVue(v) {
   $("#g-restos").innerHTML = `<h3 class="r-t">Où manger ?</h3><p class="r-s">Restaurants, restauration rapide et cafés autour des deux mosquées, triés par distance.</p>
     <div class="outils" style="margin-top:0"><div class="seg" id="rs-ville"><button data-v="mecque" aria-pressed="${rVille === "mecque"}">La Mecque</button><button data-v="medine" aria-pressed="${rVille === "medine"}">Médine</button></div>
     <div class="chips" id="rs-type"><button class="chip" data-t="" aria-pressed="${!rType}">Tout</button>${Object.entries(TY).map(([k, n]) => `<button class="chip" data-t="${k}" aria-pressed="${rType === k}">${n}</button>`).join("")}</div></div>
-    <div class="resto-liste">${R.map(r => `<a class="resto" href="#" data-id="${esc(r.id)}"><div><b>${esc(r.nom)}</b>${r.ar && r.ar !== r.nom ? ` <span class="ar">${esc(r.ar)}</span>` : ""}<small>${esc(TY[r.type] || "")}${r.cuisine ? " · " + esc(r.cuisine) : ""}${r.horaires ? " · " + esc(r.horaires) : ""}</small></div><span class="km">${fmtKm(r.d)}</span></a>`).join("") || `<div class="vide">Aucun établissement.</div>`}</div>
+    <div class="resto-liste">${R.map(r => `<a class="resto" href="#" data-id="${esc(r.id)}"><div><b>${esc(r.nom)}</b>${r.ar && r.ar !== r.nom ? ` <span dir="rtl" class="ar">${esc(r.ar)}</span>` : ""}<small>${esc(TY[r.type] || "")}${r.cuisine ? " · " + esc(r.cuisine) : ""}${r.horaires ? " · " + esc(r.horaires) : ""}</small></div><span class="km">${fmtKm(r.d)}</span></a>`).join("") || `<div class="vide">Aucun établissement.</div>`}</div>
     <div class="r-note">Données issues d’OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), relevées en ${esc(window.RESTOS_DATE || "décembre 2026")}. Les établissements ouvrent et ferment souvent : vérifiez sur place. Toute la nourriture vendue dans le pays est halal ; aux heures de prière, les commerces ferment temporairement.</div>`;
   $("#rs-ville").onclick = e => { const b = e.target.closest("button"); if (b) { rVille = b.dataset.v; restosVue(); } };
   $("#rs-type").onclick = e => { const b = e.target.closest("button"); if (b) { rType = b.dataset.t; restosVue(); } };
@@ -369,7 +369,7 @@ function guide(t) {
   if (t === "rites") { rites(sous); const p = document.querySelector('.r-tabs [aria-pressed="true"]'); if (p) p.parentNode.scrollLeft = p.offsetLeft - 16; }
   if (t === "chrono") $("#chrono").innerHTML = window.CHRONO.map(e => `<li><div class="an">${esc(e.an)}<small>${esc(e.h)}</small></div><a href="#lieu-${e.lieu}">${esc(e.t)}<span>${esc(parId[e.lieu].nom)} →</span></a></li>`).join("");
   if (t === "pratique") $("#g-pratique").innerHTML = window.PRATIQUE.map((s, i) => `<details class="acc"${i ? "" : " open"}><summary>${esc(s.titre)}</summary><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`).join("");
-  if (t === "lexique") $("#lex").innerHTML = window.LEXIQUE.map(([f, a, d]) => `<tr><td>${esc(f)}</td><td class="ar" lang="ar">${esc(a)}</td><td>${esc(d)}</td></tr>`).join("");
+  if (t === "lexique") $("#lex").innerHTML = window.LEXIQUE.map(([f, a, d]) => `<tr><td>${esc(f)}</td><td dir="rtl" class="ar" lang="ar">${esc(a)}</td><td>${esc(d)}</td></tr>`).join("");
   if (t === "favoris") {
     const f = L.filter(l => favs.has(l.id)), nv = L.filter(l => vus.has(l.id)).length;
     $("#g-favoris").innerHTML = `<div class="bloc" style="margin-bottom:18px"><h4>Votre progression</h4><p style="margin:0">${nv} lieu${nv > 1 ? "x" : ""} visité${nv > 1 ? "s" : ""} sur ${L.length}.</p><div style="height:10px;background:var(--bg2);border-radius:5px;margin-top:10px;overflow:hidden"><div style="height:100%;width:${(nv / L.length * 100).toFixed(1)}%;background:var(--vert)"></div></div></div>
@@ -382,7 +382,7 @@ $("#g-tabs").onclick = e => { const b = e.target.closest("button"); if (b) locat
 function ovRech() {
   const q = $("#q-ov").value.trim();
   const r = q ? L.filter(l => correspond(l, q)).slice(0, 30) : L.slice(0, 12);
-  $("#ov-res").innerHTML = r.length ? r.map(l => `<a href="#lieu-${l.id}">${esc(l.nom)} <span class="ar" style="font-size:17px">${esc(l.ar)}</span><small>${esc(V[l.ville].nom)} · ${esc(C[l.cat].nom)}</small></a>`).join("") : `<div class="vide">Aucun résultat.</div>`;
+  $("#ov-res").innerHTML = r.length ? r.map(l => `<a href="#lieu-${l.id}">${esc(l.nom)} <span dir="rtl" class="ar" style="font-size:17px">${esc(l.ar)}</span><small>${esc(V[l.ville].nom)} · ${esc(C[l.cat].nom)}</small></a>`).join("") : `<div class="vide">Aucun résultat.</div>`;
 }
 $("#btn-srch").onclick = () => { $("#ov").classList.add("on"); ovRech(); setTimeout(() => $("#q-ov").focus(), 50); };
 $("#ov-x").onclick = () => $("#ov").classList.remove("on");
