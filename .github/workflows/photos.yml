@@ -8,6 +8,9 @@ on:
       lieux:
         description: "identifiants séparés par des virgules (vide = tous)"
         default: ""
+      mode:
+        description: "recherche (Commons) ou wiki (images des articles Wikipédia)"
+        default: "recherche"
 
 permissions:
   contents: write
@@ -21,10 +24,10 @@ jobs:
       - name: Reprendre les candidates existantes
         run: git clone -q --depth 1 -b photos-candidats "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/ph || (mkdir -p /tmp/ph && cd /tmp/ph && git init -q -b photos-candidats && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
       - name: Chercher les photos
-        run: python3 outils/photos.py /tmp/ph/candidats "${{ inputs.lieux }}"
+        run: python3 outils/photos.py /tmp/ph/candidats$([ "${{ inputs.mode }}" = wiki ] && echo -wiki) "${{ inputs.lieux }}" "${{ inputs.mode }}"
       - name: Enregistrer
         run: |
           cd /tmp/ph
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add -A && git commit -q -m "Photos candidates $(date -u +%F)" || true
-          git push -q origin HEAD:photos-candidats
+          for i in 1 2 3 4; do git pull -q --rebase origin photos-candidats 2>/dev/null; git push -q origin HEAD:photos-candidats && break; sleep 10; done

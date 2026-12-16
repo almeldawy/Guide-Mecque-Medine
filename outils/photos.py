@@ -104,6 +104,77 @@ REQ = {
  "tabuk": ["Tabuk castle", "Tabuk Saudi Arabia mosque"],
 }
 
+WIKI = {
+ "kaaba": ["en:Kaaba"], "hajar-aswad": ["en:Black Stone"], "maqam-ibrahim": ["en:Maqam Ibrahim"], "hijr-ismail": ["en:Hijr Ismail"],
+ "safa-marwa": ["en:Safa and Marwa"], "multazam": ["en:Multazam", "en:Kaaba"], "dar-al-arqam": ["en:Dar al-Arqam"],
+ "maktaba-mawlid": ["en:Bayt al-Mawlid"], "abraj-al-bait": ["en:Abraj Al Bait"], "jabal-nour-hira": ["en:Jabal al-Nour", "en:Hira"],
+ "hira-culturel": ["en:Hira Cultural District", "en:Jabal al-Nour"], "jabal-thawr": ["en:Jabal Thawr"], "jabal-abi-qubays": ["en:Abu Qubays"],
+ "tanim-aicha": ["en:Masjid Aisha"], "jirana": ["en:Ji'ranah", "ar:مسجد الجعرانة"], "hudaybiyya": ["en:Al-Hudaybiyah", "ar:الحديبية"],
+ "masjid-bayah": ["en:Al-Bay'ah Mosque", "ar:مسجد البيعة"], "wadi-muhassir": ["en:Wadi Muhassir", "ar:وادي محسر"], "muzdalifa": ["en:Muzdalifah"],
+ "musee-haramayn": ["en:Exhibition of the Two Holy Mosques Architecture", "ar:معرض عمارة الحرمين الشريفين"],
+ "complexe-kiswa": ["en:King Abdulaziz Complex for the Holy Kaaba Kiswa", "en:Kiswah"], "gare-haramain": ["en:Haramain high-speed railway"],
+ "masjid-nabawi": ["en:Al-Masjid an-Nabawi"], "rawda": ["en:Riyadh ul Jannah", "en:Al-Masjid an-Nabawi"], "minbar-colonnes": ["en:Minbar of the Prophet's Mosque", "en:Al-Masjid an-Nabawi"],
+ "suffa": ["en:Ashab al-Suffa"], "qiblatayn": ["en:Masjid al-Qiblatayn"], "masjid-jumua": ["en:Al-Jumu'ah Mosque", "ar:مسجد الجمعة (المدينة المنورة)"],
+ "saqifa": ["en:Saqifah", "ar:سقيفة بني ساعدة"], "masjid-ijaba": ["en:Al-Ijabah Mosque", "ar:مسجد الإجابة"], "uhud": ["en:Mount Uhud"],
+ "chuhada-uhud": ["en:Sayyid al-Shuhada Mosque", "en:Battle of Uhud"], "jabal-rumat": ["ar:جبل الرماة", "en:Battle of Uhud"],
+ "khandaq-fath": ["en:Masjid al-Fath (Medina)", "en:Seven Mosques"], "wadi-aqiq": ["en:Wadi al-Aqiq", "ar:وادي العقيق"],
+ "dhul-hulayfa": ["en:Dhu al-Hulayfah Mosque", "en:Dhul Hulaifah"], "limites-haram-medine": ["en:Mount Ayr", "ar:جبل عير"],
+ "complexe-coran": ["en:King Fahd Complex for the Printing of the Holy Quran"], "musee-sira": ["en:International Fair and Museum of the Prophet's Biography and Islamic Civilization"],
+ "bir-tuwa": ["en:Dhi Tuwa", "ar:بئر طوى"], "masjid-raya": ["ar:مسجد الراية (مكة)", "ar:مسجد الراية"], "jabal-thabir": ["ar:جبل ثبير"],
+ "juhfa": ["en:Al-Juhfah", "ar:الجحفة"], "qarn-manazil": ["en:Qarn al-Manazil", "ar:قرن المنازل"], "yalamlam": ["en:Yalamlam", "ar:يلملم"],
+ "terminal-hajj": ["en:Hajj Terminal"], "bayt-abi-ayyub": ["en:Abu Ayyub al-Ansari"], "bir-ha": ["ar:بئر حاء"], "bir-budaa": ["ar:بئر بضاعة"],
+ "masjid-suqya": ["ar:مسجد السقيا"], "masjid-sajda": ["ar:مسجد أبي ذر الغفاري"], "jabal-sal": ["en:Mount Sela", "ar:جبل سلع"],
+ "hamra-asad": ["en:Expedition of Hamra al-Asad", "ar:غزوة حمراء الأسد"], "dar-madina": ["en:Dar Al Madinah Museum", "ar:متحف دار المدينة"],
+ "chib-abi-talib": ["en:Shi'b Abi Talib", "ar:شعب أبي طالب"], "thaniyyat-kada": ["ar:كداء", "ar:الحجون"], "maison-khadija": ["en:House of Khadija", "ar:بيت خديجة بنت خويلد"],
+ "musee-mecque": ["ar:متحف مكة المكرمة", "ar:قصر الزاهر"], "thaniyyat-wada": ["en:Thaniyat al-Wada'", "ar:ثنية الوداع"], "bir-aris": ["ar:بئر أريس", "en:Well of Aris"],
+ "suq-madina": ["ar:سوق المناخة", "ar:مسجد الغمامة"], "dhat-irq": ["en:Dhat Irq", "ar:ذات عرق"], "abwa": ["en:Al-Abwa", "ar:الأبواء"],
+ "hunayn": ["en:Battle of Hunayn", "ar:غزوة حنين"], "wadi-muhassir2": [],
+}
+
+def wiki_candidats(art):
+    lang, titre = art.split(":", 1)
+    api = f"https://{lang}.wikipedia.org/w/api.php"
+    d = get(api + "?" + urllib.parse.urlencode({"action": "query", "format": "json", "titles": titre, "redirects": "1",
+            "prop": "pageimages|images", "piprop": "name", "imlimit": "30"})) or {}
+    fichiers = []
+    for pg in d.get("query", {}).get("pages", {}).values():
+        if pg.get("pageimage"): fichiers.append("File:" + pg["pageimage"])
+        for im in pg.get("images", []):
+            t = im["title"].split(":", 1)[1]
+            if re.search(r"\.(jpe?g|png|webp)$", t, re.I) and not re.search(r"(logo|icon|flag|map|carte|خريطة|seal|emblem|svg)", t, re.I):
+                fichiers.append("File:" + t)
+    vus = []; [vus.append(f) for f in fichiers if f not in vus]
+    return infos_commons(vus[:15])
+
+def infos_commons(titres):
+    if not titres: return []
+    infos = {}
+    p = {"action": "query", "format": "json", "titles": "|".join(titres), "prop": "imageinfo",
+         "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1000",
+         "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|ImageDescription"}
+    suite = {}
+    for _ in range(10):
+        d = get(API + "?" + urllib.parse.urlencode({**p, **suite})) or {}
+        for pg in d.get("query", {}).get("pages", {}).values():
+            if pg.get("imageinfo"): infos[pg["title"]] = pg["imageinfo"][0]
+        if "continue" not in d: break
+        suite = d["continue"]; time.sleep(0.5)
+    res = []
+    for t in titres:
+        ii = infos.get(t.replace("_", " "))
+        if not ii: continue
+        m = ii.get("extmetadata", {})
+        lic = texte(m.get("LicenseShortName", {}).get("value"))
+        if not OK_LIC.search(lic): continue
+        if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp"): continue
+        if ii.get("width", 0) < 800: continue
+        res.append({"titre": t.replace("_", " "), "auteur": texte(m.get("Artist", {}).get("value")) or "Auteur inconnu",
+                    "licence": lic, "licence_url": m.get("LicenseUrl", {}).get("value", ""),
+                    "page": ii.get("descriptionurl", ""), "thumb": ii.get("thumburl", ""),
+                    "description": texte(m.get("ImageDescription", {}).get("value"))[:200],
+                    "w": ii.get("width"), "h": ii.get("height")})
+    return res
+
 def get(url, binary=False, essais=4):
     for i in range(essais):
         try:
@@ -159,17 +230,25 @@ def chercher(q):
     return res
 
 def main():
+    global MODE
+    MODE = sys.argv[3] if len(sys.argv) > 3 else "recherche"
     out = sys.argv[1]; seuls = set(sys.argv[2].split(",")) if len(sys.argv) > 2 and sys.argv[2] else None
     for lid, qs in REQ.items():
         if seuls and lid not in seuls: continue
         dos = os.path.join(out, lid); os.makedirs(dos, exist_ok=True)
         vus, cands = set(), []
+        if MODE == "wiki":
+            for art in WIKI.get(lid, []):
+                for c in wiki_candidats(art):
+                    if c["titre"] not in vus: vus.add(c["titre"]); cands.append(c)
+                time.sleep(1)
+            qs = []
         for q in qs:
             for c in chercher(q):
                 if c["titre"] in vus: continue
                 vus.add(c["titre"]); cands.append(c)
             time.sleep(3)
-        cands = cands[:6]
+        cands = cands[:8]
         for i, c in enumerate(cands):
             b = get(c["thumb"], binary=True)
             if b:
