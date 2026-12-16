@@ -301,3 +301,11 @@ ul.coche input:checked+span{color:var(--mut);text-decoration:line-through}
 .maj-aide{font-size:14px;color:var(--mut)}
 .maj-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
 .maj-ignorer{display:block;margin:12px auto 0;border:0;background:none;color:var(--mut);text-decoration:underline;font-size:14px;min-height:40px}
+/* réglages */
+.regl{margin-bottom:16px}
+.regl-aide{color:var(--mut);margin:0 0 12px;font-size:15px}
+#btn-regl{margin-inline-start:auto}
+#btn-regl+.srch{margin-inline-start:8px}
+@media(min-width:900px){#btn-regl{margin-inline-start:8px}}
+.regl .seg button[aria-pressed=true]{background:var(--vert);color:#fff}
+#v-reglages h2{margin-bottom:18px}

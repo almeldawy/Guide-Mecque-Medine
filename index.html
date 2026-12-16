@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="lib/leaflet.css">
 <link rel="stylesheet" href="app.css">
+<script>try{var t=JSON.parse(localStorage.getItem("mm-theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
@@ -23,6 +24,7 @@
   <nav aria-label="Navigation principale">
     <a href="#accueil">Accueil</a><a href="#carte">Carte</a><a href="#lieux">Lieux</a><a href="#parcours">Parcours</a><a href="#guide">Guide</a>
   </nav>
+  <a class="srch" id="btn-regl" href="#reglages" aria-label="Réglages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
   <button class="srch" id="btn-srch" aria-label="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
 </header>
 
@@ -174,6 +176,24 @@
     <div id="g-pratique" hidden></div>
     <div id="g-lexique" hidden><div class="scroll"><table class="lex" id="lex"></table></div></div>
     <div id="g-favoris" hidden></div>
+  </div>
+</div>
+<!-- RÉGLAGES -->
+<div class="vue" id="v-reglages">
+  <div class="wrap" style="padding-top:24px;max-width:720px">
+    <h2>Réglages</h2>
+    <div class="bloc regl">
+      <h4>Apparence</h4>
+      <p class="regl-aide">Thème de l’application. « Auto » suit le réglage clair ou sombre du téléphone.</p>
+      <div class="seg" id="r-theme" role="group" aria-label="Thème">
+        <button data-v="light" aria-pressed="false">Clair</button><button data-v="dark" aria-pressed="false">Sombre</button><button data-v="auto" aria-pressed="true">Auto</button>
+      </div>
+    </div>
+    <div class="bloc regl">
+      <h4>Application</h4>
+      <p id="r-version" class="regl-aide"></p>
+      <div id="r-maj-zone"><button class="btn vert" id="r-maj">Rechercher une mise à jour</button><p id="r-maj-etat" class="regl-aide" role="status" style="margin-top:10px"></p></div>
+    </div>
   </div>
 </div>
 </main>

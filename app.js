@@ -398,7 +398,7 @@ function route() {
   else if (h.startsWith("lieux-")) { vue = "lieux"; arg = h.slice(6); }
   else if (h.startsWith("parcours-")) { vue = "parcours"; arg = h.slice(9); }
   else if (h.startsWith("guide-")) { vue = "guide"; arg = h.slice(6); }
-  if (!["accueil", "carte", "lieux", "fiche", "parcours", "guide"].includes(vue)) vue = "accueil";
+  if (!["accueil", "carte", "lieux", "fiche", "parcours", "guide", "reglages"].includes(vue)) vue = "accueil";
   document.querySelectorAll(".vue").forEach(v => v.classList.toggle("on", v.id === "v-" + vue));
   const onglet = vue === "fiche" ? "lieux" : vue;
   document.querySelectorAll(".top nav a, .bot a").forEach(a => a.removeAttribute("aria-current"));
@@ -409,10 +409,12 @@ function route() {
   if (vue === "fiche") fiche(arg);
   if (vue === "parcours") parcours(arg);
   if (vue === "guide") guide(arg);
+  if (vue === "reglages") reglages();
   if (vue === "carte") { initCarte(); setTimeout(() => map.invalidateSize(), 50); }
   if (vue !== "carte") window.scrollTo(0, 0);
   const l = parId[arg];
-  document.title = vue === "fiche" && l ? l.nom + " – Guide de La Mecque et Médine" : "Guide de La Mecque et Médine";
+  document.title = vue === "fiche" && l ? l.nom + " – Guide de La Mecque et Médine" : vue === "reglages" ? "Réglages – Guide de La Mecque et Médine" : "Guide de La Mecque et Médine";
+  const br = $("#btn-regl"); if (br) br.setAttribute("aria-current", vue === "reglages" ? "page" : "false");
 }
 window.addEventListener("hashchange", route);
 route();
@@ -422,21 +424,26 @@ route();
    publication GitHub ; si elle est plus récente, on propose de la télécharger. */
 const DEPOT = "almeldawy/Guide-Mecque-Medine";
 const URL_APK = "https://github.com/" + DEPOT + "/releases/latest/download/Guide-Mecque-Medine.apk";
-async function verifierMaj(force) {
+/* Vérification à chaque lancement de l'appli (et au retour du réseau, au plus toutes les 30 min).
+   manuel = true (bouton des réglages) : on propose même une version mise de côté.
+   Renvoie : "maj" (nouvelle version proposée), "ajour", "horsligne", "erreur" ou "" (pas dans l'APK). */
+async function verifierMaj(manuel, auRetourReseau) {
   const v = window.APP_VERSION;
-  if (!v || navigator.onLine === false) return;
-  const der = lire("mm-maj-verif", 0);
-  if (!force && Date.now() - der < 6 * 3600 * 1000) return;
+  if (!v) return "";
+  if (navigator.onLine === false) return "horsligne";
+  if (auRetourReseau && Date.now() - lire("mm-maj-verif", 0) < 30 * 60 * 1000) return "";
   try {
-    const r = await fetch("https://api.github.com/repos/" + DEPOT + "/releases/latest", { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
-    if (!r.ok) return;
+    const r = await fetch("https://api.github.com/repos/" + DEPOT + "/releases/latest?t=" + Date.now(), { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) return "erreur";
     const rel = await r.json();
     ecrire("mm-maj-verif", Date.now());
     const m = /version 1\.(\d+)/.exec(rel.name || "");
     const n = m ? parseInt(m[1], 10) : 0;
-    if (n > v && lire("mm-maj-ignoree", 0) !== n) proposerMaj(n, rel.published_at);
-  } catch (e) {}
+    if (n > v && (manuel || lire("mm-maj-ignoree", 0) !== n)) { proposerMaj(n, rel.published_at); return "maj"; }
+    return "ajour";
+  } catch (e) { return navigator.onLine === false ? "horsligne" : "erreur"; }
 }
+window.verifierMaj = verifierMaj;
 function proposerMaj(n, date) {
   if ($("#maj")) return;
   /* une annonce d'ouverture est affichée : proposer la mise à jour juste après */
@@ -453,8 +460,35 @@ function proposerMaj(n, date) {
   $("#maj-oui").onclick = () => setTimeout(fermer, 300);
   $("#maj-ign").onclick = () => { ecrire("mm-maj-ignoree", n); fermer(); };
 }
-window.addEventListener("online", () => verifierMaj(false));
-setTimeout(() => verifierMaj(false), 4000);
+window.addEventListener("online", () => verifierMaj(false, true));
+setTimeout(() => verifierMaj(false), 3000);
+
+/* ---------- réglages : thème clair / sombre / auto, version ---------- */
+function appliquerTheme(t) {
+  if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  else delete document.documentElement.dataset.theme;
+  document.querySelectorAll("#r-theme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (t === "light" || t === "dark" ? t : "auto")));
+}
+appliquerTheme(lire("mm-theme", "auto"));
+$("#r-theme").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  ecrire("mm-theme", b.dataset.v); appliquerTheme(b.dataset.v);
+  toast(b.dataset.v === "auto" ? "Thème automatique" : b.dataset.v === "dark" ? "Thème sombre" : "Thème clair");
+};
+function reglages() {
+  appliquerTheme(lire("mm-theme", "auto"));
+  const v = window.APP_VERSION;
+  $("#r-version").textContent = v ? "Version installée : 1." + v + "." : "Vous utilisez la version web : elle se met à jour toute seule. L’application Android se télécharge depuis la page d’accueil des livres (APK Store).";
+  $("#r-maj-zone").hidden = !v;
+  $("#r-maj-etat").textContent = "";
+}
+$("#r-maj").onclick = async () => {
+  const b = $("#r-maj"), e = $("#r-maj-etat");
+  b.disabled = true; e.textContent = "Recherche en cours…";
+  const r = await verifierMaj(true);
+  b.disabled = false;
+  e.textContent = { maj: "Une nouvelle version est disponible.", ajour: "Votre application est à jour.", horsligne: "Pas de connexion internet : réessayez une fois connecté.", erreur: "La vérification n’a pas abouti. Réessayez dans un moment." }[r] || "";
+};
 
 /* ---------- hors connexion ---------- */
 if ("serviceWorker" in navigator && location.protocol === "https:") {

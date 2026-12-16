@@ -23,6 +23,13 @@ ui "window.LIEUX.length" | tee $OUT/lieux.txt | grep -qE "^[1-9][0-9]+$"; res "L
 ui "document.querySelectorAll('#incontournables .carte-l').length" | grep -q "^8$"; res "Accueil : lieux incontournables affichés" $?
 ui "getComputedStyle(document.querySelector('h1')).fontFamily" | grep -q Marcellus; res "Polices locales appliquées" $?
 ui "window.APP_VERSION" | grep -qE "^[0-9]+$"; res "Numéro de version inscrit (détection des mises à jour)" $?
+ui "window.verifierMaj && (window.APP_VERSION = 1, localStorage.removeItem('mm-maj-ignoree'), verifierMaj(true), 'lancé')" >/dev/null; sleep 8; shot 1b-mise-a-jour
+ui "!!document.querySelector('#maj')" | grep -q true; res "Mise à jour : la fenêtre de proposition s'affiche (connexion à GitHub)" $?
+ui "document.querySelector('#maj') && document.querySelector('#maj').remove(); 'ok'" >/dev/null
+aller reglages
+ui "document.querySelector('#r-theme [data-v=dark]').click(); document.documentElement.dataset.theme" | grep -q dark; res "Réglages : thème sombre appliqué" $?
+shot 1c-reglages-sombre
+ui "document.querySelector('#r-theme [data-v=auto]').click(); document.documentElement.dataset.theme || 'auto'" | grep -q auto; res "Réglages : retour au thème automatique" $?
 aller carte; shot 2-carte
 ui "document.querySelectorAll('.leaflet-marker-icon').length" | grep -qE "^[1-9][0-9]+$"; res "Carte : marqueurs affichés" $?
 ui "document.querySelectorAll('.leaflet-tile-loaded').length" | tee $OUT/tuiles.txt; grep -qE "^[1-9][0-9]*$" $OUT/tuiles.txt; res "Carte : fond de carte chargé (internet)" $?
