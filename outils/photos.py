@@ -123,8 +123,11 @@ def chercher(q):
     toujours les métadonnées de toutes les pages en une fois)."""
     p = {"action": "query", "format": "json", "list": "search", "srsearch": q + " filetype:bitmap",
          "srnamespace": "6", "srlimit": "15"}
-    d = get(API + "?" + urllib.parse.urlencode(p)) or {}
-    if "error" in d: print("  erreur API", d["error"], file=sys.stderr)
+    for essai in range(8):
+        d = get(API + "?" + urllib.parse.urlencode(p)) or {}
+        if "error" not in d: break
+        print("  recherche occupée, nouvel essai dans", 15 * (essai + 1), "s", file=sys.stderr)
+        time.sleep(15 * (essai + 1))
     titres = [r["title"] for r in d.get("query", {}).get("search", [])]
     if not titres: return []
     infos = {}
@@ -165,7 +168,7 @@ def main():
             for c in chercher(q):
                 if c["titre"] in vus: continue
                 vus.add(c["titre"]); cands.append(c)
-            time.sleep(1)
+            time.sleep(3)
         cands = cands[:6]
         for i, c in enumerate(cands):
             b = get(c["thumb"], binary=True)
