@@ -119,24 +119,40 @@ def texte(h):
     return html.unescape(re.sub(r"<[^>]+>", "", h or "")).strip()
 
 def chercher(q):
-    p = {"action": "query", "format": "json", "generator": "search", "gsrsearch": q + " filetype:bitmap",
-         "gsrnamespace": "6", "gsrlimit": "12", "prop": "imageinfo",
-         "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1000"}
-    d = get(API + "?" + urllib.parse.urlencode(p))
-    pages = (d or {}).get("query", {}).get("pages", {})
+    """Recherche puis lecture des métadonnées (avec suite de requête : l'API ne renvoie pas
+    toujours les métadonnées de toutes les pages en une fois)."""
+    p = {"action": "query", "format": "json", "list": "search", "srsearch": q + " filetype:bitmap",
+         "srnamespace": "6", "srlimit": "15"}
+    d = get(API + "?" + urllib.parse.urlencode(p)) or {}
+    if "error" in d: print("  erreur API", d["error"], file=sys.stderr)
+    titres = [r["title"] for r in d.get("query", {}).get("search", [])]
+    if not titres: return []
+    infos = {}
+    p = {"action": "query", "format": "json", "titles": "|".join(titres), "prop": "imageinfo",
+         "iiprop": "url|extmetadata|size|mime", "iiurlwidth": "1000",
+         "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|ImageDescription"}
+    suite = {}
+    for _ in range(10):
+        d = get(API + "?" + urllib.parse.urlencode({**p, **suite})) or {}
+        for pg in d.get("query", {}).get("pages", {}).values():
+            if pg.get("imageinfo"): infos[pg["title"]] = pg["imageinfo"][0]
+        if "continue" not in d: break
+        suite = d["continue"]; time.sleep(0.5)
     res = []
-    for pg in sorted(pages.values(), key=lambda x: x.get("index", 99)):
-        ii = (pg.get("imageinfo") or [{}])[0]
+    for t in titres:
+        ii = infos.get(t)
+        if not ii: continue
         m = ii.get("extmetadata", {})
         lic = texte(m.get("LicenseShortName", {}).get("value"))
         if not OK_LIC.search(lic): continue
         if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp"): continue
         if ii.get("width", 0) < 900: continue
-        res.append({"titre": pg["title"], "auteur": texte(m.get("Artist", {}).get("value")) or "Auteur inconnu",
+        res.append({"titre": t, "auteur": texte(m.get("Artist", {}).get("value")) or "Auteur inconnu",
                     "licence": lic, "licence_url": m.get("LicenseUrl", {}).get("value", ""),
                     "page": ii.get("descriptionurl", ""), "thumb": ii.get("thumburl", ""),
                     "description": texte(m.get("ImageDescription", {}).get("value"))[:200],
                     "w": ii.get("width"), "h": ii.get("height")})
+    print(f"  « {q} » : {len(titres)} résultats, {len(res)} retenus", file=sys.stderr)
     return res
 
 def main():
