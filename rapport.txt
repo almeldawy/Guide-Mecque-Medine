@@ -1,0 +1,19 @@
+Installation de l'APK : OK
+L'application démarre : OK
+Les fiches sont chargées (91 lieux) : OK
+Accueil : lieux incontournables affichés : OK
+Polices locales appliquées : OK
+Numéro de version inscrit (détection des mises à jour) : OK
+Mise à jour : la fenêtre de proposition s'affiche (connexion à GitHub) : OK
+En-tête : boutons Réglages et Recherche visibles en entier : OK
+Réglages : thème sombre appliqué : OK
+Réglages : retour au thème automatique : OK
+Carte : marqueurs affichés : OK
+Carte : fond de carte chargé (internet) : OK
+Fiche : textes arabes en blocs séparés : OK
+Fiche : photo affichée (hors connexion, depuis l'APK) : OK
+Fiche : auteur et licence de la photo indiqués : OK
+Parcours : étapes affichées : OK
+Guide : chronologie affichée : OK
+Aucun plantage dans le journal Android : OK
+Résultat : 18 réussis, 0 échecs
