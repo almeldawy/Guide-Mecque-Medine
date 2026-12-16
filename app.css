@@ -229,3 +229,33 @@ details.acc ul{margin:0;padding:0 22px 16px 38px;display:grid;gap:8px}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + var(--sb) + 16px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:3000;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px}
+
+/* rites */
+.bande-rites{background:var(--vert);color:#fff}
+.bande-rites .sous{color:#d8ece3}
+.bande-rites .cta{display:flex;gap:10px;flex-wrap:wrap}
+.bande-rites .btn:not(.or){background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.r-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.r-tabs .chip{flex:none}
+.r-sec h3.r-t{font-size:clamp(24px,4vw,30px);margin-bottom:4px}
+.r-sec .r-s{color:var(--mut);margin:0 0 18px}
+.r-sec p{max-width:72ch}
+.r-sec h4.r-h{font:400 21px Marcellus,serif;margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.r-sec h4.r-h::before{content:"";width:22px;height:2px;background:var(--or)}
+.r-cartes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));margin-bottom:12px}
+.r-cartes div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.r-cartes b{display:block;font:400 20px Marcellus,serif;color:var(--lien);margin-bottom:6px}
+.r-cartes p{margin:0;font-size:15px}
+.r-note{background:var(--stbg);border:1px solid var(--stbd);border-radius:12px;padding:12px 16px;margin:12px 0}
+.r-liste{margin:0 0 12px;padding-left:22px;display:grid;gap:8px}
+.r-jour{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:16px 0}
+.r-jour header{background:var(--nuit);color:#f3efe4;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.r-jour header b{font:400 20px Marcellus,serif;color:var(--or)}
+.r-jour header a{color:#cfe8dc;font-size:14px;font-weight:600}
+.r-jour ul{margin:0;padding:14px 16px 14px 34px;display:grid;gap:8px}
+.r-tab{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+.r-tab th,.r-tab td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.r-tab th{background:var(--bg2);font-weight:700}
+.r-tab td:first-child{font-weight:600;width:30%}
+@media(max-width:640px){.r-tab thead{display:none}.r-tab,.r-tab tbody,.r-tab tr,.r-tab td{display:block;width:100%!important}.r-tab tr{border-bottom:2px solid var(--line)}.r-tab td{border:0;border-top:1px solid var(--line)}.r-tab td:first-child{background:var(--bg2)}.r-tab td[data-l]:not([data-l=""])::before{content:attr(data-l) " : ";font-weight:700;color:var(--lien)}}
+.r-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0}

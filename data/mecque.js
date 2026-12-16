@@ -15,9 +15,9 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Depuis 1375 H (1955), l’État saoudien a mené trois grandes extensions : la première (1375–1396 H) ajouta un étage et enferma la galerie de Safâ–Marwa ; celle du roi Fahd (1409 H / 1988) ouvrit l’aile ouest avec la porte du Roi-Fahd et la climatisation ; la troisième, lancée sous le roi ʿAbdallâh (1432 H / 2011) et poursuivie sous le roi Salmân, a étendu la mosquée vers le nord et agrandi le mataf sur plusieurs niveaux. Lors des pics du Ramadan et du Hajj, la mosquée et ses esplanades accueillent plusieurs millions de fidèles."
   ],
   textes: [
-    { intro: "Allah dit au sujet de la Maison sacrée :", ar: "إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكًا وَهُدًى لِّلْعَالَمِينَ", fr: "La première Maison qui ait été édifiée pour les gens est certes celle de Bakka (La Mecque), bénie et source de guidée pour les mondes.", ref: "Sourate Âl ʿImrân (3), verset 96" },
-    { intro: "Le Prophète ﷺ a dit :", ar: "صَلَاةٌ فِي الْمَسْجِدِ الْحَرَامِ أَفْضَلُ مِنْ مِائَةِ أَلْفِ صَلَاةٍ فِيمَا سِوَاهُ", fr: "Une prière dans la Mosquée sacrée est meilleure que cent mille prières dans les autres mosquées.", ref: "Rapporté par Ibn Mâjah (n° 1406) et Ahmad ; authentifié par al-Albânî" },
-    { intro: "Le Prophète ﷺ a dit :", ar: "لَا تُشَدُّ الرِّحَالُ إِلَّا إِلَى ثَلَاثَةِ مَسَاجِدَ: الْمَسْجِدِ الْحَرَامِ، وَمَسْجِدِ الرَّسُولِ ﷺ، وَمَسْجِدِ الْأَقْصَى", fr: "On ne voyage (dans le but d’une adoration liée à un lieu) que vers trois mosquées : la Mosquée sacrée, la Mosquée du Messager ﷺ et la mosquée al-Aqsâ.", ref: "Rapporté par al-Bukhârî (n° 1189) et Muslim (n° 1397)" }
+    { intro: "Allah dit au sujet de la Maison sacrée :", ar: "إِنَّ أَوَّلَ بَيۡتٖ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكٗا وَهُدٗى لِّلۡعَٰلَمِينَ ﴿٩٦﴾", fr: "La première Maison qui ait été édifiée pour les gens est certes celle de Bakka (La Mecque), bénie et source de guidée pour les mondes.", ref: "Sourate Âl ʿImrân (3), verset 96" },
+    { intro: "Le Prophète ﷺ a dit :", ar: "صَلاَةٌ فِي الْمَسْجِدِ الْحَرَامِ أَفْضَلُ مِنْ مِائَةِ أَلْفِ صَلاَةٍ فِيمَا سِوَاهُ", fr: "Une prière dans la Mosquée sacrée est meilleure que cent mille prières dans les autres mosquées.", ref: "Rapporté par Ibn Mâjah (n° 1406) et Ahmad ; authentifié par al-Albânî" },
+    { intro: "Le Prophète ﷺ a dit :", ar: "لاَ تُشَدُّ الرِّحَالُ إِلاَّ إِلَى ثَلاَثَةِ مَسَاجِدَ الْمَسْجِدِ الْحَرَامِ، وَمَسْجِدِ الرَّسُولِ ﷺ وَمَسْجِدِ الأَقْصَى", fr: "On ne voyage (dans le but d’une adoration liée à un lieu) que vers trois mosquées : la Mosquée sacrée, la Mosquée du Messager ﷺ et la mosquée al-Aqsâ.", ref: "Rapporté par al-Bukhârî (n° 1189) et Muslim (n° 1397)" }
   ],
   anecdotes: [
     "Le nom « Bakka » employé dans le Coran désigne, selon de nombreux exégètes, l’emplacement de la Kaaba et de la mosquée, tandis que « Makka » désigne la ville entière.",
@@ -44,8 +44,8 @@ window.LIEUX = (window.LIEUX || []).concat([
     "En 64 H, après qu’un incendie eut endommagé la Kaaba lors du siège de La Mecque, ʿAbdallâh ibn az-Zubayr la rebâtit sur les fondations d’Ibrâhîm, en y incluant le Hijr et en ouvrant deux portes au niveau du sol, comme le Prophète ﷺ l’avait souhaité. En 74 H, al-Hajjâj, sur ordre du calife ʿAbd al-Malik, rétablit la forme qurayshite. Une crue en 1039 H provoqua l’effondrement de deux murs : le sultan ottoman Murâd IV fit reconstruire l’ensemble en 1040 H, sur le plan que l’on voit aujourd’hui. Une restauration en profondeur a eu lieu en 1417 H (1996)."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ", fr: "Et lorsqu’Ibrâhîm et Ismâʿîl élevaient les assises de la Maison : « Seigneur, accepte cela de notre part, c’est Toi certes l’Audient, l’Omniscient. »", ref: "Sourate al-Baqara (2), verset 127" },
-    { intro: "ʿÂ’icha rapporte que le Prophète ﷺ lui dit au sujet de la reconstruction :", ar: "يَا عَائِشَةُ، لَوْلَا أَنَّ قَوْمَكِ حَدِيثُ عَهْدٍ بِجَاهِلِيَّةٍ لَأَمَرْتُ بِالْبَيْتِ فَهُدِمَ، فَأَدْخَلْتُ فِيهِ مَا أُخْرِجَ مِنْهُ، وَأَلْزَقْتُهُ بِالْأَرْضِ، وَجَعَلْتُ لَهُ بَابَيْنِ، بَابًا شَرْقِيًّا وَبَابًا غَرْبِيًّا، فَبَلَغْتُ بِهِ أَسَاسَ إِبْرَاهِيمَ", fr: "Ô ʿÂ’icha, si ton peuple n’était pas récemment sorti de l’ignorance (préislamique), j’aurais ordonné que la Maison soit démolie ; j’y aurais fait entrer ce qui en a été retiré, je l’aurais mise au niveau du sol et lui aurais donné deux portes, l’une à l’est et l’autre à l’ouest, et je l’aurais ainsi ramenée aux fondations d’Ibrâhîm.", ref: "Rapporté par al-Bukhârî (n° 1586)" }
+    { intro: "Allah dit :", ar: "وَإِذۡ يَرۡفَعُ إِبۡرَٰهِـۧمُ ٱلۡقَوَاعِدَ مِنَ ٱلۡبَيۡتِ وَإِسۡمَٰعِيلُ رَبَّنَا تَقَبَّلۡ مِنَّآۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلۡعَلِيمُ ﴿١٢٧﴾", fr: "Et lorsqu’Ibrâhîm et Ismâʿîl élevaient les assises de la Maison : « Seigneur, accepte cela de notre part, c’est Toi certes l’Audient, l’Omniscient. »", ref: "Sourate al-Baqara (2), verset 127" },
+    { intro: "ʿÂ’icha rapporte que le Prophète ﷺ lui dit au sujet de la reconstruction :", ar: "يَا عَائِشَةُ لَوْلاَ أَنَّ قَوْمَكِ حَدِيثُ عَهْدٍ بِجَاهِلِيَّةٍ لأَمَرْتُ بِالْبَيْتِ فَهُدِمَ، فَأَدْخَلْتُ فِيهِ مَا أُخْرِجَ مِنْهُ وَأَلْزَقْتُهُ بِالأَرْضِ، وَجَعَلْتُ لَهُ بَابَيْنِ بَابًا شَرْقِيًّا وَبَابًا غَرْبِيًّا، فَبَلَغْتُ بِهِ أَسَاسَ إِبْرَاهِيمَ", fr: "Ô ʿÂ’icha, si ton peuple n’était pas récemment sorti de l’ignorance (préislamique), j’aurais ordonné que la Maison soit démolie ; j’y aurais fait entrer ce qui en a été retiré, je l’aurais mise au niveau du sol et lui aurais donné deux portes, l’une à l’est et l’autre à l’ouest, et je l’aurais ainsi ramenée aux fondations d’Ibrâhîm.", ref: "Rapporté par al-Bukhârî (n° 1586)" }
   ],
   anecdotes: [
     "La porte actuelle, offerte par le roi Khâlid en 1399 H (1979), est revêtue de près de 280 kg d’or.",
@@ -71,8 +71,8 @@ window.LIEUX = (window.LIEUX || []).concat([
     "En 317 H (930), les Qarmates, secte ismaélienne extrémiste menée par Abû Tâhir al-Jannâbî, attaquèrent La Mecque pendant le Hajj, massacrèrent des pèlerins, jetèrent des corps dans le puits de Zamzam et emportèrent la Pierre noire à Hajar, dans l’est de l’Arabie. Elle ne fut rendue qu’en 339 H (951), plus de vingt ans plus tard. D’autres tentatives de la briser eurent lieu au cours des siècles, d’où sa fragmentation."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ a dit :", ar: "نَزَلَ الْحَجَرُ الْأَسْوَدُ مِنَ الْجَنَّةِ وَهُوَ أَشَدُّ بَيَاضًا مِنَ اللَّبَنِ، فَسَوَّدَتْهُ خَطَايَا بَنِي آدَمَ", fr: "La Pierre noire est descendue du Paradis plus blanche que le lait, et ce sont les péchés des fils d’Adam qui l’ont noircie.", ref: "Rapporté par at-Tirmidhî (n° 877) ; authentifié par al-Albânî" },
-    { intro: "ʿUmar ibn al-Khattâb s’approcha de la Pierre, l’embrassa et dit :", ar: "إِنِّي أَعْلَمُ أَنَّكَ حَجَرٌ لَا تَضُرُّ وَلَا تَنْفَعُ، وَلَوْلَا أَنِّي رَأَيْتُ النَّبِيَّ ﷺ يُقَبِّلُكَ مَا قَبَّلْتُكَ", fr: "Je sais que tu n’es qu’une pierre qui ne nuit ni ne profite ; si je n’avais pas vu le Prophète ﷺ t’embrasser, je ne t’aurais pas embrassée.", ref: "Rapporté par al-Bukhârî (n° 1597) et Muslim (n° 1270)" }
+    { intro: "Le Prophète ﷺ a dit :", ar: "نَزَلَ الْحَجَرُ الأَسْوَدُ مِنَ الْجَنَّةِ وَهُوَ أَشَدُّ بَيَاضًا مِنَ اللَّبَنِ فَسَوَّدَتْهُ خَطَايَا بَنِي آدَمَ", fr: "La Pierre noire est descendue du Paradis plus blanche que le lait, et ce sont les péchés des fils d’Adam qui l’ont noircie.", ref: "Rapporté par at-Tirmidhî (n° 877) ; authentifié par al-Albânî" },
+    { intro: "ʿUmar ibn al-Khattâb s’approcha de la Pierre, l’embrassa et dit :", ar: "إِنِّي أَعْلَمُ أَنَّكَ حَجَرٌ لاَ تَضُرُّ وَلاَ تَنْفَعُ، وَلَوْلاَ أَنِّي رَأَيْتُ النَّبِيَّ ﷺ يُقَبِّلُكَ مَا قَبَّلْتُكَ", fr: "Je sais que tu n’es qu’une pierre qui ne nuit ni ne profite ; si je n’avais pas vu le Prophète ﷺ t’embrasser, je ne t’aurais pas embrassée.", ref: "Rapporté par al-Bukhârî (n° 1597) et Muslim (n° 1270)" }
   ],
   anecdotes: [
     "La parole de ʿUmar est devenue l’un des fondements de la croyance sur le sujet : on embrasse la Pierre par suivi de la Sunna, et non parce qu’elle détiendrait un pouvoir.",
@@ -96,7 +96,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "À l’époque du Prophète ﷺ et d’Abû Bakr, le Maqâm était accolé au mur de la Kaaba. ʿUmar l’en écarta pour faciliter le tawâf et la prière derrière lui. En 1387 H (1967), le roi Faysal fit retirer le grand édicule qui le couvrait et le remplacer par la châsse actuelle afin de libérer le mataf."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى", fr: "Et adoptez pour lieu de prière le Maqâm d’Ibrâhîm.", ref: "Sourate al-Baqara (2), verset 125" }
+    { intro: "Allah dit :", ar: "وَٱتَّخِذُواْ مِن مَّقَامِ إِبۡرَٰهِـۧمَ مُصَلّٗى", fr: "Et adoptez pour lieu de prière le Maqâm d’Ibrâhîm.", ref: "Sourate al-Baqara (2), verset 125" }
   ],
   anecdotes: [
     "Ce verset est l’un de ceux qui « confirmèrent » l’avis de ʿUmar : il avait dit au Prophète ﷺ « Et si nous adoptions le Maqâm d’Ibrâhîm comme lieu de prière ? », et le verset descendit (rapporté par al-Bukhârî, n° 402).",
@@ -144,7 +144,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Au fil des siècles, le puits fut comblé et oublié. ʿAbd al-Muttalib, grand-père du Prophète ﷺ, en retrouva l’emplacement après des visions en songe et le recreusa avec son fils al-Hârith. Aujourd’hui, le puits, profond d’une trentaine de mètres, est pompé et l’eau filtrée par le projet du roi ʿAbdallâh (usine de Kudayy, 2010), puis distribuée dans les deux mosquées et en bouteilles."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ a dit au sujet de cette eau :", ar: "إِنَّهَا مُبَارَكَةٌ، إِنَّهَا طَعَامُ طُعْمٍ", fr: "Elle est bénie ; c’est une nourriture qui rassasie.", ref: "Rapporté par Muslim (n° 2473)" },
+    { intro: "Le Prophète ﷺ a dit au sujet de cette eau :", ar: "إِنَّهَا مُبَارَكَةٌ إِنَّهَا طَعَامُ طُعْمٍ", fr: "Elle est bénie ; c’est une nourriture qui rassasie.", ref: "Rapporté par Muslim (n° 2473)" },
     { intro: "Le Prophète ﷺ a dit :", ar: "مَاءُ زَمْزَمَ لِمَا شُرِبَ لَهُ", fr: "L’eau de Zamzam vaut pour ce pour quoi on la boit.", ref: "Rapporté par Ibn Mâjah (n° 3062) et Ahmad ; authentifié par al-Albânî" }
   ],
   anecdotes: [
@@ -170,7 +170,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Entre les deux collines, des lumières vertes signalent l’ancien fond de la vallée, où Hâjar pressait le pas parce qu’elle perdait de vue son fils : les hommes y trottinent, suivant la Sunna."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ", fr: "Safâ et Marwa font partie des rites sacrés d’Allah.", ref: "Sourate al-Baqara (2), verset 158" }
+    { intro: "Allah dit :", ar: "إِنَّ ٱلصَّفَا وَٱلۡمَرۡوَةَ مِن شَعَآئِرِ ٱللَّهِ", fr: "Safâ et Marwa font partie des rites sacrés d’Allah.", ref: "Sourate al-Baqara (2), verset 158" }
   ],
   anecdotes: [
     "C’est du haut de Safâ que le Prophète ﷺ appela publiquement Quraysh pour la première fois lorsque fut révélé « Et avertis les gens de ta proche parenté » : il demanda « Si je vous annonçais qu’une cavalerie s’apprête à vous attaquer derrière cette vallée, me croiriez-vous ? » Ils répondirent : « Nous n’avons jamais constaté de toi de mensonge » (rapporté par al-Bukhârî, n° 4770).",
@@ -194,7 +194,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Entre l’angle yéménite et la Pierre noire, le Prophète ﷺ récitait : « Seigneur, accorde-nous une belle part ici-bas et une belle part dans l’au-delà, et préserve-nous du châtiment du Feu. »"
   ],
   textes: [
-    { intro: "Invocation récitée entre les deux angles :", ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", fr: "Seigneur, accorde-nous une belle part ici-bas et une belle part dans l’au-delà, et préserve-nous du châtiment du Feu.", ref: "Sourate al-Baqara (2), verset 201 ; rapporté par Abû Dâwûd (n° 1892)" }
+    { intro: "Invocation récitée entre les deux angles :", ar: "رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ ﴿٢٠١﴾", fr: "Seigneur, accorde-nous une belle part ici-bas et une belle part dans l’au-delà, et préserve-nous du châtiment du Feu.", ref: "Sourate al-Baqara (2), verset 201 ; rapporté par Abû Dâwûd (n° 1892)" }
   ],
   anecdotes: [
     "Muʿâwiya touchait les quatre angles ; Ibn ʿAbbâs lui fit remarquer que seuls deux angles étaient touchés par le Prophète ﷺ. Muʿâwiya répondit : « Rien de la Maison n’est délaissé. » Ach-Châfiʿî commenta plus tard que délaisser ce que le Prophète ﷺ a délaissé n’est pas délaisser la Maison, mais suivre la Sunna.",
@@ -241,7 +241,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La maison passa à son cousin ʿAqîl ibn Abî Tâlib, puis fut transformée en lieu de prière par al-Khayzurân, mère du calife Hârûn ar-Rachîd. Afin d’empêcher les pratiques excessives qui s’y développaient, on y construisit en 1370 H (1951), à l’initiative du cheikh ʿAbbâs Qattân, une bibliothèque publique : la Bibliothèque de La Mecque, qui abrite des manuscrits et ouvrages anciens."
   ],
   textes: [
-    { intro: "Interrogé sur le jeûne du lundi, le Prophète ﷺ répondit :", ar: "ذَاكَ يَوْمٌ وُلِدْتُ فِيهِ، وَيَوْمٌ بُعِثْتُ أَوْ أُنْزِلَ عَلَيَّ فِيهِ", fr: "C’est le jour où je suis né, et le jour où j’ai été envoyé — ou : où la révélation est descendue sur moi.", ref: "Rapporté par Muslim (n° 1162)" }
+    { intro: "Interrogé sur le jeûne du lundi, le Prophète ﷺ répondit :", ar: "ذَاكَ يَوْمٌ وُلِدْتُ فِيهِ وَيَوْمٌ بُعِثْتُ أَوْ أُنْزِلَ عَلَىَّ فِيهِ", fr: "C’est le jour où je suis né, et le jour où j’ai été envoyé — ou : où la révélation est descendue sur moi.", ref: "Rapporté par Muslim (n° 1162)" }
   ],
   anecdotes: [
     "L’authenticité exacte de l’emplacement n’est pas établie de façon certaine ; il s’agit de la localisation retenue par la tradition historique mecquoise.",
@@ -288,8 +288,8 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La montagne culmine à environ 640 m d’altitude. La grotte elle-même est petite (environ 3,7 m de long sur 1,6 m de large) ; son ouverture est orientée de sorte que l’on peut apercevoir la direction de la Kaaba. Le sentier comporte plus d’un millier de marches."
   ],
   textes: [
-    { intro: "Les premiers versets révélés :", ar: "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ۝ خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ ۝ اقْرَأْ وَرَبُّكَ الْأَكْرَمُ", fr: "Lis, au nom de ton Seigneur qui a créé, qui a créé l’homme d’une adhérence. Lis ! Et ton Seigneur est le Très-Généreux.", ref: "Sourate al-ʿAlaq (96), versets 1 à 3 ; récit complet rapporté par al-Bukhârî (n° 3)" },
-    { intro: "Khadîja dit au Prophète ﷺ pour le rassurer :", ar: "كَلَّا وَاللَّهِ مَا يُخْزِيكَ اللَّهُ أَبَدًا، إِنَّكَ لَتَصِلُ الرَّحِمَ، وَتَحْمِلُ الْكَلَّ، وَتَكْسِبُ الْمَعْدُومَ، وَتَقْرِي الضَّيْفَ، وَتُعِينُ عَلَى نَوَائِبِ الْحَقِّ", fr: "Non, par Allah ! Allah ne t’humiliera jamais : tu entretiens les liens de parenté, tu prends en charge le faible, tu procures à l’indigent ce qui lui manque, tu honores l’hôte et tu viens en aide face aux épreuves du destin.", ref: "Rapporté par al-Bukhârî (n° 3)" }
+    { intro: "Les premiers versets révélés :", ar: "ٱقۡرَأۡ بِٱسۡمِ رَبِّكَ ٱلَّذِي خَلَقَ ﴿١﴾ خَلَقَ ٱلۡإِنسَٰنَ مِنۡ عَلَقٍ ﴿٢﴾ ٱقۡرَأۡ وَرَبُّكَ ٱلۡأَكۡرَمُ ﴿٣﴾", fr: "Lis, au nom de ton Seigneur qui a créé, qui a créé l’homme d’une adhérence. Lis ! Et ton Seigneur est le Très-Généreux.", ref: "Sourate al-ʿAlaq (96), versets 1 à 3 ; récit complet rapporté par al-Bukhârî (n° 3)" },
+    { intro: "Khadîja dit au Prophète ﷺ pour le rassurer :", ar: "كَلاَّ وَاللَّهِ مَا يُخْزِيكَ اللَّهُ أَبَدًا، إِنَّكَ لَتَصِلُ الرَّحِمَ، وَتَحْمِلُ الْكَلَّ، وَتَكْسِبُ الْمَعْدُومَ، وَتَقْرِي الضَّيْفَ، وَتُعِينُ عَلَى نَوَائِبِ الْحَقِّ", fr: "Non, par Allah ! Allah ne t’humiliera jamais : tu entretiens les liens de parenté, tu prends en charge le faible, tu procures à l’indigent ce qui lui manque, tu honores l’hôte et tu viens en aide face aux épreuves du destin.", ref: "Rapporté par al-Bukhârî (n° 3)" }
   ],
   anecdotes: [
     "Lors du miracle de la fente de la lune, les gens de La Mecque virent la lune se scinder en deux, si bien qu’ils aperçurent le mont Hirâ’ entre les deux moitiés (rapporté par al-Bukhârî, n° 3868).",
@@ -337,8 +337,8 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Les poursuivants arrivèrent jusqu’à l’entrée de la grotte. Abû Bakr dit : « Si l’un d’eux regardait sous ses pieds, il nous verrait. » Le Prophète ﷺ répondit par la parole célèbre rapportée ci-dessous. Le récit de la toile d’araignée et des colombes à l’entrée de la grotte figure dans certains ouvrages de sîra, mais sa chaîne de transmission est jugée faible par plusieurs spécialistes."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا", fr: "… lorsqu’il disait à son compagnon : « Ne t’afflige pas, Allah est avec nous. »", ref: "Sourate at-Tawba (9), verset 40" },
-    { intro: "Le Prophète ﷺ dit à Abû Bakr dans la grotte :", ar: "مَا ظَنُّكَ يَا أَبَا بَكْرٍ بِاثْنَيْنِ اللَّهُ ثَالِثُهُمَا", fr: "Que penses-tu, ô Abû Bakr, de deux personnes dont Allah est le troisième ?", ref: "Rapporté par al-Bukhârî (n° 3653) et Muslim (n° 2381)" }
+    { intro: "Allah dit :", ar: "إِذۡ يَقُولُ لِصَٰحِبِهِۦ لَا تَحۡزَنۡ إِنَّ ٱللَّهَ مَعَنَا", fr: "… lorsqu’il disait à son compagnon : « Ne t’afflige pas, Allah est avec nous. »", ref: "Sourate at-Tawba (9), verset 40" },
+    { intro: "Le Prophète ﷺ dit à Abû Bakr dans la grotte :", ar: "مَا ظَنُّكَ يَا أَبَا بَكْرٍ بِاثْنَيْنِ اللَّهُ ثَالِثُهُمَا", fr: "Que penses-tu, ô Abû Bakr, de deux personnes dont Allah est le troisième ?", ref: "Rapporté par al-Bukhârî (n° 3653) et Muslim (n° 2381)" }
   ],
   anecdotes: [
     "Quraysh promit cent chamelles à quiconque ramènerait le Prophète ﷺ mort ou vif ; Surâqa ibn Mâlik les poursuivit, mais sa monture s’enfonça par trois fois dans le sable. Il demanda un écrit de sauvegarde et finit plus tard par embrasser l’Islam.",
@@ -363,7 +363,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Pendant des siècles, la colline fut couverte de maisons. Elle a été en grande partie nivelée et accueille aujourd’hui le palais royal d’as-Safâ, qui surplombe la mosquée."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ répondit à l’ange des montagnes :", ar: "بَلْ أَرْجُو أَنْ يُخْرِجَ اللَّهُ مِنْ أَصْلَابِهِمْ مَنْ يَعْبُدُ اللَّهَ وَحْدَهُ لَا يُشْرِكُ بِهِ شَيْئًا", fr: "J’espère plutôt qu’Allah fera sortir de leurs reins des gens qui adoreront Allah seul, sans rien Lui associer.", ref: "Rapporté par al-Bukhârî (n° 3231) et Muslim (n° 1795)" }
+    { intro: "Le Prophète ﷺ répondit à l’ange des montagnes :", ar: "بَلْ أَرْجُو أَنْ يُخْرِجَ اللَّهُ مِنْ أَصْلاَبِهِمْ مَنْ يَعْبُدُ اللَّهَ وَحْدَهُ لاَ يُشْرِكُ بِهِ شَيْئًا", fr: "J’espère plutôt qu’Allah fera sortir de leurs reins des gens qui adoreront Allah seul, sans rien Lui associer.", ref: "Rapporté par al-Bukhârî (n° 3231) et Muslim (n° 1795)" }
   ],
   anecdotes: [
     "Selon les historiens de La Mecque, c’est du haut d’Abû Qubays que l’appel au Hajj aurait été lancé par Ibrâhîm ; ce récit, rapporté de certains Successeurs, n’a pas de chaîne remontant au Prophète ﷺ."
@@ -386,7 +386,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Y reposent aussi, selon les sources historiques, Asmâ’ bint Abî Bakr et son fils ʿAbdallâh ibn az-Zubayr, ainsi que de nombreux savants des siècles suivants. Conformément à la Sunna, les tombes sont aujourd’hui à peine marquées, sans coupoles ni constructions."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ a dit de Khadîja :", ar: "إِنِّي قَدْ رُزِقْتُ حُبَّهَا", fr: "Son amour m’a été accordé.", ref: "Rapporté par Muslim (n° 2435)" }
+    { intro: "Le Prophète ﷺ a dit de Khadîja :", ar: "إِنِّي قَدْ رُزِقْتُ حُبَّهَا", fr: "Son amour m’a été accordé.", ref: "Rapporté par Muslim (n° 2435)" }
   ],
   anecdotes: [
     "Khadîja fut la première personne à croire au message ; le Prophète ﷺ ne prit aucune autre épouse de son vivant.",
@@ -410,7 +410,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La mosquée est aussi appelée « Masjid al-Bayʿa » (de l’allégeance) ou « Masjid al-Haras » (des gardes), car les gardiens de La Mecque y avaient leur point de ronde. Le bâtiment actuel date de l’époque saoudienne."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "قُلْ أُوحِيَ إِلَيَّ أَنَّهُ اسْتَمَعَ نَفَرٌ مِّنَ الْجِنِّ فَقَالُوا إِنَّا سَمِعْنَا قُرْآنًا عَجَبًا", fr: "Dis : « Il m’a été révélé qu’un groupe de djinns prêta l’oreille, puis dit : “Nous avons entendu une Lecture merveilleuse.” »", ref: "Sourate al-Jinn (72), verset 1" }
+    { intro: "Allah dit :", ar: "قُلۡ أُوحِيَ إِلَيَّ أَنَّهُ ٱسۡتَمَعَ نَفَرٞ مِّنَ ٱلۡجِنِّ فَقَالُوٓاْ إِنَّا سَمِعۡنَا قُرۡءَانًا عَجَبٗا ﴿١﴾", fr: "Dis : « Il m’a été révélé qu’un groupe de djinns prêta l’oreille, puis dit : “Nous avons entendu une Lecture merveilleuse.” »", ref: "Sourate al-Jinn (72), verset 1" }
   ],
   anecdotes: [
     "Interrogé sur ce qui l’avait informé de la présence des djinns, un Compagnon rapporta : « Un arbre l’en a informé » (rapporté par al-Bukhârî, n° 3859)."
@@ -433,7 +433,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "at-Tanʿîm est situé en dehors des limites du Haram (le « hill ») ; celui qui se trouve à La Mecque doit sortir vers le hill pour entrer en ihrâm pour la ʿumra. La mosquée a été considérablement agrandie à l’époque saoudienne, avec deux minarets et de vastes espaces pour se laver et changer de vêtements."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ dit à ʿAbd ar-Rahmân ibn Abî Bakr :", ar: "اخْرُجْ بِأُخْتِكَ مِنَ الْحَرَمِ فَلْتُهِلَّ بِعُمْرَةٍ", fr: "Sors avec ta sœur hors du Haram, afin qu’elle entre en état de sacralisation pour une ʿumra.", ref: "Rapporté par al-Bukhârî (n° 1560) et Muslim (n° 1211)" }
+    { intro: "Le Prophète ﷺ dit à ʿAbd ar-Rahmân ibn Abî Bakr :", ar: "اخْرُجْ بِأُخْتِكَ مِنَ الْحَرَمِ، فَلْتُهِلَّ بِعُمْرَةٍ", fr: "Sors avec ta sœur hors du Haram, afin qu’elle entre en état de sacralisation pour une ʿumra.", ref: "Rapporté par al-Bukhârî (n° 1560) et Muslim (n° 1211)" }
   ],
   anecdotes: [
     "Des bornes (ansâb) marquent les limites du Haram de La Mecque ; selon les historiens, elles furent posées par Ibrâhîm sur indication de Jibrîl, puis renouvelées par le Prophète ﷺ l’année de la conquête. Les plus récentes sont des arches sur les grandes routes.",
@@ -457,7 +457,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Certains jeunes Ansâr s’en émurent. Le Prophète ﷺ les réunit et leur adressa un discours qui les fit pleurer jusqu’à mouiller leur barbe, leur demandant s’ils n’étaient pas satisfaits que les gens repartent avec des moutons et des chameaux, tandis qu’eux repartiraient avec le Messager d’Allah dans leurs demeures. Puis il entra de nuit en ihrâm pour une ʿumra, l’accomplit et revint à al-Jiʿrâna avant l’aube."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ dit aux Ansâr :", ar: "أَلَا تَرْضَوْنَ أَنْ يَذْهَبَ النَّاسُ بِالشَّاةِ وَالْبَعِيرِ، وَتَذْهَبُونَ بِالنَّبِيِّ ﷺ إِلَى رِحَالِكُمْ", fr: "N’êtes-vous pas satisfaits que les gens s’en aillent avec les moutons et les chameaux, tandis que vous retournez dans vos demeures avec le Prophète ﷺ ?", ref: "Rapporté par al-Bukhârî (n° 4330) et Muslim (n° 1061)" }
+    { intro: "Le Prophète ﷺ dit aux Ansâr :", ar: "أَتَرْضَوْنَ أَنْ يَذْهَبَ النَّاسُ بِالشَّاةِ وَالْبَعِيرِ، وَتَذْهَبُونَ بِالنَّبِيِّ ﷺ إِلَى رِحَالِكُمْ", fr: "Êtes-vous satisfaits que les gens s’en aillent avec les moutons et les chameaux, tandis que vous retournez dans vos demeures avec le Prophète ﷺ ?", ref: "Rapporté par al-Bukhârî (n° 4330) ; sens proche chez Muslim (n° 1061)" }
   ],
   anecdotes: [
     "Le Prophète ﷺ accomplit quatre ʿumra dans sa vie, toutes durant le mois de Dhû al-Qaʿda, sauf celle jointe à son Hajj : celle de Hudaybiyya, celle de l’année suivante, celle d’al-Jiʿrâna et celle de son Hajj (rapporté par al-Bukhârî, n° 1778).",
@@ -482,7 +482,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Les conditions semblaient défavorables aux musulmans, au point que ʿUmar s’en émut ; mais la trêve permit à l’Islam de se répandre comme jamais, et deux ans plus tard La Mecque était conquise."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "لَّقَدْ رَضِيَ اللَّهُ عَنِ الْمُؤْمِنِينَ إِذْ يُبَايِعُونَكَ تَحْتَ الشَّجَرَةِ", fr: "Allah a très certainement agréé les croyants quand ils t’ont prêté allégeance sous l’arbre.", ref: "Sourate al-Fath (48), verset 18" }
+    { intro: "Allah dit :", ar: "لَّقَدۡ رَضِيَ ٱللَّهُ عَنِ ٱلۡمُؤۡمِنِينَ إِذۡ يُبَايِعُونَكَ تَحۡتَ ٱلشَّجَرَةِ", fr: "Allah a très certainement agréé les croyants quand ils t’ont prêté allégeance sous l’arbre.", ref: "Sourate al-Fath (48), verset 18" }
   ],
   anecdotes: [
     "L’année suivante, les Compagnons ne parvinrent pas à s’accorder sur l’emplacement de l’arbre ; Ibn ʿUmar dit que ce fut une miséricorde d’Allah (rapporté par al-Bukhârî, n° 2958).",
@@ -508,7 +508,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Depuis l’incendie de 1997, les tentes sont en fibre de verre ignifugée, climatisées ; on en compte plus de 100 000, organisées par pays et par agences."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "وَاذْكُرُوا اللَّهَ فِي أَيَّامٍ مَّعْدُودَاتٍ", fr: "Et invoquez Allah durant des jours comptés.", ref: "Sourate al-Baqara (2), verset 203" }
+    { intro: "Allah dit :", ar: "وَٱذۡكُرُواْ ٱللَّهَ فِيٓ أَيَّامٖ مَّعۡدُودَٰتٖ", fr: "Et invoquez Allah durant des jours comptés.", ref: "Sourate al-Baqara (2), verset 203" }
   ],
   anecdotes: [
     "Le Prophète ﷺ a dit des jours de Tachrîq : « Ce sont des jours où l’on mange, où l’on boit et où l’on invoque Allah » (rapporté par Muslim, n° 1141) ; il est donc interdit d’y jeûner, sauf exception pour le pèlerin sans bête de sacrifice.",
@@ -533,7 +533,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La mosquée a été reconstruite à plusieurs reprises (notamment par les Mamelouks au IXe siècle de l’Hégire) ; le bâtiment actuel, inauguré en 1407 H, peut accueillir plusieurs dizaines de milliers de fidèles et compte quatre minarets."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ dit à Minâ, dans un sermon :", ar: "نَضَّرَ اللَّهُ امْرَأً سَمِعَ مَقَالَتِي فَوَعَاهَا وَحَفِظَهَا وَبَلَّغَهَا", fr: "Qu’Allah illumine le visage d’un homme qui a entendu ma parole, l’a comprise, retenue, puis transmise.", ref: "Rapporté par at-Tirmidhî (n° 2658) et Ibn Mâjah (n° 3056) ; authentifié par al-Albânî" }
+    { intro: "Le Prophète ﷺ dit à Minâ, dans un sermon :", ar: "نَضَّرَ اللَّهُ امْرَأً سَمِعَ مَقَالَتِي فَوَعَاهَا وَحَفِظَهَا وَبَلَّغَهَا", fr: "Qu’Allah illumine le visage d’un homme qui a entendu ma parole, l’a comprise, retenue, puis transmise.", ref: "Rapporté par at-Tirmidhî (n° 2658) et Ibn Mâjah (n° 3056) ; authentifié par al-Albânî" }
   ],
   anecdotes: [
     "Pendant les jours de Tachrîq, ʿUthmân pria quatre rakʿa complètes à Minâ ; Ibn Masʿûd le désapprouva mais pria derrière lui, disant : « La divergence est un mal » (rapporté par Abû Dâwûd, n° 1960) — exemple célèbre d’attachement à l’unité."
@@ -556,7 +556,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La mosquée fut construite sur ordre du calife abbasside Abû Jaʿfar al-Mansûr en 144 H. Longtemps cachée par des constructions, elle a été dégagée et restaurée lors des travaux du pont des Jamarât."
   ],
   textes: [
-    { intro: "ʿUbâda ibn as-Sâmit, présent au premier serment, rapporte que le Prophète ﷺ leur dit :", ar: "بَايِعُونِي عَلَى أَنْ لَا تُشْرِكُوا بِاللَّهِ شَيْئًا، وَلَا تَسْرِقُوا، وَلَا تَزْنُوا، وَلَا تَقْتُلُوا أَوْلَادَكُمْ", fr: "Prêtez-moi allégeance pour que vous n’associiez rien à Allah, que vous ne voliez pas, que vous ne forniquiez pas et que vous ne tuiez pas vos enfants…", ref: "Rapporté par al-Bukhârî (n° 18) et Muslim (n° 1709)" }
+    { intro: "ʿUbâda ibn as-Sâmit, présent au premier serment, rapporte que le Prophète ﷺ leur dit :", ar: "بَايِعُونِي عَلَى أَنْ لاَ تُشْرِكُوا بِاللَّهِ شَيْئًا، وَلاَ تَسْرِقُوا، وَلاَ تَزْنُوا، وَلاَ تَقْتُلُوا أَوْلاَدَكُمْ", fr: "Prêtez-moi allégeance pour que vous n’associiez rien à Allah, que vous ne voliez pas, que vous ne forniquiez pas et que vous ne tuiez pas vos enfants…", ref: "Rapporté par al-Bukhârî (n° 18) et Muslim (n° 1709)" }
   ],
   anecdotes: [
     "Al-ʿAbbâs, oncle du Prophète ﷺ, encore non musulman, assista au second serment pour s’assurer que les gens de Yathrib protégeraient sérieusement son neveu.",
@@ -580,7 +580,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Plusieurs savants expliquent cette hâte par le fait que ce serait le lieu où Allah châtia l’armée de l’éléphant d’Abraha ; d’autres avancent d’autres raisons. Les historiens ne s’accordent pas sur l’emplacement exact de ce châtiment."
   ],
   textes: [
-    { intro: "Allah dit, au sujet de l’armée de l’éléphant :", ar: "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ", fr: "N’as-tu pas vu comment ton Seigneur a traité les gens de l’Éléphant ?", ref: "Sourate al-Fîl (105), verset 1" }
+    { intro: "Allah dit, au sujet de l’armée de l’éléphant :", ar: "أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ ﴿١﴾", fr: "N’as-tu pas vu comment ton Seigneur a traité les gens de l’Éléphant ?", ref: "Sourate al-Fîl (105), verset 1" }
   ],
   anecdotes: [
     "Ibn al-Qayyim rapporte que le Prophète ﷺ avait l’habitude de presser le pas dans les lieux où un châtiment avait frappé des peuples, comme il le fit en passant par al-Hijr (Madâ’in Sâlih)."
@@ -603,7 +603,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Al-Machʿar al-Harâm désigne une petite colline de Muzdalifa (appelée Quzah), aujourd’hui occupée par une grande mosquée du même nom. Le Prophète ﷺ dit : « Je me suis arrêté ici, et tout Muzdalifa est lieu de station. »"
   ],
   textes: [
-    { intro: "Allah dit :", ar: "فَإِذَا أَفَضْتُم مِّنْ عَرَفَاتٍ فَاذْكُرُوا اللَّهَ عِندَ الْمَشْعَرِ الْحَرَامِ", fr: "Puis, quand vous déferlez depuis ʿArafât, invoquez Allah près du Machʿar al-Harâm.", ref: "Sourate al-Baqara (2), verset 198" }
+    { intro: "Allah dit :", ar: "فَإِذَآ أَفَضۡتُم مِّنۡ عَرَفَٰتٖ فَٱذۡكُرُواْ ٱللَّهَ عِندَ ٱلۡمَشۡعَرِ ٱلۡحَرَامِ", fr: "Puis, quand vous déferlez depuis ʿArafât, invoquez Allah près du Machʿar al-Harâm.", ref: "Sourate al-Baqara (2), verset 198" }
   ],
   anecdotes: [
     "Le Prophète ﷺ permit aux personnes faibles, aux femmes et aux enfants de quitter Muzdalifa après le coucher de la lune, pour éviter la foule (rapporté par al-Bukhârî et Muslim, d’après Asmâ’ et Ibn ʿAbbâs).",
@@ -629,8 +629,8 @@ window.LIEUX = (window.LIEUX || []).concat([
   ],
   textes: [
     { intro: "Le Prophète ﷺ a dit :", ar: "الْحَجُّ عَرَفَةُ", fr: "Le Hajj, c’est ʿArafa.", ref: "Rapporté par at-Tirmidhî (n° 889), Abû Dâwûd (n° 1949), an-Nasâ’î et Ibn Mâjah ; authentifié par al-Albânî" },
-    { intro: "Allah dit :", ar: "الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا", fr: "Aujourd’hui, J’ai parachevé pour vous votre religion, accompli sur vous Mon bienfait, et J’agrée l’Islam comme religion pour vous.", ref: "Sourate al-Mâ’ida (5), verset 3 ; révélé à ʿArafât (al-Bukhârî n° 45)" },
-    { intro: "Le Prophète ﷺ a dit :", ar: "وَقَفْتُ هَاهُنَا وَعَرَفَةُ كُلُّهَا مَوْقِفٌ", fr: "Je me suis tenu ici, et tout ʿArafa est lieu de station.", ref: "Rapporté par Muslim (n° 1218)" }
+    { intro: "Allah dit :", ar: "ٱلۡيَوۡمَ أَكۡمَلۡتُ لَكُمۡ دِينَكُمۡ وَأَتۡمَمۡتُ عَلَيۡكُمۡ نِعۡمَتِي وَرَضِيتُ لَكُمُ ٱلۡإِسۡلَٰمَ دِينٗا", fr: "Aujourd’hui, J’ai parachevé pour vous votre religion, accompli sur vous Mon bienfait, et J’agrée l’Islam comme religion pour vous.", ref: "Sourate al-Mâ’ida (5), verset 3 ; révélé à ʿArafât (al-Bukhârî n° 45)" },
+    { intro: "Le Prophète ﷺ a dit :", ar: "وَقَفْتُ هَا هُنَا وَعَرَفَةُ كُلُّهَا مَوْقِفٌ", fr: "Je me suis tenu ici, et tout ʿArafa est lieu de station.", ref: "Rapporté par Muslim (n° 1218)" }
   ],
   anecdotes: [
     "Un juif dit à ʿUmar qu’un verset de leur Livre, s’il était descendu sur eux, ils en auraient fait un jour de fête ; ʿUmar répondit qu’il savait exactement le jour et le lieu de sa révélation : à ʿArafât, un vendredi (rapporté par al-Bukhârî, n° 45).",
@@ -655,7 +655,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La première mosquée fut construite au IIe siècle de l’Hégire. L’édifice actuel, l’un des plus grands du pays, couvre plus de 110 000 m² et accueille jusqu’à 350 000 fidèles. Sa partie avant se trouve dans la vallée d’ʿUrana, qui ne fait pas partie d’ʿArafât : des panneaux l’indiquent."
   ],
   textes: [
-    { intro: "Dans son sermon d’adieu, le Prophète ﷺ dit :", ar: "إِنَّ دِمَاءَكُمْ وَأَمْوَالَكُمْ حَرَامٌ عَلَيْكُمْ، كَحُرْمَةِ يَوْمِكُمْ هَذَا، فِي شَهْرِكُمْ هَذَا، فِي بَلَدِكُمْ هَذَا", fr: "Votre sang et vos biens vous sont sacrés, comme est sacré ce jour-ci, dans ce mois-ci, dans cette cité-ci.", ref: "Rapporté par Muslim (n° 1218)" }
+    { intro: "Dans son sermon d’adieu, le Prophète ﷺ dit :", ar: "إِنَّ دِمَاءَكُمْ وَأَمْوَالَكُمْ حَرَامٌ عَلَيْكُمْ كَحُرْمَةِ يَوْمِكُمْ هَذَا فِي شَهْرِكُمْ هَذَا فِي بَلَدِكُمْ هَذَا", fr: "Votre sang et vos biens vous sont sacrés, comme est sacré ce jour-ci, dans ce mois-ci, dans cette cité-ci.", ref: "Rapporté par Muslim (n° 1218)" }
   ],
   anecdotes: [
     "À la fin du sermon, le Prophète ﷺ demanda : « Qu’allez-vous dire de moi ? » Ils répondirent qu’il avait transmis et conseillé ; il leva l’index vers le ciel, puis l’abaissa vers les gens en disant : « Ô Allah, sois témoin », trois fois.",
@@ -702,7 +702,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Le changement de la kiswa, autrefois effectué le 9 Dhû al-Hijja, a lieu depuis 1444 H (2022) dans la nuit du 1er Muharram."
   ],
   textes: [
-    { intro: "Verset brodé, entre autres, sur la ceinture (hizâm) de la kiswa :", ar: "وَطَهِّرْ بَيْتِيَ لِلطَّائِفِينَ وَالْقَائِمِينَ وَالرُّكَّعِ السُّجُودِ", fr: "Et purifie Ma Maison pour ceux qui tournent autour, pour ceux qui s’y tiennent debout et pour ceux qui s’inclinent et se prosternent.", ref: "Sourate al-Hajj (22), verset 26" }
+    { intro: "Verset brodé, entre autres, sur la ceinture (hizâm) de la kiswa :", ar: "وَطَهِّرۡ بَيۡتِيَ لِلطَّآئِفِينَ وَٱلۡقَآئِمِينَ وَٱلرُّكَّعِ ٱلسُّجُودِ ﴿٢٦﴾", fr: "Et purifie Ma Maison pour ceux qui tournent autour, pour ceux qui s’y tiennent debout et pour ceux qui s’inclinent et se prosternent.", ref: "Sourate al-Hajj (22), verset 26" }
   ],
   anecdotes: [
     "Une kiswa nécessite environ 670 kg de soie naturelle teinte en noir et plus de 120 kg de fils d’or et d’argent ; sa fabrication prend près d’un an.",

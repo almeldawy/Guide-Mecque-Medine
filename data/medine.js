@@ -14,9 +14,9 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Après deux incendies (654 H et 886 H), le sultan mamelouk Qâytbây la reconstruisit. La partie ottomane encore visible, aux colonnes et coupoles de pierre rouge, date du sultan ʿAbd al-Majîd (1265–1277 H). L’époque saoudienne a multiplié sa superficie : extension du roi ʿAbdulʿazîz (1372 H), extension monumentale du roi Fahd (1405–1414 H) avec ses 27 coupoles coulissantes, puis les 250 parasols géants installés sous le roi ʿAbdallâh."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ a dit :", ar: "صَلَاةٌ فِي مَسْجِدِي هَذَا خَيْرٌ مِنْ أَلْفِ صَلَاةٍ فِيمَا سِوَاهُ إِلَّا الْمَسْجِدَ الْحَرَامَ", fr: "Une prière dans ma mosquée que voici est meilleure que mille prières ailleurs, à l’exception de la Mosquée sacrée.", ref: "Rapporté par al-Bukhârî (n° 1190) et Muslim (n° 1394)" },
-    { intro: "Le Prophète ﷺ a dit au sujet de Médine :", ar: "إِنَّ الْإِيمَانَ لَيَأْرِزُ إِلَى الْمَدِينَةِ كَمَا تَأْرِزُ الْحَيَّةُ إِلَى جُحْرِهَا", fr: "La foi se repliera vers Médine comme le serpent se replie dans son terrier.", ref: "Rapporté par al-Bukhârî (n° 1876) et Muslim (n° 147)" },
-    { intro: "Le Prophète ﷺ a invoqué :", ar: "اللَّهُمَّ حَبِّبْ إِلَيْنَا الْمَدِينَةَ كَحُبِّنَا مَكَّةَ أَوْ أَشَدَّ", fr: "Ô Allah, fais-nous aimer Médine comme nous aimons La Mecque, ou davantage.", ref: "Rapporté par al-Bukhârî (n° 1889) et Muslim (n° 1376)" }
+    { intro: "ʿUthmân, assiégé, rappela aux Compagnons cette parole du Prophète ﷺ :", ar: "صَلاَةٌ فِي مَسْجِدِي هَذَا خَيْرٌ مِنْ أَلْفِ صَلاَةٍ فِيمَا سِوَاهُ إِلاَّ الْمَسْجِدَ الْحَرَامَ", fr: "Une prière dans ma mosquée que voici est meilleure que mille prières ailleurs, à l’exception de la Mosquée sacrée.", ref: "Rapporté par al-Bukhârî (n° 1190) et Muslim (n° 1394)" },
+    { intro: "Le Prophète ﷺ a dit au sujet de Médine :", ar: "إِنَّ الإِيمَانَ لَيَأْرِزُ إِلَى الْمَدِينَةِ كَمَا تَأْرِزُ الْحَيَّةُ إِلَى جُحْرِهَا", fr: "La foi se repliera vers Médine comme le serpent se replie dans son terrier.", ref: "Rapporté par al-Bukhârî (n° 1876) et Muslim (n° 147)" },
+    { intro: "Le Prophète ﷺ a invoqué :", ar: "اللَّهُمَّ حَبِّبْ إِلَيْنَا الْمَدِينَةَ كَحُبِّنَا مَكَّةَ أَوْ أَشَدَّ", fr: "Ô Allah, fais-nous aimer Médine comme nous aimons La Mecque, ou davantage.", ref: "Rapporté par al-Bukhârî (n° 1889) et Muslim (n° 1376)" }
   ],
   anecdotes: [
     "Les parasols de l’esplanade, conçus par l’entreprise allemande SL Rasch, s’ouvrent à l’aube et se replient le soir ; chacun couvre près de 600 m².",
@@ -42,7 +42,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Le mihrâb dit « prophétique » marque l’emplacement où le Prophète ﷺ dirigeait la prière ; la niche actuelle a été réalisée par le sultan Qâytbây en 888 H."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ a dit :", ar: "مَا بَيْنَ بَيْتِي وَمِنْبَرِي رَوْضَةٌ مِنْ رِيَاضِ الْجَنَّةِ، وَمِنْبَرِي عَلَى حَوْضِي", fr: "Ce qui se trouve entre ma maison et mon minbar est un jardin parmi les jardins du Paradis, et mon minbar est au-dessus de mon Bassin.", ref: "Rapporté par al-Bukhârî (n° 1196) et Muslim (n° 1391)" }
+    { intro: "Le Prophète ﷺ a dit :", ar: "مَا بَيْنَ بَيْتِي وَمِنْبَرِي رَوْضَةٌ مِنْ رِيَاضِ الْجَنَّةِ، وَمِنْبَرِي عَلَى حَوْضِي", fr: "Ce qui se trouve entre ma maison et mon minbar est un jardin parmi les jardins du Paradis, et mon minbar est au-dessus de mon Bassin.", ref: "Rapporté par al-Bukhârî (n° 1196) et Muslim (n° 1391)" }
   ],
   anecdotes: [
     "Plus de dix millions de visites de la Rawda ont été enregistrées en 2024, selon les autorités, d’où le système de réservation.",
@@ -67,8 +67,8 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La grille dorée que longent aujourd’hui les visiteurs comporte trois ouvertures : la première fait face à la tombe du Prophète ﷺ, la deuxième à celle d’Abû Bakr, la troisième à celle de ʿUmar."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ a dit :", ar: "لَا تَجْعَلُوا بُيُوتَكُمْ قُبُورًا، وَلَا تَجْعَلُوا قَبْرِي عِيدًا، وَصَلُّوا عَلَيَّ فَإِنَّ صَلَاتَكُمْ تَبْلُغُنِي حَيْثُ كُنْتُمْ", fr: "Ne faites pas de vos maisons des tombes et ne faites pas de ma tombe un lieu de rassemblement périodique ; priez sur moi, car votre prière sur moi me parvient où que vous soyez.", ref: "Rapporté par Abû Dâwûd (n° 2042) ; authentifié par al-Albânî" },
-    { intro: "Ibn ʿUmar, lorsqu’il revenait de voyage, se tenait devant la tombe et disait :", ar: "السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ، السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، السَّلَامُ عَلَيْكَ يَا أَبَتَاهْ", fr: "Que la paix soit sur toi, ô Messager d’Allah ; que la paix soit sur toi, ô Abû Bakr ; que la paix soit sur toi, ô mon père.", ref: "Rapporté par Mâlik dans al-Muwatta’ et par al-Bayhaqî" }
+    { intro: "Le Prophète ﷺ a dit :", ar: "لاَ تَجْعَلُوا بُيُوتَكُمْ قُبُورًا وَلاَ تَجْعَلُوا قَبْرِي عِيدًا وَصَلُّوا عَلَىَّ فَإِنَّ صَلاَتَكُمْ تَبْلُغُنِي حَيْثُ كُنْتُمْ", fr: "Ne faites pas de vos maisons des tombes et ne faites pas de ma tombe un lieu de rassemblement périodique ; priez sur moi, car votre prière sur moi me parvient où que vous soyez.", ref: "Rapporté par Abû Dâwûd (n° 2042) ; authentifié par al-Albânî" },
+    { intro: "Ibn ʿUmar, lorsqu’il revenait de voyage, se tenait devant la tombe et disait :", ar: "السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ، السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ، السَّلَامُ عَلَيْكَ يَا أَبَتَاهُ", fr: "Que la paix soit sur toi, ô Messager d’Allah ; que la paix soit sur toi, ô Abû Bakr ; que la paix soit sur toi, ô mon père.", ref: "Rapporté par ʿAbd ar-Razzâq (al-Musannaf, n° 6724), Ibn Abî Chayba et al-Bayhaqî ; authentifié par Ibn Hajar et al-Albânî" }
   ],
   anecdotes: [
     "ʿÂ’icha disait : « Sans cela (la crainte qu’on en fasse un lieu de prière), sa tombe aurait été exposée ; mais on a craint qu’elle ne soit prise comme mosquée » (rapporté par al-Bukhârî, n° 1330).",
@@ -78,7 +78,7 @@ window.LIEUX = (window.LIEUX || []).concat([
   chiffres: [["Décès du Prophète ﷺ", "11 H / 632, à 63 ans"], ["Première coupole", "678 H"], ["Couleur verte", "Depuis 1253 H / 1837"]],
   statut: "La visite consiste à saluer le Prophète ﷺ, puis Abû Bakr et ʿUmar, avec retenue et voix basse. On ne s’adresse pas au Prophète ﷺ pour lui demander ce que seul Allah accorde ; l’invocation se fait tournée vers la qibla. On ne touche ni n’embrasse la grille. Selon de nombreux savants (dont Ibn Bâz), les femmes ne visitent pas les tombes, y compris celle-ci ; elles saluent le Prophète ﷺ de partout.",
   pratique: "Le passage devant la grille se fait en file continue, en dehors des heures de prière ; les agents demandent d’avancer sans s’arrêter.",
-  sources: ["Sahîh al-Bukhârî n° 1330 et 1389", "Sunan Abî Dâwûd n° 2042", "Muwatta’ de Mâlik", "Ibn Taymiyya, al-Iqtidâ’"]
+  sources: ["Sahîh al-Bukhârî n° 1330 et 1389", "Sunan Abî Dâwûd n° 2042", "Musannaf de ʿAbd ar-Razzâq", "Ibn Taymiyya, al-Iqtidâ’"]
 },
 {
   id: "minbar-colonnes", ville: "medine", cat: "sacre",
@@ -93,7 +93,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Le minbar d’origine disparut dans l’incendie de 654 H. Le minbar actuel, en marbre blanc finement sculpté et doré, fut offert par le sultan ottoman Murâd III en 998 H (1590)."
   ],
   textes: [
-    { intro: "Jâbir ibn ʿAbdallâh raconte qu’une fois le minbar installé :", ar: "فَسَمِعْنَا لِذَلِكَ الْجِذْعِ صَوْتًا كَصَوْتِ الْعِشَارِ، حَتَّى جَاءَ النَّبِيُّ ﷺ فَوَضَعَ يَدَهُ عَلَيْهَا فَسَكَنَتْ", fr: "Nous entendîmes ce tronc émettre un son semblable à celui des chamelles pleines, jusqu’à ce que le Prophète ﷺ vienne poser sa main sur lui ; alors il se calma.", ref: "Rapporté par al-Bukhârî (n° 3585)" }
+    { intro: "Jâbir ibn ʿAbdallâh raconte qu’une fois le minbar installé :", ar: "فَسَمِعْنَا لِذَلِكَ الْجِذْعِ صَوْتًا كَصَوْتِ الْعِشَارِ، حَتَّى جَاءَ النَّبِيُّ ﷺ فَوَضَعَ يَدَهُ عَلَيْهَا فَسَكَنَتْ", fr: "Nous entendîmes ce tronc émettre un son semblable à celui des chamelles pleines, jusqu’à ce que le Prophète ﷺ vienne poser sa main sur lui ; alors il se calma.", ref: "Rapporté par al-Bukhârî (n° 3585)" }
   ],
   anecdotes: [
     "Al-Hasan al-Basrî, en racontant ce hadith, pleurait et disait : « Ô serviteurs d’Allah, un morceau de bois éprouve de la nostalgie pour le Messager d’Allah ﷺ ; vous êtes plus en droit d’avoir de la nostalgie pour lui. »",
@@ -117,7 +117,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Parmi eux : Abû Hurayra, Abû Dharr al-Ghifârî, Bilâl, Suhayb, Salmân, Ka‘b ibn Mâlik et bien d’autres. Une plateforme surélevée, située derrière la chambre, en perpétue l’emplacement ; les fidèles y lisent le Coran."
   ],
   textes: [
-    { intro: "Abû Hurayra a décrit les gens de la Suffa :", ar: "وَأَهْلُ الصُّفَّةِ أَضْيَافُ الْإِسْلَامِ، لَا يَأْوُونَ إِلَى أَهْلٍ وَلَا مَالٍ وَلَا عَلَى أَحَدٍ", fr: "Les gens de la Suffa étaient les hôtes de l’Islam : ils n’avaient ni famille, ni biens, ni personne vers qui se tourner.", ref: "Rapporté par al-Bukhârî (n° 6452)" }
+    { intro: "Abû Hurayra a décrit les gens de la Suffa :", ar: "وَأَهْلُ الصُّفَّةِ أَضْيَافُ الإِسْلاَمِ، لاَ يَأْوُونَ إِلَى أَهْلٍ وَلاَ مَالٍ، وَلاَ عَلَى أَحَدٍ", fr: "Les gens de la Suffa étaient les hôtes de l’Islam : ils n’avaient ni famille, ni biens, ni personne vers qui se tourner.", ref: "Rapporté par al-Bukhârî (n° 6452)" }
   ],
   anecdotes: [
     "Affamé, Abû Hurayra vit le Prophète ﷺ recevoir un bol de lait ; celui-ci lui demanda d’appeler tous les gens de la Suffa. Tous burent à satiété dans ce seul bol, puis Abû Hurayra, puis le Prophète ﷺ en dernier (rapporté par al-Bukhârî, n° 6452).",
@@ -141,8 +141,8 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Au fil des siècles, des coupoles furent élevées sur certaines tombes. Elles furent rasées en 1344 H (1925), conformément à la Sunna qui interdit de construire sur les tombes. Le cimetière, agrandi plusieurs fois, couvre aujourd’hui environ 180 000 m² et accueille encore les défunts de la mosquée."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ sortait la nuit vers al-Baqîʿ et disait :", ar: "السَّلَامُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ، وَأَتَاكُمْ مَا تُوعَدُونَ غَدًا مُؤَجَّلُونَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، اللَّهُمَّ اغْفِرْ لِأَهْلِ بَقِيعِ الْغَرْقَدِ", fr: "Que la paix soit sur vous, demeure de gens croyants. Ce qui vous a été promis pour demain vous est parvenu, vous qui êtes en attente. Et nous allons, si Allah le veut, vous rejoindre. Ô Allah, pardonne aux gens de Baqîʿ al-Gharqad.", ref: "Rapporté par Muslim (n° 974)" },
-    { intro: "Le jour de la mort d’Ibrâhîm, le soleil s’éclipsa ; les gens y virent un signe lié à sa mort. Le Prophète ﷺ dit :", ar: "إِنَّ الشَّمْسَ وَالْقَمَرَ لَا يَنْكَسِفَانِ لِمَوْتِ أَحَدٍ وَلَا لِحَيَاتِهِ", fr: "Le soleil et la lune ne s’éclipsent ni pour la mort ni pour la vie de quiconque.", ref: "Rapporté par al-Bukhârî (n° 1043) et Muslim (n° 915)" }
+    { intro: "Le Prophète ﷺ sortait la nuit vers al-Baqîʿ et disait :", ar: "السَّلاَمُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ وَأَتَاكُمْ مَا تُوعَدُونَ غَدًا مُؤَجَّلُونَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لاَحِقُونَ اللَّهُمَّ اغْفِرْ لأَهْلِ بَقِيعِ الْغَرْقَدِ", fr: "Que la paix soit sur vous, demeure de gens croyants. Ce qui vous a été promis pour demain vous est parvenu, vous qui êtes en attente. Et nous allons, si Allah le veut, vous rejoindre. Ô Allah, pardonne aux gens de Baqîʿ al-Gharqad.", ref: "Rapporté par Muslim (n° 974)" },
+    { intro: "Le jour de la mort d’Ibrâhîm, le soleil s’éclipsa ; les gens y virent un signe lié à sa mort. Le Prophète ﷺ dit :", ar: "إِنَّ الشَّمْسَ وَالْقَمَرَ لاَ يَنْكَسِفَانِ لِمَوْتِ أَحَدٍ وَلاَ لِحَيَاتِهِ", fr: "Le soleil et la lune ne s’éclipsent ni pour la mort ni pour la vie de quiconque.", ref: "Rapporté par al-Bukhârî (n° 1043) et Muslim (n° 915)" }
   ],
   anecdotes: [
     "« Gharqad » est le nom d’un arbuste épineux (nitraria) qui poussait autrefois en abondance sur le terrain.",
@@ -167,9 +167,9 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La mosquée fut rebâtie par ʿUthmân, puis par ʿUmar ibn ʿAbd al-ʿAzîz, qui lui ajouta le premier minaret. En 1406 H, le roi Fahd la fit entièrement reconstruire sur des plans de l’architecte égyptien ʿAbd al-Wâhid al-Wakîl, avec ses quatre minarets et ses six coupoles blanches. Un nouveau projet d’extension, annoncé en 2022, doit multiplier sa capacité par dix."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "لَّمَسْجِدٌ أُسِّسَ عَلَى التَّقْوَىٰ مِنْ أَوَّلِ يَوْمٍ أَحَقُّ أَن تَقُومَ فِيهِ ۚ فِيهِ رِجَالٌ يُحِبُّونَ أَن يَتَطَهَّرُوا ۚ وَاللَّهُ يُحِبُّ الْمُطَّهِّرِينَ", fr: "Une mosquée fondée dès le premier jour sur la piété est plus digne que tu t’y tiennes debout (pour prier). On y trouve des hommes qui aiment se purifier, et Allah aime ceux qui se purifient.", ref: "Sourate at-Tawba (9), verset 108" },
-    { intro: "Le Prophète ﷺ a dit :", ar: "مَنْ تَطَهَّرَ فِي بَيْتِهِ ثُمَّ أَتَى مَسْجِدَ قُبَاءٍ فَصَلَّى فِيهِ صَلَاةً كَانَ لَهُ كَأَجْرِ عُمْرَةٍ", fr: "Celui qui se purifie chez lui, puis se rend à la mosquée de Qubâ’ et y accomplit une prière, aura une récompense semblable à celle d’une ʿumra.", ref: "Rapporté par Ibn Mâjah (n° 1412) et an-Nasâ’î (n° 699) ; authentifié par al-Albânî" },
-    { intro: "Ibn ʿUmar rapporte :", ar: "كَانَ النَّبِيُّ ﷺ يَأْتِي مَسْجِدَ قُبَاءٍ كُلَّ سَبْتٍ، مَاشِيًا وَرَاكِبًا", fr: "Le Prophète ﷺ se rendait à la mosquée de Qubâ’ chaque samedi, à pied ou monté.", ref: "Rapporté par al-Bukhârî (n° 1193) et Muslim (n° 1399)" }
+    { intro: "Allah dit :", ar: "لَّمَسۡجِدٌ أُسِّسَ عَلَى ٱلتَّقۡوَىٰ مِنۡ أَوَّلِ يَوۡمٍ أَحَقُّ أَن تَقُومَ فِيهِۚ فِيهِ رِجَالٞ يُحِبُّونَ أَن يَتَطَهَّرُواْۚ وَٱللَّهُ يُحِبُّ ٱلۡمُطَّهِّرِينَ ﴿١٠٨﴾", fr: "Une mosquée fondée dès le premier jour sur la piété est plus digne que tu t’y tiennes debout (pour prier). On y trouve des hommes qui aiment se purifier, et Allah aime ceux qui se purifient.", ref: "Sourate at-Tawba (9), verset 108" },
+    { intro: "Le Prophète ﷺ a dit :", ar: "مَنْ تَطَهَّرَ فِي بَيْتِهِ، ثُمَّ أَتَى مَسْجِدَ قُبَاءٍ، فَصَلَّى فِيهِ صَلاَةً، كَانَ لَهُ كَأَجْرِ عُمْرَةٍ", fr: "Celui qui se purifie chez lui, puis se rend à la mosquée de Qubâ’ et y accomplit une prière, aura une récompense semblable à celle d’une ʿumra.", ref: "Rapporté par Ibn Mâjah (n° 1412) et an-Nasâ’î (n° 699) ; authentifié par al-Albânî" },
+    { intro: "Ibn ʿUmar rapporte :", ar: "كَانَ النَّبِيُّ ﷺ يَأْتِي مَسْجِدَ قُبَاءٍ كُلَّ سَبْتٍ مَاشِيًا وَرَاكِبًا", fr: "Le Prophète ﷺ se rendait à la mosquée de Qubâ’ chaque samedi, à pied ou monté.", ref: "Rapporté par al-Bukhârî (n° 1193) et Muslim (n° 1399)" }
   ],
   anecdotes: [
     "Les exégètes divergent sur la mosquée visée par le verset : Qubâ’ selon le contexte, mais le Prophète ﷺ a désigné aussi sa propre mosquée (Muslim, n° 1398). Les deux mosquées partagent ce mérite.",
@@ -194,7 +194,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La mosquée garda longtemps deux niches de prière. Lors de sa reconstruction en 1408 H (1987), sous la direction de l’architecte ʿAbd al-Wâhid al-Wakîl, l’ancien mihrâb orienté vers Jérusalem fut supprimé, pour éviter toute confusion ; une inscription rappelle son emplacement."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "قَدْ نَرَىٰ تَقَلُّبَ وَجْهِكَ فِي السَّمَاءِ ۖ فَلَنُوَلِّيَنَّكَ قِبْلَةً تَرْضَاهَا ۚ فَوَلِّ وَجْهَكَ شَطْرَ الْمَسْجِدِ الْحَرَامِ", fr: "Certes, Nous te voyons tourner le visage vers le ciel. Nous allons donc t’orienter vers une direction qui te plaira. Tourne donc ton visage vers la Mosquée sacrée.", ref: "Sourate al-Baqara (2), verset 144" }
+    { intro: "Allah dit :", ar: "قَدۡ نَرَىٰ تَقَلُّبَ وَجۡهِكَ فِي ٱلسَّمَآءِۖ فَلَنُوَلِّيَنَّكَ قِبۡلَةٗ تَرۡضَىٰهَاۚ فَوَلِّ وَجۡهَكَ شَطۡرَ ٱلۡمَسۡجِدِ ٱلۡحَرَامِ", fr: "Certes, Nous te voyons tourner le visage vers le ciel. Nous allons donc t’orienter vers une direction qui te plaira. Tourne donc ton visage vers la Mosquée sacrée.", ref: "Sourate al-Baqara (2), verset 144" }
   ],
   anecdotes: [
     "Al-Barâ’ ibn ʿÂzib raconte qu’un homme ayant prié avec le Prophète ﷺ vers la Kaaba passa devant une mosquée dont les fidèles étaient inclinés ; il les informa, et ils se tournèrent tels qu’ils étaient (al-Bukhârî, n° 40).",
@@ -218,7 +218,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Le petit oratoire fut rebâti à de nombreuses reprises. La mosquée actuelle, avec sa coupole principale et son minaret élancé, a été reconstruite en 1409 H sous le roi Fahd."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا نُودِيَ لِلصَّلَاةِ مِن يَوْمِ الْجُمُعَةِ فَاسْعَوْا إِلَىٰ ذِكْرِ اللَّهِ وَذَرُوا الْبَيْعَ", fr: "Ô vous qui croyez ! Quand on appelle à la prière du vendredi, accourez à l’invocation d’Allah et laissez tout commerce.", ref: "Sourate al-Jumuʿa (62), verset 9" }
+    { intro: "Allah dit :", ar: "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ إِذَا نُودِيَ لِلصَّلَوٰةِ مِن يَوۡمِ ٱلۡجُمُعَةِ فَٱسۡعَوۡاْ إِلَىٰ ذِكۡرِ ٱللَّهِ وَذَرُواْ ٱلۡبَيۡعَ", fr: "Ô vous qui croyez ! Quand on appelle à la prière du vendredi, accourez à l’invocation d’Allah et laissez tout commerce.", ref: "Sourate al-Jumuʿa (62), verset 9" }
   ],
   anecdotes: [
     "La toute première prière du vendredi à Médine avait eu lieu avant l’Hégire, dirigée par Asʿad ibn Zurâra dans un lieu appelé Naqîʿ al-Khadimât (rapporté par Abû Dâwûd, n° 1069).",
@@ -242,7 +242,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Le bâtiment actuel, aux six petites coupoles grises et à la façade de basalte, a été édifié par le sultan ottoman ʿAbd al-Majîd en 1275 H et restauré à l’époque saoudienne. Non loin se trouvent des mosquées attribuées à Abû Bakr, ʿUmar et ʿAlî, élevées à des époques ultérieures."
   ],
   textes: [
-    { intro: "Abû Saʿîd al-Khudrî rapporte :", ar: "كَانَ رَسُولُ اللَّهِ ﷺ يَخْرُجُ يَوْمَ الْفِطْرِ وَالْأَضْحَى إِلَى الْمُصَلَّى، فَأَوَّلُ شَيْءٍ يَبْدَأُ بِهِ الصَّلَاةُ", fr: "Le Messager d’Allah ﷺ sortait le jour de la Rupture et le jour du Sacrifice vers le musallâ ; la première chose par laquelle il commençait était la prière.", ref: "Rapporté par al-Bukhârî (n° 956) et Muslim (n° 889)" }
+    { intro: "Abû Saʿîd al-Khudrî rapporte :", ar: "كَانَ رَسُولُ اللَّهِ ﷺ يَخْرُجُ يَوْمَ الْفِطْرِ وَالأَضْحَى إِلَى الْمُصَلَّى، فَأَوَّلُ شَىْءٍ يَبْدَأُ بِهِ الصَّلاَةُ", fr: "Le Messager d’Allah ﷺ sortait le jour de la Rupture et le jour du Sacrifice vers le musallâ ; la première chose par laquelle il commençait était la prière.", ref: "Rapporté par al-Bukhârî (n° 956) et Muslim (n° 889)" }
   ],
   anecdotes: [
     "Le nom « al-Ghamâma » (le nuage) viendrait d’un récit selon lequel un nuage aurait ombragé le Prophète ﷺ alors qu’il priait pour la pluie ; ce récit n’a pas de chaîne authentique.",
@@ -266,7 +266,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Un bâtiment couvert subsista longtemps ; l’emplacement est aujourd’hui aménagé en jardin clos, signalé par une plaque."
   ],
   textes: [
-    { intro: "Abû Bakr dit aux Ansâr ce jour-là :", ar: "نَحْنُ الْأُمَرَاءُ وَأَنْتُمُ الْوُزَرَاءُ", fr: "À nous le commandement, et à vous le vizirat (le conseil).", ref: "Rapporté par al-Bukhârî (n° 3668)" }
+    { intro: "Abû Bakr dit aux Ansâr ce jour-là :", ar: "نَحْنُ الأُمَرَاءُ وَأَنْتُمُ الْوُزَرَاءُ", fr: "À nous le commandement, et à vous le vizirat (le conseil).", ref: "Rapporté par al-Bukhârî (n° 3668)" }
   ],
   anecdotes: [
     "Le jour même, ʿUmar, bouleversé, refusait de croire à la mort du Prophète ﷺ ; Abû Bakr récita : « Muhammad n’est qu’un messager — des messagers sont passés avant lui… » (3:144), et ce fut comme si les gens entendaient ce verset pour la première fois.",
@@ -290,7 +290,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La mosquée a été reconstruite en 1418 H et conserve son nom, « la mosquée de l’exaucement »."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ dit :", ar: "سَأَلْتُ رَبِّي ثَلَاثًا، فَأَعْطَانِي ثِنْتَيْنِ وَمَنَعَنِي وَاحِدَةً: سَأَلْتُ رَبِّي أَنْ لَا يُهْلِكَ أُمَّتِي بِالسَّنَةِ فَأَعْطَانِيهَا، وَسَأَلْتُهُ أَنْ لَا يُهْلِكَ أُمَّتِي بِالْغَرَقِ فَأَعْطَانِيهَا، وَسَأَلْتُهُ أَنْ لَا يَجْعَلَ بَأْسَهُمْ بَيْنَهُمْ فَمَنَعَنِيهَا", fr: "J’ai demandé trois choses à mon Seigneur ; Il m’en a accordé deux et m’en a refusé une. Je Lui ai demandé de ne pas anéantir ma communauté par la famine, et Il me l’a accordé ; de ne pas l’anéantir par la noyade, et Il me l’a accordé ; et que leur violence ne soit pas tournée les uns contre les autres, et Il me l’a refusé.", ref: "Rapporté par Muslim (n° 2890)" }
+    { intro: "Le Prophète ﷺ dit :", ar: "سَأَلْتُ رَبِّي ثَلاَثًا فَأَعْطَانِي ثِنْتَيْنِ وَمَنَعَنِي وَاحِدَةً سَأَلْتُ رَبِّي أَنْ لاَ يُهْلِكَ أُمَّتِي بِالسَّنَةِ فَأَعْطَانِيهَا وَسَأَلْتُهُ أَنْ لاَ يُهْلِكَ أُمَّتِي بِالْغَرَقِ فَأَعْطَانِيهَا وَسَأَلْتُهُ أَنْ لاَ يَجْعَلَ بَأْسَهُمْ بَيْنَهُمْ فَمَنَعَنِيهَا", fr: "J’ai demandé trois choses à mon Seigneur ; Il m’en a accordé deux et m’en a refusé une. Je Lui ai demandé de ne pas anéantir ma communauté par la famine, et Il me l’a accordé ; de ne pas l’anéantir par la noyade, et Il me l’a accordé ; et que leur violence ne soit pas tournée les uns contre les autres, et Il me l’a refusé.", ref: "Rapporté par Muslim (n° 2890)" }
   ],
   anecdotes: [
     "Ce hadith est souvent cité par les savants pour mettre en garde contre les dissensions et les combats entre musulmans, épreuve que le Prophète ﷺ a annoncée."
@@ -314,8 +314,8 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Soixante-dix Compagnons tombèrent en martyrs, dont Hamza, l’oncle du Prophète ﷺ. Le Prophète ﷺ fut blessé : sa joue fut entaillée et une dent brisée. Les Compagnons se regroupèrent autour de lui sur les pentes de la montagne."
   ],
   textes: [
-    { intro: "En voyant Uhud, le Prophète ﷺ dit :", ar: "هَذَا جَبَلٌ يُحِبُّنَا وَنُحِبُّهُ", fr: "Voici une montagne qui nous aime et que nous aimons.", ref: "Rapporté par al-Bukhârî (n° 4084) et Muslim (n° 1365)" },
-    { intro: "Le Prophète ﷺ gravit Uhud avec Abû Bakr, ʿUmar et ʿUthmân ; la montagne trembla, et il dit :", ar: "اثْبُتْ أُحُدُ، فَإِنَّمَا عَلَيْكَ نَبِيٌّ وَصِدِّيقٌ وَشَهِيدَانِ", fr: "Reste calme, Uhud ! Il n’y a sur toi qu’un prophète, un véridique et deux martyrs.", ref: "Rapporté par al-Bukhârî (n° 3675)" }
+    { intro: "En voyant Uhud, le Prophète ﷺ dit :", ar: "هَذَا جَبَلٌ يُحِبُّنَا وَنُحِبُّهُ", fr: "Voici une montagne qui nous aime et que nous aimons.", ref: "Rapporté par al-Bukhârî (n° 4084) et Muslim (n° 1365)" },
+    { intro: "Le Prophète ﷺ gravit Uhud avec Abû Bakr, ʿUmar et ʿUthmân ; la montagne trembla, et il dit :", ar: "اثْبُتْ أُحُدُ فَإِنَّمَا عَلَيْكَ نَبِيٌّ وَصِدِّيقٌ وَشَهِيدَانِ", fr: "Reste calme, Uhud ! Il n’y a sur toi qu’un prophète, un véridique et deux martyrs.", ref: "Rapporté par al-Bukhârî (n° 3675)" }
   ],
   anecdotes: [
     "La prophétie se réalisa : ʿUmar et ʿUthmân moururent tous deux assassinés.",
@@ -340,7 +340,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Musʿab ibn ʿUmayr, jeune Mecquois autrefois raffiné et vêtu des plus beaux habits, tomba en portant l’étendard ; on ne trouva pour le couvrir qu’un manteau trop court : on couvrit sa tête et l’on mit sur ses pieds de l’herbe d’idhkhir."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "وَلَا تَحْسَبَنَّ الَّذِينَ قُتِلُوا فِي سَبِيلِ اللَّهِ أَمْوَاتًا ۚ بَلْ أَحْيَاءٌ عِندَ رَبِّهِمْ يُرْزَقُونَ", fr: "Ne pense pas que ceux qui ont été tués dans le sentier d’Allah soient morts. Ils sont au contraire vivants auprès de leur Seigneur, bien pourvus.", ref: "Sourate Âl ʿImrân (3), verset 169" }
+    { intro: "Allah dit :", ar: "وَلَا تَحۡسَبَنَّ ٱلَّذِينَ قُتِلُواْ فِي سَبِيلِ ٱللَّهِ أَمۡوَٰتَۢاۚ بَلۡ أَحۡيَآءٌ عِندَ رَبِّهِمۡ يُرۡزَقُونَ ﴿١٦٩﴾", fr: "Ne pense pas que ceux qui ont été tués dans le sentier d’Allah soient morts. Ils sont au contraire vivants auprès de leur Seigneur, bien pourvus.", ref: "Sourate Âl ʿImrân (3), verset 169" }
   ],
   anecdotes: [
     "Huit ans après la bataille, le Prophète ﷺ sortit prier sur les martyrs d’Uhud, comme on fait ses adieux aux vivants et aux morts (al-Bukhârî, n° 4042).",
@@ -365,7 +365,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Les sables accumulés ont réduit sa hauteur au fil des siècles ; elle est aujourd’hui entourée d’escaliers et d’une esplanade."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ dit aux archers :", ar: "إِنْ رَأَيْتُمُونَا تَخْطَفُنَا الطَّيْرُ فَلَا تَبْرَحُوا مَكَانَكُمْ هَذَا حَتَّى أُرْسِلَ إِلَيْكُمْ", fr: "Même si vous voyiez les oiseaux nous arracher (nos chairs), ne quittez pas cette position avant que je ne vous envoie chercher.", ref: "Rapporté par al-Bukhârî (n° 3039)" }
+    { intro: "Le Prophète ﷺ dit aux archers :", ar: "إِنْ رَأَيْتُمُونَا تَخْطَفُنَا الطَّيْرُ، فَلاَ تَبْرَحُوا مَكَانَكُمْ هَذَا حَتَّى أُرْسِلَ إِلَيْكُمْ", fr: "Même si vous voyiez les oiseaux nous arracher (nos chairs), ne quittez pas cette position avant que je ne vous envoie chercher.", ref: "Rapporté par al-Bukhârî (n° 3039)" }
   ],
   anecdotes: [
     "Le Coran tire la leçon de l’événement : « Parmi vous, il en est qui désiraient la vie d’ici-bas, et parmi vous il en est qui désiraient l’au-delà » (3:152).",
@@ -390,8 +390,8 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Sur les pentes du mont Salʿ se trouvaient plusieurs petites mosquées, appelées « les Sept Mosquées » et attribuées à Salmân, Abû Bakr, ʿUmar, ʿAlî ou Fâtima ; ces attributions sont tardives et sans fondement. Seule Masjid al-Fath est liée par un récit à l’invocation du Prophète ﷺ. La plupart ont été démolies ou remplacées par la grande mosquée du Khandaq."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ إِذْ جَاءَتْكُمْ جُنُودٌ فَأَرْسَلْنَا عَلَيْهِمْ رِيحًا وَجُنُودًا لَّمْ تَرَوْهَا", fr: "Ô vous qui croyez ! Rappelez-vous le bienfait d’Allah sur vous, quand des armées vous sont venues, et que Nous avons envoyé contre elles un vent et des armées que vous ne voyiez pas.", ref: "Sourate al-Ahzâb (33), verset 9" },
-    { intro: "Pendant le creusement, le Prophète ﷺ chantait avec les Compagnons :", ar: "اللَّهُمَّ إِنَّ الْعَيْشَ عَيْشُ الْآخِرَهْ، فَاغْفِرْ لِلْأَنْصَارِ وَالْمُهَاجِرَهْ", fr: "Ô Allah, la vraie vie est celle de l’au-delà ; pardonne donc aux Ansâr et aux Muhâjirûn.", ref: "Rapporté par al-Bukhârî (n° 2834) et Muslim (n° 1805)" }
+    { intro: "Allah dit :", ar: "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ نِعۡمَةَ ٱللَّهِ عَلَيۡكُمۡ إِذۡ جَآءَتۡكُمۡ جُنُودٞ فَأَرۡسَلۡنَا عَلَيۡهِمۡ رِيحٗا وَجُنُودٗا لَّمۡ تَرَوۡهَا", fr: "Ô vous qui croyez ! Rappelez-vous le bienfait d’Allah sur vous, quand des armées vous sont venues, et que Nous avons envoyé contre elles un vent et des armées que vous ne voyiez pas.", ref: "Sourate al-Ahzâb (33), verset 9" },
+    { intro: "Pendant le creusement, le Prophète ﷺ chantait avec les Compagnons :", ar: "اللَّهُمَّ إِنَّ الْعَيْشَ عَيْشُ الآخِرَهْ فَاغْفِرْ لِلأَنْصَارِ وَالْمُهَاجِرَهْ", fr: "Ô Allah, la vraie vie est celle de l’au-delà ; pardonne donc aux Ansâr et aux Muhâjirûn.", ref: "Rapporté par al-Bukhârî (n° 2834) et Muslim (n° 1805)" }
   ],
   anecdotes: [
     "Jâbir ibn ʿAbdallâh, voyant la faim du Prophète ﷺ qui s’était attaché une pierre sur le ventre, prépara en secret une petite chèvre et un peu d’orge ; le Prophète ﷺ invita tous les creuseurs, environ mille hommes, qui mangèrent à satiété, et la marmite restait pleine (al-Bukhârî, n° 4101).",
@@ -416,7 +416,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Selon des reportages largement diffusés, la palmeraie qui entoure le puits est gérée depuis des siècles comme un waqf au nom de ʿUthmân ; ses revenus seraient déposés sur un compte à son nom et réinvestis, notamment dans un immeuble proche de la Mosquée du Prophète."
   ],
   textes: [
-    { intro: "Le Prophète ﷺ a dit :", ar: "مَنْ حَفَرَ رُومَةَ فَلَهُ الْجَنَّةُ", fr: "Celui qui creusera (aménagera) Rûma aura le Paradis.", ref: "Rapporté par al-Bukhârî sous forme suspendue (muʿallaq), chapitre des legs ; voir aussi at-Tirmidhî (n° 3703) et an-Nasâ’î (n° 3608)" }
+    { intro: "Le Prophète ﷺ a dit :", ar: "مَنْ حَفَرَ رُومَةَ فَلَهُ الْجَنَّةُ", fr: "Celui qui creusera (aménagera) Rûma aura le Paradis.", ref: "Rapporté par al-Bukhârî (n° 2778) ; voir aussi at-Tirmidhî (n° 3703) et an-Nasâ’î (n° 3608)" }
   ],
   anecdotes: [
     "Assiégé dans sa maison à la fin de sa vie, ʿUthmân rappela aux insurgés qu’il avait acheté Rûma pour les musulmans… alors qu’on l’empêchait maintenant d’en boire l’eau (rapporté par at-Tirmidhî).",
@@ -440,7 +440,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Après de fortes pluies, l’oued se remplit d’eau (as-sayl), parfois pendant plusieurs jours ; les Médinois viennent alors admirer ce spectacle rare."
   ],
   textes: [
-    { intro: "ʿUmar rapporte avoir entendu le Prophète ﷺ dire, alors qu’il était dans la vallée d’al-ʿAqîq :", ar: "أَتَانِي اللَّيْلَةَ آتٍ مِنْ رَبِّي فَقَالَ: صَلِّ فِي هَذَا الْوَادِي الْمُبَارَكِ، وَقُلْ: عُمْرَةً فِي حَجَّةٍ", fr: "Cette nuit, un envoyé de mon Seigneur est venu me dire : « Prie dans cette vallée bénie, et dis : une ʿumra dans un Hajj. »", ref: "Rapporté par al-Bukhârî (n° 1534)" }
+    { intro: "ʿUmar rapporte avoir entendu le Prophète ﷺ dire, alors qu’il était dans la vallée d’al-ʿAqîq :", ar: "أَتَانِي اللَّيْلَةَ آتٍ مِنْ رَبِّي فَقَالَ صَلِّ فِي هَذَا الْوَادِي الْمُبَارَكِ وَقُلْ عُمْرَةً فِي حَجَّةٍ", fr: "Cette nuit, un envoyé de mon Seigneur est venu me dire : « Prie dans cette vallée bénie, et dis : une ʿumra dans un Hajj. »", ref: "Rapporté par al-Bukhârî (n° 1534)" }
   ],
   anecdotes: [
     "Ce hadith concerne le pèlerinage d’adieu : il est cité dans le débat des savants sur la forme du Hajj du Prophète ﷺ (al-qirân).",
@@ -464,7 +464,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "La mosquée a été entièrement reconstruite et agrandie en 1409 H, avec un minaret de 62 m, de vastes jardins et des centaines de salles d’ablution et de vestiaires."
   ],
   textes: [
-    { intro: "Ibn ʿAbbâs rapporte :", ar: "وَقَّتَ رَسُولُ اللَّهِ ﷺ لِأَهْلِ الْمَدِينَةِ ذَا الْحُلَيْفَةِ", fr: "Le Messager d’Allah ﷺ fixa Dhû al-Hulayfa comme mîqât pour les gens de Médine.", ref: "Rapporté par al-Bukhârî (n° 1524) et Muslim (n° 1181)" }
+    { intro: "Ibn ʿAbbâs rapporte :", ar: "وَقَّتَ رَسُولُ اللَّهِ ﷺ لأَهْلِ الْمَدِينَةِ ذَا الْحُلَيْفَةِ", fr: "Le Messager d’Allah ﷺ fixa Dhû al-Hulayfa comme mîqât pour les gens de Médine.", ref: "Rapporté par al-Bukhârî (n° 1524) et Muslim (n° 1181)" }
   ],
   anecdotes: [
     "Le nom populaire « Abyâr ʿAlî » (les puits de ʿAlî) vient d’une légende selon laquelle ʿAlî y aurait combattu des djinns dans les puits ; Ibn Taymiyya a souligné que ce récit est mensonger.",
@@ -513,7 +513,7 @@ window.LIEUX = (window.LIEUX || []).concat([
   ],
   textes: [
     { intro: "Le Prophète ﷺ a dit :", ar: "مَنْ تَصَبَّحَ كُلَّ يَوْمٍ سَبْعَ تَمَرَاتٍ عَجْوَةً لَمْ يَضُرَّهُ فِي ذَلِكَ الْيَوْمِ سُمٌّ وَلَا سِحْرٌ", fr: "Celui qui mange chaque matin sept dattes ʿajwa, ni poison ni sorcellerie ne lui nuiront ce jour-là.", ref: "Rapporté par al-Bukhârî (n° 5445) et Muslim (n° 2047)" },
-    { intro: "Dans une autre version :", ar: "إِنَّ فِي عَجْوَةِ الْعَالِيَةِ شِفَاءً", fr: "Il y a dans les ʿajwa d’al-ʿÂliya une guérison.", ref: "Rapporté par Muslim (n° 2048)" }
+    { intro: "Dans une autre version :", ar: "إِنَّ فِي عَجْوَةِ الْعَالِيَةِ شِفَاءً", fr: "Il y a dans les ʿajwa d’al-ʿÂliya une guérison.", ref: "Rapporté par Muslim (n° 2048)" }
   ],
   anecdotes: [
     "Les savants ont divergé : la vertu concerne-t-elle uniquement les ʿajwa de Médine, ou toute datte ? Ibn Bâz a retenu qu’on espère ce bienfait pour toute datte de Médine, et même au-delà, tout en reconnaissant la spécificité des ʿajwa.",
@@ -560,7 +560,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Le Mushaf de Médine, calligraphié par le Syrien ʿUthmân Tâhâ, est devenu la référence imprimée la plus diffusée au monde. Le complexe publie aussi des traductions des sens du Coran dans plus de soixante-dix langues, des enregistrements audio et des versions numériques."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ", fr: "C’est Nous qui avons fait descendre le Rappel, et c’est Nous qui en sommes les gardiens.", ref: "Sourate al-Hijr (15), verset 9" }
+    { intro: "Allah dit :", ar: "إِنَّا نَحۡنُ نَزَّلۡنَا ٱلذِّكۡرَ وَإِنَّا لَهُۥ لَحَٰفِظُونَ ﴿٩﴾", fr: "C’est Nous qui avons fait descendre le Rappel, et c’est Nous qui en sommes les gardiens.", ref: "Sourate al-Hijr (15), verset 9" }
   ],
   anecdotes: [
     "Selon le complexe, la production annuelle se compte en dizaines de millions d’exemplaires, et le total distribué dépasse les 300 millions.",
@@ -584,7 +584,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Le musée a été lancé sous l’égide de la Ligue islamique mondiale et inauguré par le gouverneur de Médine, le prince Faysal ibn Salmân. Il présente la biographie du Prophète ﷺ, sa description physique et morale, sa maison, ses expéditions et la civilisation islamique, à travers des dispositifs numériques et des maquettes de Médine à l’époque prophétique."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "لَّقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ", fr: "Vous avez certes dans le Messager d’Allah un excellent modèle.", ref: "Sourate al-Ahzâb (33), verset 21" }
+    { intro: "Allah dit :", ar: "لَّقَدۡ كَانَ لَكُمۡ فِي رَسُولِ ٱللَّهِ أُسۡوَةٌ حَسَنَةٞ", fr: "Vous avez certes dans le Messager d’Allah un excellent modèle.", ref: "Sourate al-Ahzâb (33), verset 21" }
   ],
   anecdotes: [
     "Un parcours guidé entièrement en français est proposé.",
@@ -609,7 +609,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Le cimetière des martyrs de Badr, entouré d’un mur, se trouve au pied du mont al-Malâ’ika (« la montagne des anges », nom populaire)."
   ],
   textes: [
-    { intro: "Allah dit :", ar: "وَلَقَدْ نَصَرَكُمُ اللَّهُ بِبَدْرٍ وَأَنتُمْ أَذِلَّةٌ ۖ فَاتَّقُوا اللَّهَ لَعَلَّكُمْ تَشْكُرُونَ", fr: "Allah vous a donné la victoire à Badr alors que vous étiez faibles. Craignez donc Allah afin que vous soyez reconnaissants.", ref: "Sourate Âl ʿImrân (3), verset 123" },
+    { intro: "Allah dit :", ar: "وَلَقَدۡ نَصَرَكُمُ ٱللَّهُ بِبَدۡرٖ وَأَنتُمۡ أَذِلَّةٞۖ فَٱتَّقُواْ ٱللَّهَ لَعَلَّكُمۡ تَشۡكُرُونَ ﴿١٢٣﴾", fr: "Allah vous a donné la victoire à Badr alors que vous étiez faibles. Craignez donc Allah afin que vous soyez reconnaissants.", ref: "Sourate Âl ʿImrân (3), verset 123" },
     { intro: "Le Prophète ﷺ s’adressa aux chefs de Quraysh jetés dans le puits et dit à ʿUmar, qui s’en étonnait :", ar: "مَا أَنْتُمْ بِأَسْمَعَ لِمَا أَقُولُ مِنْهُمْ", fr: "Vous n’entendez pas mieux qu’eux ce que je dis.", ref: "Rapporté par al-Bukhârî (n° 3976) et Muslim (n° 2874)" }
   ],
   anecdotes: [
@@ -635,7 +635,7 @@ window.LIEUX = (window.LIEUX || []).concat([
     "Après la victoire, le Prophète ﷺ laissa les habitants cultiver les terres contre la moitié de la récolte. Il épousa Safiyya bint Huyayy, fille du chef de la tribu, après l’avoir affranchie. C’est aussi à Khaybar qu’une femme lui offrit une épaule de mouton empoisonnée."
   ],
   textes: [
-    { intro: "La veille de la victoire, le Prophète ﷺ dit :", ar: "لَأُعْطِيَنَّ الرَّايَةَ غَدًا رَجُلًا يُفْتَحُ عَلَى يَدَيْهِ، يُحِبُّ اللَّهَ وَرَسُولَهُ، وَيُحِبُّهُ اللَّهُ وَرَسُولُهُ", fr: "Je remettrai demain l’étendard à un homme par les mains duquel viendra la victoire : il aime Allah et Son Messager, et Allah et Son Messager l’aiment.", ref: "Rapporté par al-Bukhârî (n° 3701) et Muslim (n° 2406)" }
+    { intro: "La veille de la victoire, le Prophète ﷺ dit :", ar: "لأُعْطِيَنَّ هَذِهِ الرَّايَةَ غَدًا رَجُلاً، يَفْتَحُ اللَّهُ عَلَى يَدَيْهِ، يُحِبُّ اللَّهَ وَرَسُولَهُ، وَيُحِبُّهُ اللَّهُ وَرَسُولُهُ", fr: "Je remettrai demain cet étendard à un homme par les mains duquel Allah donnera la victoire : il aime Allah et Son Messager, et Allah et Son Messager l’aiment.", ref: "Rapporté par al-Bukhârî (n° 4210) et Muslim (n° 2406)" }
   ],
   anecdotes: [
     "Le lendemain, l’étendard fut remis à ʿAlî ibn Abî Tâlib, qui souffrait des yeux ; le Prophète ﷺ y appliqua sa salive et il guérit sur-le-champ.",

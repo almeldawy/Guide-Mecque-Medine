@@ -94,6 +94,16 @@
     </div>
   </section>
 
+  <section class="sec bande-rites">
+    <div class="wrap">
+      <div>
+        <h2>Accomplir la ʿumra et le Hajj</h2>
+        <p class="sous">Les rites pas à pas, jour par jour, avec les textes de la Sunna : ihrâm, tawâf, saʿy, ʿArafa, Minâ, et les erreurs à éviter.</p>
+        <div class="cta"><a class="btn or" href="#guide-rites-umra">La ʿumra pas à pas</a><a class="btn" href="#guide-rites-hajj">Le Hajj jour par jour</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec alt">
     <div class="wrap">
       <h2>À ne pas manquer</h2>
@@ -152,11 +162,12 @@
 <div class="vue" id="v-guide">
   <div class="wrap" style="padding-top:24px">
     <h2>Guide</h2>
-    <p class="sous" style="color:var(--mut)">Chronologie, conseils pratiques, lexique et vos lieux enregistrés.</p>
+    <p class="sous" style="color:var(--mut)">Les rites de la ʿumra et du Hajj, la chronologie, les conseils pratiques, le lexique et vos lieux enregistrés.</p>
     <div class="seg" id="g-tabs" role="group" aria-label="Rubriques" style="margin:6px 0 22px;flex-wrap:wrap">
-      <button data-t="chrono" aria-pressed="true">Chronologie</button><button data-t="pratique" aria-pressed="false">Pratique</button><button data-t="lexique" aria-pressed="false">Lexique</button><button data-t="favoris" aria-pressed="false">Mes lieux</button>
+      <button data-t="rites" aria-pressed="true">ʿUmra & Hajj</button><button data-t="chrono" aria-pressed="false">Chronologie</button><button data-t="pratique" aria-pressed="false">Pratique</button><button data-t="lexique" aria-pressed="false">Lexique</button><button data-t="favoris" aria-pressed="false">Mes lieux</button>
     </div>
-    <div id="g-chrono"><ol class="chrono" id="chrono"></ol></div>
+    <div id="g-rites"></div>
+    <div id="g-chrono" hidden><ol class="chrono" id="chrono"></ol></div>
     <div id="g-pratique" hidden></div>
     <div id="g-lexique" hidden><div class="scroll"><table class="lex" id="lex"></table></div></div>
     <div id="g-favoris" hidden></div>
@@ -183,6 +194,7 @@
 <script src="data/mecque.js"></script>
 <script src="data/medine.js"></script>
 <script src="data/extras.js"></script>
+<script src="data/rites.js"></script>
 <script src="lib/leaflet.js"></script>
 <script src="app.js"></script>
 </body>

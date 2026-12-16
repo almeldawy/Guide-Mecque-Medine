@@ -233,10 +233,35 @@ function parcours(id) {
 }
 
 /* ---------- guide ---------- */
+function texteHTML(t) {
+  return `<div class="texte"><p class="intro">${esc(t.intro)}</p><div class="bloc-ar" lang="ar">${esc(t.ar)}</div><p class="bloc-fr">${esc(t.fr)}</p><p class="ref">${esc(t.ref)}</p></div>`;
+}
+function bloc(b) {
+  if (b.t === "p") return `<p>${esc(b.x)}</p>`;
+  if (b.t === "h") return `<h4 class="r-h">${esc(b.x)}</h4>`;
+  if (b.t === "note") return `<div class="r-note">${esc(b.x)}</div>`;
+  if (b.t === "texte") return texteHTML(b);
+  if (b.t === "liste") return `<ul class="r-liste">${b.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  if (b.t === "cartes") return `<div class="r-cartes">${b.items.map(([k, v]) => `<div><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join("")}</div>`;
+  if (b.t === "etapes") return `<ol class="etapes">${b.items.map(([k, v]) => `<li><h4>${esc(k)}</h4><p>${esc(v)}</p></li>`).join("")}</ol>`;
+  if (b.t === "jour") return `<div class="r-jour"><header><b>${esc(b.j)}</b><span>${esc(b.n)}</span>${b.lieu && parId[b.lieu] ? `<a href="#lieu-${b.lieu}">${esc(parId[b.lieu].nom)} →</a>` : ""}</header><ul>${b.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+  if (b.t === "tableau") return `<div class="scroll"><table class="r-tab"><thead><tr>${b.entetes.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.lignes.map(l => `<tr>${l.map((x, k) => `<td data-l="${esc(b.entetes[k])}">${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return "";
+}
+function rites(sid) {
+  const R = window.RITES, s = R.find(x => x.id === sid) || R[0], i = R.indexOf(s);
+  $("#g-rites").innerHTML = `<div class="r-tabs">${R.map(x => `<a class="chip" href="#guide-rites-${x.id}" aria-pressed="${x === s}" style="text-decoration:none;color:inherit">${esc(x.titre)}</a>`).join("")}</div>
+  <div class="r-sec"><h3 class="r-t">${esc(s.titre)}</h3><p class="r-s">${esc(s.sous)}</p>${s.blocs.map(bloc).join("")}
+  <div class="r-nav">${i > 0 ? `<a class="btn" href="#guide-rites-${R[i - 1].id}">← ${esc(R[i - 1].titre)}</a>` : "<span></span>"}${i < R.length - 1 ? `<a class="btn vert" href="#guide-rites-${R[i + 1].id}">${esc(R[i + 1].titre)} →</a>` : ""}</div>
+  <p class="ref">Sources : le long hadith de Jâbir sur le pèlerinage d’adieu (Sahîh Muslim n° 1218), Ibn Bâz (at-Tahqîq wal-Îdâh li-kathîr min masâ’il al-hajj wal-ʿumra), Sâlih Al-Fawzân (al-Mulakhkhas al-Fiqhî, livre du Hajj). Textes arabes vérifiés sur les recueils de hadiths.</p></div>`;
+}
 function guide(t) {
-  t = t || "chrono";
+  t = t || "rites";
+  let sous = "";
+  if (t.startsWith("rites-")) { sous = t.slice(6); t = "rites"; }
   document.querySelectorAll("#g-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
-  ["chrono", "pratique", "lexique", "favoris"].forEach(k => $("#g-" + k).hidden = k !== t);
+  ["rites", "chrono", "pratique", "lexique", "favoris"].forEach(k => $("#g-" + k).hidden = k !== t);
+  if (t === "rites") { rites(sous); const p = document.querySelector('.r-tabs [aria-pressed="true"]'); if (p) p.parentNode.scrollLeft = p.offsetLeft - 16; }
   if (t === "chrono") $("#chrono").innerHTML = window.CHRONO.map(e => `<li><div class="an">${esc(e.an)}<small>${esc(e.h)}</small></div><a href="#lieu-${e.lieu}">${esc(e.t)}<span>${esc(parId[e.lieu].nom)} →</span></a></li>`).join("");
   if (t === "pratique") $("#g-pratique").innerHTML = window.PRATIQUE.map((s, i) => `<details class="acc"${i ? "" : " open"}><summary>${esc(s.titre)}</summary><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`).join("");
   if (t === "lexique") $("#lex").innerHTML = window.LEXIQUE.map(([f, a, d]) => `<tr><td>${esc(f)}</td><td class="ar" lang="ar">${esc(a)}</td><td>${esc(d)}</td></tr>`).join("");
