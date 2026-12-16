@@ -35,6 +35,11 @@ jobs:
         run: python3 outils/osm.py /tmp/osm lieux
         timeout-minutes: 60
         continue-on-error: true
+      - name: Mosquées de La Mecque
+        if: inputs.partie == 'mosquees'
+        run: python3 outils/osm.py /tmp/osm mosquees
+        timeout-minutes: 30
+        continue-on-error: true
       - name: Enregistrer dans la branche « donnees-osm »
         if: always()
         run: |

@@ -46,6 +46,17 @@ for z, bb in (ZONES.items() if PARTIE in ("tout", "lieux") else []):
     if pois: json.dump(pois, open(f"{OUT}/lieux.json", "w"), ensure_ascii=False)
 json.dump(pois, open(f"{OUT}/lieux.json", "w"), ensure_ascii=False)
 
+# 1 bis. mosquées de la région de La Mecque (requêtes découpées)
+if PARTIE == "mosquees":
+    M = []
+    for bb in ["21.38,39.78,21.44,39.86", "21.44,39.78,21.50,39.86", "21.38,39.86,21.44,40.00", "21.30,39.86,21.38,40.00", "21.44,39.86,21.60,40.00", "21.40,39.50,21.50,39.78"]:
+        d = overpass(f'[out:json][timeout:180];(nwr["amenity"="place_of_worship"]["name"]({bb}););out center tags;')
+        for e in d["elements"]:
+            c = e.get("center") or {"lat": e.get("lat"), "lon": e.get("lon")}; t = e.get("tags", {})
+            M.append({"lat": round(c["lat"], 6), "lon": round(c["lon"], 6), "name": t.get("name"), "ar": t.get("name:ar"), "en": t.get("name:en"), "wikidata": t.get("wikidata")})
+        print(bb, len(d["elements"]), flush=True); time.sleep(5)
+    json.dump(M, open(f"{OUT}/mosquees-mecque.json", "w"), ensure_ascii=False)
+
 # 2. restaurants et cafés autour des deux mosquées
 HARAM = {"mecque": (21.42250, 39.82620), "medine": (24.46723, 39.61112)}
 restos = {}
