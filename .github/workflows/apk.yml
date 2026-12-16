@@ -66,7 +66,10 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../Guide-Mecque-Medine.apk
+          # Signature explicite avec la clé fixe du dépôt : chaque nouvelle version s'installe par-dessus l'ancienne
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -f -p 4 app/build/outputs/apk/debug/app-debug.apk aligne.apk
+          "$BT/apksigner" sign --ks ../debug.keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out ../Guide-Mecque-Medine.apk aligne.apk
 
       - name: Vérifier le contenu de l'APK
         run: |
@@ -76,6 +79,8 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/aapt2" dump xmltree Guide-Mecque-Medine.apk --file AndroidManifest.xml | grep -E "LOCATION|INTERNET|versionName" | head -10
           "$BT/apksigner" verify --print-certs Guide-Mecque-Medine.apk | head -3
+          # la signature doit toujours être celle de la clé du dépôt
+          "$BT/apksigner" verify --print-certs Guide-Mecque-Medine.apk | grep -qi "50d5842814fb628fb19e61784e8543551f7e6701fb0b830a0c1885b647366b25"
 
       - uses: actions/upload-artifact@v5
         with:
