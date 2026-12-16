@@ -7,7 +7,7 @@ os.makedirs(OUT, exist_ok=True)
 SERVEURS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
             "https://overpass.private.coffee/api/interpreter"]
 def overpass(q):
-    for essai in range(6):
+    for essai in range(9):
         url = SERVEURS[essai % len(SERVEURS)]
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(),
@@ -15,8 +15,8 @@ def overpass(q):
             with urllib.request.urlopen(req, timeout=400) as r:
                 return json.load(r)
         except Exception as e:
-            print("Overpass", url, "erreur :", e, flush=True); time.sleep(20)
-    raise SystemExit("Overpass indisponible")
+            print("Overpass", url, "erreur :", e, flush=True); time.sleep(45)
+    print("ÉCHEC de la requête :", q[:200], flush=True); return {"elements": []}
 
 ZONES = {
   "mecque": "21.25,39.50,21.65,40.05", "medine": "24.30,39.45,24.65,39.75",
@@ -28,17 +28,12 @@ ZONES = {
 # 1. lieux nommés
 pois = {}
 for z, bb in ZONES.items():
-    q = f"""[out:json][timeout:300];(
- nwr["amenity"="place_of_worship"]["name"]({bb});
- nwr["historic"]["name"]({bb});
- nwr["tourism"~"museum|attraction|viewpoint|artwork"]["name"]({bb});
- nwr["natural"~"peak|cave_entrance|hill|valley|ridge|spring"]["name"]({bb});
- nwr["landuse"="cemetery"]["name"]({bb}); nwr["amenity"="grave_yard"]["name"]({bb});
- nwr["railway"="station"]["name"]({bb}); nwr["man_made"="water_well"]["name"]({bb});
- nwr["leisure"="park"]["name"]({bb}); nwr["amenity"="library"]["name"]({bb});
- nwr["building"]["name"~"مسجد|Masjid|Mosque|متحف|Museum|مكتبة"]({bb});
-);out center tags;"""
-    d = overpass(q); L = []
+    els = []
+    for part in ['nwr["amenity"="place_of_worship"]["name"]', 'nwr["historic"]["name"]', 'nwr["tourism"~"museum|attraction|viewpoint|artwork"]["name"]',
+                 'nwr["natural"~"peak|cave_entrance|hill|valley|ridge|spring"]["name"]', 'nwr["landuse"="cemetery"]["name"]', 'nwr["amenity"="grave_yard"]["name"]',
+                 'nwr["railway"="station"]["name"]', 'nwr["man_made"="water_well"]["name"]', 'nwr["amenity"="library"]["name"]', 'nwr["leisure"="park"]["name"]']:
+        els += overpass(f"[out:json][timeout:300];({part}({bb}););out center tags;")["elements"]; time.sleep(3)
+    d = {"elements": els}; L = []
     for e in d["elements"]:
         c = e.get("center") or {"lat": e.get("lat"), "lon": e.get("lon")}
         if c["lat"] is None: continue
@@ -47,6 +42,7 @@ for z, bb in ZONES.items():
                   "name": t.get("name"), "ar": t.get("name:ar"), "en": t.get("name:en"), "fr": t.get("name:fr"),
                   "k": {k: v for k, v in t.items() if k in ("amenity", "historic", "tourism", "natural", "landuse", "railway", "man_made", "leisure", "building", "religion", "wikidata", "wikipedia", "ele")}})
     pois[z] = L; print(z, len(L), "lieux", flush=True); time.sleep(5)
+    json.dump(pois, open(f"{OUT}/lieux.json", "w"), ensure_ascii=False)
 json.dump(pois, open(f"{OUT}/lieux.json", "w"), ensure_ascii=False)
 
 # 2. restaurants et cafés autour des deux mosquées
