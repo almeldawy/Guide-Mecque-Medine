@@ -24,7 +24,8 @@ function distHaram(l) {
   const k = dist(l.lat, l.lng, h[0], h[1]);
   return k < 0.15 ? "Dans la mosquée" : fmtKm(k) + " " + h[2];
 }
-const grad = cat => { const c = C[cat].coul; return `linear-gradient(135deg,${c},color-mix(in srgb,${c} 55%,#000))`; };
+const sombre = h => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * .55).toString(16).padStart(2, "0")).join("");
+const grad = cat => { const c = C[cat].coul; return `linear-gradient(135deg,${c},${sombre(c)})`; };
 const initiale = cat => ({ sacre: "★", mosquee: "M", hajj: "H", montagne: "▲", histoire: "i", bataille: "⚔", cimetiere: "†", musee: "◆", moderne: "▣" })[cat] || "•";
 const ic = {
   carte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg>',
