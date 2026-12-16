@@ -22,6 +22,7 @@ adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null
 ui "window.LIEUX.length" | tee $OUT/lieux.txt | grep -qE "^[1-9][0-9]+$"; res "Les fiches sont chargées ($(cat $OUT/lieux.txt) lieux)" $?
 ui "document.querySelectorAll('#incontournables .carte-l').length" | grep -q "^8$"; res "Accueil : lieux incontournables affichés" $?
 ui "getComputedStyle(document.querySelector('h1')).fontFamily" | grep -q Marcellus; res "Polices locales appliquées" $?
+ui "window.APP_VERSION" | grep -qE "^[0-9]+$"; res "Numéro de version inscrit (détection des mises à jour)" $?
 aller carte; shot 2-carte
 ui "document.querySelectorAll('.leaflet-marker-icon').length" | grep -qE "^[1-9][0-9]+$"; res "Carte : marqueurs affichés" $?
 ui "document.querySelectorAll('.leaflet-tile-loaded').length" | tee $OUT/tuiles.txt; grep -qE "^[1-9][0-9]*$" $OUT/tuiles.txt; res "Carte : fond de carte chargé (internet)" $?

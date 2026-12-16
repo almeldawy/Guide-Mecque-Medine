@@ -349,7 +349,7 @@ function restosVue(v) {
     <div class="outils" style="margin-top:0"><div class="seg" id="rs-ville"><button data-v="mecque" aria-pressed="${rVille === "mecque"}">La Mecque</button><button data-v="medine" aria-pressed="${rVille === "medine"}">Médine</button></div>
     <div class="chips" id="rs-type"><button class="chip" data-t="" aria-pressed="${!rType}">Tout</button>${Object.entries(TY).map(([k, n]) => `<button class="chip" data-t="${k}" aria-pressed="${rType === k}">${n}</button>`).join("")}</div></div>
     <div class="resto-liste">${R.map(r => `<a class="resto" href="#" data-id="${esc(r.id)}"><div><b>${esc(r.nom)}</b>${r.ar && r.ar !== r.nom ? ` <span class="ar">${esc(r.ar)}</span>` : ""}<small>${esc(TY[r.type] || "")}${r.cuisine ? " · " + esc(r.cuisine) : ""}${r.horaires ? " · " + esc(r.horaires) : ""}</small></div><span class="km">${fmtKm(r.d)}</span></a>`).join("") || `<div class="vide">Aucun établissement.</div>`}</div>
-    <div class="r-note">Données issues d’OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), relevées en décembre 2026. Les établissements ouvrent et ferment souvent : vérifiez sur place. Toute la nourriture vendue dans le pays est halal ; aux heures de prière, les commerces ferment temporairement.</div>`;
+    <div class="r-note">Données issues d’OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), relevées en ${esc(window.RESTOS_DATE || "décembre 2026")}. Les établissements ouvrent et ferment souvent : vérifiez sur place. Toute la nourriture vendue dans le pays est halal ; aux heures de prière, les commerces ferment temporairement.</div>`;
   $("#rs-ville").onclick = e => { const b = e.target.closest("button"); if (b) { rVille = b.dataset.v; restosVue(); } };
   $("#rs-type").onclick = e => { const b = e.target.closest("button"); if (b) { rType = b.dataset.t; restosVue(); } };
   $("#g-restos .resto-liste").onclick = e => { const a = e.target.closest("a.resto"); if (!a) return; e.preventDefault(); voirResto(a.dataset.id); };
@@ -416,6 +416,43 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 route();
+
+/* ---------- mise à jour de l'application Android ----------
+   Dans l'APK, window.APP_VERSION est inscrit à la construction. Une fois connecté, on interroge la dernière
+   publication GitHub ; si elle est plus récente, on propose de la télécharger. */
+const DEPOT = "almeldawy/Guide-Mecque-Medine";
+const URL_APK = "https://github.com/" + DEPOT + "/releases/latest/download/Guide-Mecque-Medine.apk";
+async function verifierMaj(force) {
+  const v = window.APP_VERSION;
+  if (!v || navigator.onLine === false) return;
+  const der = lire("mm-maj-verif", 0);
+  if (!force && Date.now() - der < 6 * 3600 * 1000) return;
+  try {
+    const r = await fetch("https://api.github.com/repos/" + DEPOT + "/releases/latest", { cache: "no-store", headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) return;
+    const rel = await r.json();
+    ecrire("mm-maj-verif", Date.now());
+    const m = /version 1\.(\d+)/.exec(rel.name || "");
+    const n = m ? parseInt(m[1], 10) : 0;
+    if (n > v && lire("mm-maj-ignoree", 0) !== n) proposerMaj(n, rel.published_at);
+  } catch (e) {}
+}
+function proposerMaj(n, date) {
+  if ($("#maj")) return;
+  const d = date ? new Date(date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+  document.body.insertAdjacentHTML("beforeend", `<div class="ov on maj-fond" id="maj" role="dialog" aria-modal="true" aria-labelledby="maj-t">
+    <div class="maj-boite"><h3 id="maj-t">Mise à jour disponible</h3>
+    <p>La version 1.${n}${d ? " du " + esc(d) : ""} de l’application est disponible (vous avez la version 1.${window.APP_VERSION}). Voulez-vous la télécharger ?</p>
+    <p class="maj-aide">Après le téléchargement, ouvrez le fichier pour l’installer par-dessus l’ancienne version : vos lieux enregistrés et vos cases cochées sont conservés.</p>
+    <div class="maj-btns"><button class="btn" id="maj-non">Plus tard</button><a class="btn vert" id="maj-oui" href="${URL_APK}" target="_blank" rel="noopener">Télécharger</a></div>
+    <button class="maj-ignorer" id="maj-ign">Ne plus proposer cette version</button></div></div>`);
+  const fermer = () => $("#maj").remove();
+  $("#maj-non").onclick = fermer;
+  $("#maj-oui").onclick = () => setTimeout(fermer, 300);
+  $("#maj-ign").onclick = () => { ecrire("mm-maj-ignoree", n); fermer(); };
+}
+window.addEventListener("online", () => verifierMaj(false));
+setTimeout(() => verifierMaj(false), 4000);
 
 /* ---------- hors connexion ---------- */
 if ("serviceWorker" in navigator && location.protocol === "https:") {

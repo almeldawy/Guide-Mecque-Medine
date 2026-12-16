@@ -292,3 +292,12 @@ ul.coche input:checked+span{color:var(--mut);text-decoration:line-through}
 .pin-r{width:24px;height:24px;border-radius:50%;background:#c0392b;border:2px solid #fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pin-r svg{width:14px;height:14px}.pin-r.sel{outline:3px solid var(--or)}
 #map.hl{background:#f1efe9}
+
+/* fenêtre de mise à jour */
+.maj-fond{background:rgba(5,10,8,.6);align-items:center;justify-content:center;padding:20px}
+.maj-boite{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.maj-boite h3{font-size:24px;margin-bottom:10px}
+.maj-boite p{margin:0 0 10px}
+.maj-aide{font-size:14px;color:var(--mut)}
+.maj-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.maj-ignorer{display:block;margin:12px auto 0;border:0;background:none;color:var(--mut);text-decoration:underline;font-size:14px;min-height:40px}

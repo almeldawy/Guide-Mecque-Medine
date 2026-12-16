@@ -38,6 +38,9 @@ jobs:
           rsync -a --delete --exclude='.git' --exclude='.github' --exclude='apk' --exclude='README.md' ../ www/
           ls -R www | head -80
           test -f www/index.html && test -f www/data/mecque.js && test -f www/lib/leaflet.js
+          # numéro de version inscrit dans l'application, pour qu'elle détecte les mises à jour publiées
+          sed -i "s|<script src=\"app.js\"></script>|<script>window.APP_VERSION = ${{ github.run_number }};</script>\n<script src=\"app.js\"></script>|" www/index.html
+          grep -n "APP_VERSION" www/index.html
 
       - name: Installer Capacitor
         run: npm install --no-audit --no-fund
