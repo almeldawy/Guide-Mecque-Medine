@@ -6,7 +6,7 @@ name: Construire et tester l'APK
 on:
   push:
     branches-ignore: [resultats-test]
-    paths-ignore: ['README.md']
+    paths-ignore: ['README.md', 'outils/**', '.github/workflows/osm.yml']
   workflow_dispatch:
 
 permissions:

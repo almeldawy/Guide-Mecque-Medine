@@ -1,0 +1,25 @@
+name: Données OpenStreetMap
+
+# Lancé à la main : récupère lieux, restaurants et fond de carte depuis OpenStreetMap
+# et les enregistre dans la branche « donnees-osm » (sans toucher au site).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  osm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Interroger OpenStreetMap
+        run: python3 outils/osm.py /tmp/osm
+      - name: Enregistrer dans la branche « donnees-osm »
+        run: |
+          cd /tmp/osm && ls -la
+          git init -q -b donnees-osm
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A && git commit -qm "Données OpenStreetMap du $(date -u '+%d/%m/%Y %H:%M')"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" donnees-osm
