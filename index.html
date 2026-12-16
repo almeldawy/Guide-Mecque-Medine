@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guide de La Mecque et Médine</title>
+<meta name="claude:search" content="Guide de voyage et d’histoire des curiosités de La Mecque et de Médine : 56 lieux documentés avec cartes interactives, textes arabes et traductions, anecdotes, chiffres clés et conseils de visite. On explore une carte, des fiches détaillées, des parcours, une chronologie et un guide pratique. Fond nuit, or et vert, typographie classique ; comparable à un guide touristique illustré ou à une application de visite de musée.">
+<meta name="description" content="Guide touristique et historique de La Mecque et de Médine : curiosités, cartes, histoires documentées, parcours, chronologie.">
+<meta name="theme-color" content="#0b1210">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="Accueil">
+    <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d6b50"/><path d="M18 26 32 20l14 6v20l-14 6-14-6z" fill="#0b0b0a"/><path d="M18 30l14 6 14-6v4l-14 6-14-6z" fill="#c9a14a"/><path d="M32 36v16" stroke="#2a2a26" stroke-width="1"/><path d="M47 11a7 7 0 1 0 4 12 8 8 0 1 1-4-12z" fill="#c9a14a"/></svg>
+    <span><b>Mecque & Médine</b><small>Guide des curiosités</small></span>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a href="#accueil">Accueil</a><a href="#carte">Carte</a><a href="#lieux">Lieux</a><a href="#parcours">Parcours</a><a href="#guide">Guide</a>
+  </nav>
+  <button class="srch" id="btn-srch" aria-label="Rechercher"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+</header>
+
+<main>
+<!-- ACCUEIL -->
+<div class="vue" id="v-accueil">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="ar">مكة المكرمة · المدينة المنورة</p>
+        <h1>La Mecque et Médine<span>Curiosités, histoire et lieux à visiter</span></h1>
+        <p>Cinquante-six lieux expliqués en détail — des abords de la Kaaba aux champs de bataille de Badr — avec leurs récits authentiques, les versets et hadiths qui s’y rapportent, des cartes et des parcours prêts à suivre.</p>
+        <div class="cta"><a class="btn or" href="#carte">Ouvrir la carte</a><a class="btn" href="#parcours">Voir les parcours</a></div>
+      </div>
+      <svg class="ill" viewBox="0 0 640 400" role="img" aria-label="Illustration : la Kaaba dans la Mosquée sacrée, la nuit, avec les minarets et la tour de l’Horloge">
+        <defs>
+          <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1210"/><stop offset="1" stop-color="#16261f"/></linearGradient>
+          <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6dc"/><stop offset="1" stop-color="#b9b5a8"/></linearGradient>
+          <radialGradient id="halo" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#c9a14a" stop-opacity=".35"/><stop offset="1" stop-color="#c9a14a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#ciel)"/>
+        <g fill="#f3efe4" opacity=".75"><circle cx="40" cy="40" r="1.4"/><circle cx="120" cy="80" r="1"/><circle cx="210" cy="30" r="1.2"/><circle cx="300" cy="64" r="1"/><circle cx="380" cy="22" r="1.3"/><circle cx="470" cy="58" r="1"/><circle cx="560" cy="34" r="1.4"/><circle cx="600" cy="96" r="1"/><circle cx="80" cy="120" r="1"/><circle cx="520" cy="120" r="1.1"/></g>
+        <path d="M562 54a26 26 0 1 0 16 46 30 30 0 1 1-16-46z" fill="#c9a14a"/>
+        <path d="M0 250 70 196l50 30 60-52 70 58 40-20 50 34H0z" fill="#1b2a24"/>
+        <path d="M640 252 590 210l-40 22-50-40-60 60z" fill="#1b2a24"/>
+        <g fill="#24352e">
+          <rect x="430" y="70" width="44" height="190"/><rect x="438" y="40" width="28" height="34"/><path d="M446 16h12l2 26h-16z"/><circle cx="452" cy="12" r="5" fill="#c9a14a"/>
+          <circle cx="452" cy="100" r="15" fill="#0f1a16" stroke="#c9a14a" stroke-width="2"/><path d="M452 100v-9M452 100l6 4" stroke="#c9a14a" stroke-width="2"/>
+          <rect x="395" y="150" width="30" height="110"/><rect x="480" y="140" width="34" height="120"/>
+        </g>
+        <g fill="#2c4038"><rect x="64" y="120" width="10" height="140"/><path d="M62 120h14l-7-24z"/><rect x="150" y="104" width="10" height="156"/><path d="M148 104h14l-7-26z"/><rect x="560" y="116" width="10" height="144"/><path d="M558 116h14l-7-24z"/></g>
+        <rect x="0" y="250" width="640" height="150" fill="url(#sol)"/>
+        <rect x="0" y="236" width="640" height="22" fill="#d8d3c4"/>
+        <ellipse cx="320" cy="330" rx="290" ry="58" fill="none" stroke="#a8a293" stroke-width="1.5" stroke-dasharray="3 6"/>
+        <ellipse cx="320" cy="330" rx="220" ry="44" fill="none" stroke="#a8a293" stroke-width="1.5" stroke-dasharray="3 6"/>
+        <ellipse cx="320" cy="330" rx="150" ry="30" fill="none" stroke="#a8a293" stroke-width="1.5" stroke-dasharray="3 6"/>
+        <ellipse cx="320" cy="300" rx="190" ry="110" fill="url(#halo)"/>
+        <path d="M250 200 320 178l70 22v112l-70 22-70-22z" fill="#0b0b0a"/>
+        <path d="M320 178v156" stroke="#1d1d1a" stroke-width="1.5"/>
+        <path d="M250 222l70 22 70-22v14l-70 22-70-22z" fill="#c9a14a"/>
+        <g stroke="#8a6a1f" stroke-width="1" opacity=".8"><path d="M262 233l10 3M282 239l10 3M300 244l10 3M330 247l10-3M350 241l10-3M370 235l10-3"/></g>
+        <path d="M336 272l26-8v40l-26 8z" fill="#b28c3a"/>
+        <path d="M339 276l20-6v32l-20 6z" fill="none" stroke="#e6c779" stroke-width="1.2"/>
+        <rect x="262" y="320" width="10" height="7" rx="3" fill="#c9a14a"/>
+        <g fill="#f5f2ea"><circle cx="160" cy="340" r="2.4"/><circle cx="196" cy="358" r="2.4"/><circle cx="240" cy="368" r="2.4"/><circle cx="420" cy="366" r="2.4"/><circle cx="468" cy="354" r="2.4"/><circle cx="500" cy="338" r="2.4"/><circle cx="188" cy="318" r="2.4"/><circle cx="458" cy="318" r="2.4"/><circle cx="216" cy="300" r="2.4"/><circle cx="428" cy="302" r="2.4"/></g>
+      </svg>
+    </div>
+  </section>
+  <div class="stats" id="stats"></div>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Deux villes, deux histoires</h2>
+      <p class="sous">La Mecque, berceau de la révélation et de l’héritage d’Ibrâhîm ; Médine, cité du Prophète ﷺ et capitale du premier État musulman.</p>
+      <div class="villes">
+        <a class="ville mq" href="#lieux-mecque">
+          <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 150 60 110l40 20 60-50 60 60 40-24 60 40 80-30v94H0z" fill="#000" opacity=".25"/><path d="M250 120 290 108l40 12v60l-40 12-40-12z" fill="#000" opacity=".55"/><path d="M250 132l40 12 40-12v8l-40 12-40-12z" fill="#c9a14a" opacity=".9"/></svg>
+          <span class="n" id="n-mecque"></span>
+          <h3>La Mecque</h3><div class="ar">مكة المكرمة</div>
+          <p>La Kaaba, Zamzam, Hirâ’, Thawr, ʿArafât, Minâ, musées de la Kiswa…</p>
+        </a>
+        <a class="ville md" href="#lieux-medine">
+          <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 170 80 140l70 16 90-36 80 24 80-16v92H0z" fill="#000" opacity=".2"/><path d="M262 120a28 28 0 0 1 56 0z" fill="#3fa37a"/><rect x="258" y="120" width="64" height="40" fill="#0d2f24" opacity=".7"/><rect x="236" y="70" width="8" height="90" fill="#0d2f24" opacity=".7"/><path d="M234 70h12l-6-20z" fill="#0d2f24" opacity=".7"/><path d="M290 84v8" stroke="#c9a14a" stroke-width="3"/></svg>
+          <span class="n" id="n-medine"></span>
+          <h3>Médine</h3><div class="ar">المدينة المنورة</div>
+          <p>La Mosquée du Prophète ﷺ, la Rawda, Qubâ’, al-Baqîʿ, Uhud, le Khandaq…</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <h2>À ne pas manquer</h2>
+      <p class="sous">Une sélection des lieux les plus riches en histoire.</p>
+      <div class="grille" id="incontournables"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Le saviez-vous ?</h2>
+      <p class="sous">Une anecdote tirée des fiches, différente à chaque visite.</p>
+      <div class="bloc" id="savez"></div>
+    </div>
+  </section>
+</div>
+
+<!-- CARTE -->
+<div class="vue" id="v-carte">
+  <div id="map" role="region" aria-label="Carte interactive"></div>
+  <div class="map-ui">
+    <div class="seg" id="map-ville" role="group" aria-label="Ville">
+      <button data-v="mecque" aria-pressed="true">La Mecque</button><button data-v="medine" aria-pressed="false">Médine</button><button data-v="excursion" aria-pressed="false">Excursions</button>
+    </div>
+    <div class="chips" id="map-cats"></div>
+  </div>
+  <div class="map-btns">
+    <button id="btn-pos" aria-label="Ma position"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    <button id="btn-centre" aria-label="Recentrer sur la ville"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+  <div class="map-note" id="map-note">Fond de carte indisponible hors connexion : les lieux restent affichés.</div>
+</div>
+
+<!-- LIEUX -->
+<div class="vue" id="v-lieux">
+  <div class="wrap" style="padding-top:24px">
+    <h2>Tous les lieux</h2>
+    <div class="outils">
+      <div class="recherche"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q-lieux" type="search" placeholder="Rechercher un lieu, un Compagnon, un événement…" aria-label="Rechercher"></div>
+      <div class="seg" id="f-ville" role="group" aria-label="Ville"><button data-v="" aria-pressed="true">Toutes</button><button data-v="mecque" aria-pressed="false">La Mecque</button><button data-v="medine" aria-pressed="false">Médine</button><button data-v="excursion" aria-pressed="false">Excursions</button></div>
+      <div class="chips" id="f-cats"></div>
+    </div>
+    <div class="grille" id="liste"></div>
+  </div>
+</div>
+
+<!-- FICHE -->
+<div class="vue" id="v-fiche"></div>
+
+<!-- PARCOURS -->
+<div class="vue" id="v-parcours">
+  <div class="wrap" style="padding-top:24px" id="parcours-c"></div>
+</div>
+
+<!-- GUIDE -->
+<div class="vue" id="v-guide">
+  <div class="wrap" style="padding-top:24px">
+    <h2>Guide</h2>
+    <p class="sous" style="color:var(--mut)">Chronologie, conseils pratiques, lexique et vos lieux enregistrés.</p>
+    <div class="seg" id="g-tabs" role="group" aria-label="Rubriques" style="margin:6px 0 22px;flex-wrap:wrap">
+      <button data-t="chrono" aria-pressed="true">Chronologie</button><button data-t="pratique" aria-pressed="false">Pratique</button><button data-t="lexique" aria-pressed="false">Lexique</button><button data-t="favoris" aria-pressed="false">Mes lieux</button>
+    </div>
+    <div id="g-chrono"><ol class="chrono" id="chrono"></ol></div>
+    <div id="g-pratique" hidden></div>
+    <div id="g-lexique" hidden><div class="scroll"><table class="lex" id="lex"></table></div></div>
+    <div id="g-favoris" hidden></div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">Guide de La Mecque et Médine — textes rédigés à partir du Coran, des recueils de hadiths authentiques (al-Bukhârî, Muslim, les Sunan), des ouvrages de sîra et d’histoire (Ibn Hichâm, Ibn Kathîr, al-Azraqî, as-Samhûdî) et des sources officielles saoudiennes. Les horaires et règlements changent : vérifiez-les sur place ou sur Nusuk. Conçu par Abdelmalik Al-Meldawy.</div></footer>
+
+<nav class="bot" aria-label="Navigation">
+  <a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Accueil</a>
+  <a href="#carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Carte</a>
+  <a href="#lieux"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Lieux</a>
+  <a href="#parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></svg>Parcours</a>
+  <a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Guide</a>
+</nav>
+
+<div class="ov" id="ov" role="dialog" aria-label="Recherche">
+  <div class="tete"><div class="recherche"><input id="q-ov" type="search" placeholder="Kaaba, Uhud, Abû Bakr, Ramadan…" aria-label="Rechercher"></div><button class="x" id="ov-x" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="res" id="ov-res"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data/mecque.js"></script>
+<script src="data/medine.js"></script>
+<script src="data/extras.js"></script>
+<script src="lib/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+{
+const L = window.LIEUX, C = window.CATS, V = window.VILLES;
+const parId = Object.fromEntries(L.map(l => [l.id, l]));
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])).replace(/ﷺ/g, '<span class="saw">ﷺ</span>');
+const sans = s => String(s).normalize("NFD").replace(/[̀-ͯʿʾ’'ʿ]/g, "").toLowerCase();
+const HARAM = { mecque: [21.42251, 39.82616, "de la Kaaba"], medine: [24.46723, 39.61112, "de la Mosquée du Prophète"] };
+
+/* ---------- stockage local (favoris, visités) ---------- */
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let favs = new Set(lire("mm-favs", [])), vus = new Set(lire("mm-vus", []));
+const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 1800); };
+
+/* ---------- outils ---------- */
+function dist(a, b, c, d) {
+  const R = 6371, r = x => x * Math.PI / 180, dl = r(c - a), dg = r(d - b);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dg / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const fmtKm = k => k < 1 ? Math.round(k * 1000 / 10) * 10 + " m" : (k < 10 ? k.toFixed(1).replace(".", ",") : Math.round(k)) + " km";
+function distHaram(l) {
+  const h = HARAM[l.ville]; if (!h) return "";
+  const k = dist(l.lat, l.lng, h[0], h[1]);
+  return k < 0.15 ? "Dans la mosquée" : fmtKm(k) + " " + h[2];
+}
+const grad = cat => { const c = C[cat].coul; return `linear-gradient(135deg,${c},color-mix(in srgb,${c} 55%,#000))`; };
+const initiale = cat => ({ sacre: "★", mosquee: "M", hajj: "H", montagne: "▲", histoire: "i", bataille: "⚔", cimetiere: "†", musee: "◆", moderne: "▣" })[cat] || "•";
+const ic = {
+  carte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg>',
+  route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+  coeur: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>',
+  part: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>'
+};
+
+/* ---------- cartes de lieux ---------- */
+function carteLieu(l) {
+  return `<a class="carte-l" href="#lieu-${l.id}">
+    <div class="bandeau" style="background:${grad(l.cat)}"><small>${esc(C[l.cat].nom)}</small><span class="ar">${esc(l.ar)}</span></div>
+    <div class="corps"><h3>${esc(l.nom)}</h3><p>${esc(l.resume)}</p>
+    <div class="meta"><span>${esc(V[l.ville].nom)}</span>${distHaram(l) ? `<span><b>${esc(distHaram(l))}</b></span>` : ""}${favs.has(l.id) ? '<span class="fav-on">♥ Enregistré</span>' : ""}${vus.has(l.id) ? "<span>✓ Visité</span>" : ""}</div></div></a>`;
+}
+
+/* ---------- accueil ---------- */
+function accueil() {
+  const nb = v => L.filter(l => l.ville === v).length;
+  const nTextes = L.reduce((s, l) => s + (l.textes || []).length, 0);
+  const nAnec = L.reduce((s, l) => s + (l.anecdotes || []).length, 0);
+  $("#stats").innerHTML = [[L.length, "lieux documentés"], [nTextes, "versets et hadiths"], [nAnec, "anecdotes"], [window.PARCOURS.length, "parcours"]]
+    .map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("");
+  $("#n-mecque").textContent = nb("mecque") + " lieux";
+  $("#n-medine").textContent = nb("medine") + " lieux";
+  $("#incontournables").innerHTML = ["kaaba", "zamzam", "jabal-nour-hira", "arafat", "masjid-nabawi", "quba", "uhud", "khandaq-fath"].map(i => carteLieu(parId[i])).join("");
+  const tout = L.flatMap(l => (l.anecdotes || []).map(a => [l, a]));
+  const [l, a] = tout[Math.floor(Math.random() * tout.length)];
+  $("#savez").innerHTML = `<p style="margin:0 0 10px;font-size:18px">${esc(a)}</p><a href="#lieu-${l.id}">${esc(l.nom)} →</a>`;
+}
+
+/* ---------- liste ---------- */
+let fVille = "", fCat = "";
+function chipsCats(el, actif, on) {
+  el.innerHTML = `<button class="chip" data-c="" aria-pressed="${!actif}">Tout</button>` +
+    Object.entries(C).map(([k, c]) => `<button class="chip" data-c="${k}" aria-pressed="${actif === k}"><i style="background:${c.coul}"></i>${esc(c.nom)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (b) on(b.dataset.c); };
+}
+function correspond(l, q) {
+  if (!q) return true;
+  const t = sans([l.nom, l.translit, l.resume, ...(l.histoire || []), ...(l.anecdotes || []), C[l.cat].nom, V[l.ville].nom].join(" "));
+  return sans(q).split(/\s+/).every(m => t.includes(m)) || l.ar.includes(q);
+}
+function liste() {
+  const q = $("#q-lieux").value.trim();
+  const r = L.filter(l => (!fVille || l.ville === fVille) && (!fCat || l.cat === fCat) && correspond(l, q));
+  $("#liste").innerHTML = r.length ? r.map(carteLieu).join("") : `<div class="vide">Aucun lieu ne correspond à cette recherche.</div>`;
+  chipsCats($("#f-cats"), fCat, c => { fCat = c; liste(); });
+  document.querySelectorAll("#f-ville button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === fVille));
+}
+$("#f-ville").onclick = e => { const b = e.target.closest("button"); if (b) { fVille = b.dataset.v; liste(); } };
+$("#q-lieux").oninput = liste;
+
+/* ---------- carte ---------- */
+let map, couches = {}, marqueurs = {}, mVille = "mecque", mCat = "", posMarq, fondOk = false;
+function fonds() {
+  const plan = L_.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: "© contributeurs OpenStreetMap © CARTO" });
+  const sat = L_.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Imagerie © Esri, Maxar, Earthstar Geographics" });
+  plan.on("tileload", () => { fondOk = true; $("#map-note").style.display = "none"; });
+  sat.on("tileload", () => { fondOk = true; $("#map-note").style.display = "none"; });
+  return { "Plan": plan, "Satellite": sat };
+}
+const L_ = window.L;
+function icone(l, sel) {
+  return L_.divIcon({ className: "", iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28],
+    html: `<div class="pin${sel ? " sel" : ""}" style="background:${C[l.cat].coul}"><b>${initiale(l.cat)}</b></div>` });
+}
+function popup(l) {
+  return `<h4>${esc(l.nom)}</h4><div class="ar">${esc(l.ar)}</div><p>${esc(l.resume.length > 150 ? l.resume.slice(0, 147) + "…" : l.resume)}</p><a class="btn" href="#lieu-${l.id}">Lire la fiche</a>`;
+}
+function initCarte() {
+  if (map) return;
+  map = L_.map("map", { zoomControl: false }).setView(V.mecque.centre, V.mecque.zoom);
+  L_.control.zoom({ position: "bottomleft" }).addTo(map);
+  const f = fonds(); f.Plan.addTo(map);
+  L_.control.layers(f, null, { position: "topright" }).addTo(map);
+  setTimeout(() => { if (!fondOk) $("#map-note").style.display = "block"; }, 5000);
+  L.forEach(l => { marqueurs[l.id] = L_.marker([l.lat, l.lng], { icon: icone(l), title: l.nom }).bindPopup(popup(l), { maxWidth: 260 }); });
+  majCarte(true);
+  $("#map-ville").onclick = e => { const b = e.target.closest("button"); if (!b) return; mVille = b.dataset.v; majCarte(true); };
+  $("#btn-centre").onclick = () => majCarte(true);
+  $("#btn-pos").onclick = localiser;
+}
+function majCarte(recentrer) {
+  document.querySelectorAll("#map-ville button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === mVille));
+  chipsCats($("#map-cats"), mCat, c => { mCat = c; majCarte(); });
+  const vis = [];
+  L.forEach(l => { const m = marqueurs[l.id], ok = (!mCat || l.cat === mCat); if (ok) { m.addTo(map); if (l.ville === mVille) vis.push([l.lat, l.lng]); } else m.remove(); });
+  if (recentrer) {
+    if (vis.length > 1) map.fitBounds(vis, { padding: [60, 60], maxZoom: 15 });
+    else map.setView(V[mVille].centre, V[mVille].zoom);
+  }
+}
+function localiser() {
+  if (!navigator.geolocation) return toast("Localisation indisponible");
+  toast("Recherche de votre position…");
+  navigator.geolocation.getCurrentPosition(p => {
+    const ll = [p.coords.latitude, p.coords.longitude];
+    if (posMarq) posMarq.remove();
+    posMarq = L_.circleMarker(ll, { radius: 9, color: "#fff", weight: 3, fillColor: "#2b7de9", fillOpacity: 1 }).addTo(map).bindPopup("Vous êtes ici");
+    map.setView(ll, 15);
+    const p2 = L.map(l => [l, dist(ll[0], ll[1], l.lat, l.lng)]).sort((a, b) => a[1] - b[1])[0];
+    toast("Lieu le plus proche : " + p2[0].nom + " (" + fmtKm(p2[1]) + ")");
+  }, () => toast("Position refusée ou introuvable"), { enableHighAccuracy: true, timeout: 12000 });
+}
+function voirSurCarte(id) {
+  const l = parId[id]; mVille = l.ville; mCat = "";
+  location.hash = "#carte";
+  setTimeout(() => { majCarte(); map.setView([l.lat, l.lng], l.ville === "excursion" ? 13 : 17); marqueurs[id].openPopup(); }, 80);
+}
+
+/* ---------- fiche ---------- */
+let miniMap;
+function fiche(id) {
+  const l = parId[id]; if (!l) { location.hash = "#lieux"; return; }
+  const meme = L.filter(x => x.ville === l.ville), i = meme.indexOf(l);
+  const prec = meme[(i - 1 + meme.length) % meme.length], suiv = meme[(i + 1) % meme.length];
+  const proches = L.filter(x => x.id !== l.id).map(x => [x, dist(l.lat, l.lng, x.lat, x.lng)]).sort((a, b) => a[1] - b[1]).slice(0, 5);
+  const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
+  $("#v-fiche").innerHTML = `
+  <div class="fiche-tete" style="background:${grad(l.cat)}"><div class="wrap">
+    <a class="ret" href="#lieux-${l.ville}">← ${esc(V[l.ville].nom)}</a>
+    <h1>${esc(l.nom)}</h1><div class="ar">${esc(l.ar)}</div>${l.translit && sans(l.translit) !== sans(l.nom) ? `<div class="tl">${esc(l.translit)}</div>` : ""}
+    <div class="tags"><span>${esc(C[l.cat].nom)}</span>${distHaram(l) ? `<span>${esc(distHaram(l))}</span>` : ""}${l.epoque && l.epoque !== "—" ? `<span>${esc(l.epoque)}</span>` : ""}</div>
+  </div></div>
+  <div class="wrap">
+    <div class="actions" style="margin-top:14px">
+      <button class="btn vert" id="a-carte">${ic.carte}Voir sur la carte</button>
+      <a class="btn" href="${gmaps}" target="_blank" rel="noopener">${ic.route}Itinéraire</a>
+      <button class="btn${favs.has(l.id) ? " or" : ""}" id="a-fav" aria-pressed="${favs.has(l.id)}">${ic.coeur}${favs.has(l.id) ? "Enregistré" : "Enregistrer"}</button>
+      <button class="btn${vus.has(l.id) ? " or" : ""}" id="a-vu" aria-pressed="${vus.has(l.id)}">${ic.ok}${vus.has(l.id) ? "Visité" : "Marquer visité"}</button>
+      <button class="btn" id="a-part">${ic.part}Copier</button>
+    </div>
+    <div class="fiche">
+      <article>
+        <p class="resume">${esc(l.resume)}</p>
+        <section class="histoire"><h3>Histoire</h3>${l.histoire.map(p => `<p>${esc(p)}</p>`).join("")}</section>
+        ${(l.textes || []).length ? `<section><h3>Dans les textes</h3>${l.textes.map(t => `<div class="texte">
+          <p class="intro">${esc(t.intro)}</p>
+          <div class="bloc-ar" lang="ar">${esc(t.ar)}</div>
+          <p class="bloc-fr">${esc(t.fr)}</p>
+          <p class="ref">${esc(t.ref)}</p></div>`).join("")}</section>` : ""}
+        ${(l.anecdotes || []).length ? `<section><h3>Anecdotes et curiosités</h3><ul class="anec">${l.anecdotes.map(a => `<li>${esc(a)}</li>`).join("")}</ul></section>` : ""}
+        <section><h3>Ce qu’en disent les savants</h3><div class="statut">${esc(l.statut)}</div></section>
+        <section><h3>Conseils de visite</h3><p style="margin:0;max-width:70ch">${esc(l.pratique)}</p></section>
+        <section><h3>Sources</h3><ul class="sources">${(l.sources || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>
+        <div class="nav-fiche"><a class="btn" href="#lieu-${prec.id}">← ${esc(prec.nom)}</a><a class="btn" href="#lieu-${suiv.id}">${esc(suiv.nom)} →</a></div>
+      </article>
+      <aside class="aside">
+        <div class="bloc"><h4>En bref</h4><dl class="faits">
+          <div><dt>Ville</dt><dd>${esc(V[l.ville].nom)}</dd></div>
+          ${l.epoque && l.epoque !== "—" ? `<div><dt>Époque</dt><dd>${esc(l.epoque)}</dd></div>` : ""}
+          ${l.duree && l.duree !== "—" ? `<div><dt>Durée</dt><dd>${esc(l.duree)}</dd></div>` : ""}
+          ${l.acces ? `<div><dt>Accès</dt><dd>${esc(l.acces)}</dd></div>` : ""}
+        </dl></div>
+        ${(l.chiffres || []).length ? `<div class="bloc"><h4>Chiffres clés</h4><div class="chiffres">${l.chiffres.map(([k, v]) => `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("")}</div></div>` : ""}
+        <div class="bloc"><h4>Situation</h4><div class="mini-map" id="mini"></div>${l.approx ? `<p class="approx">Position indicative : l’emplacement exact peut différer de quelques centaines de mètres.</p>` : ""}</div>
+        <div class="bloc proches"><h4>À proximité</h4>${proches.map(([x, d]) => `<a href="#lieu-${x.id}"><span>${esc(x.nom)}</span><small>${fmtKm(d)}</small></a>`).join("")}</div>
+      </aside>
+    </div>
+  </div>`;
+  $("#a-carte").onclick = () => voirSurCarte(l.id);
+  $("#a-fav").onclick = () => { favs.has(l.id) ? favs.delete(l.id) : favs.add(l.id); ecrire("mm-favs", [...favs]); toast(favs.has(l.id) ? "Ajouté à vos lieux" : "Retiré de vos lieux"); fiche(id); };
+  $("#a-vu").onclick = () => { vus.has(l.id) ? vus.delete(l.id) : vus.add(l.id); ecrire("mm-vus", [...vus]); fiche(id); };
+  $("#a-part").onclick = async () => {
+    const t = `${l.nom} (${l.ar})\n${l.resume}\nhttps://www.google.com/maps?q=${l.lat},${l.lng}`;
+    try { await navigator.clipboard.writeText(t); toast("Fiche copiée"); } catch (e) { toast("Copie impossible"); }
+  };
+  if (miniMap) { miniMap.remove(); miniMap = null; }
+  setTimeout(() => {
+    miniMap = L_.map("mini", { zoomControl: false, attributionControl: false, dragging: !L_.Browser.mobile, scrollWheelZoom: false }).setView([l.lat, l.lng], l.ville === "excursion" ? 12 : 16);
+    L_.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd" }).addTo(miniMap);
+    L_.marker([l.lat, l.lng], { icon: icone(l, true) }).addTo(miniMap);
+  }, 30);
+}
+
+/* ---------- parcours ---------- */
+let pMap;
+function parcours(id) {
+  const P = window.PARCOURS, c = $("#parcours-c");
+  if (pMap) { pMap.remove(); pMap = null; }
+  if (!id) {
+    c.innerHTML = `<h2>Parcours</h2><p class="sous" style="color:var(--mut)">Des itinéraires prêts à suivre, avec l’ordre des étapes et la carte.</p>
+    ${["mecque", "medine", "excursion"].map(v => `<h3 style="margin:22px 0 12px">${V[v].nom}</h3><div class="parc-liste">${P.filter(p => p.ville === v).map(p => `
+      <a class="parc" href="#parcours-${p.id}"><span class="lbl">${esc(p.duree)} · ${esc(p.mode)}</span><h3>${esc(p.titre)}</h3><p>${esc(p.intro)}</p><div class="pts">${p.etapes.map(() => "<i></i>").join("")}</div><small style="color:var(--mut)">${p.etapes.length} étapes</small></a>`).join("")}</div>`).join("")}`;
+    return;
+  }
+  const p = P.find(x => x.id === id); if (!p) { location.hash = "#parcours"; return; }
+  const et = p.etapes.map(i => parId[i]);
+  let total = 0; for (let k = 1; k < et.length; k++) total += dist(et[k - 1].lat, et[k - 1].lng, et[k].lat, et[k].lng);
+  c.innerHTML = `<a class="ret" href="#parcours" style="display:inline-flex;min-height:44px;align-items:center;text-decoration:none;font-weight:600">← Tous les parcours</a>
+    <h2>${esc(p.titre)}</h2><p class="sous" style="color:var(--mut);margin-top:8px">${esc(p.intro)}</p>
+    <div class="chips"><span class="chip">${esc(p.duree)}</span><span class="chip">${esc(p.mode)}</span><span class="chip">${et.length} étapes</span><span class="chip">≈ ${fmtKm(total)} à vol d’oiseau</span></div>
+    <div class="parc-map" id="pmap"></div>
+    <ol class="etapes">${et.map((l, k) => `<li><a href="#lieu-${l.id}"><h4>${esc(l.nom)}</h4><p>${esc(l.resume)}</p>${k ? `<p style="color:var(--vert);font-weight:600;margin-top:4px">${fmtKm(dist(et[k - 1].lat, et[k - 1].lng, l.lat, l.lng))} depuis l’étape précédente</p>` : ""}</a></li>`).join("")}</ol>`;
+  setTimeout(() => {
+    pMap = L_.map("pmap", { scrollWheelZoom: false });
+    L_.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }).addTo(pMap);
+    const pts = et.map(l => [l.lat, l.lng]);
+    L_.polyline(pts, { color: "#c9a14a", weight: 4, dashArray: "6 8" }).addTo(pMap);
+    et.forEach((l, k) => L_.marker([l.lat, l.lng], { icon: L_.divIcon({ className: "", iconSize: [28, 28], iconAnchor: [14, 14], html: `<div style="width:28px;height:28px;border-radius:50%;background:#1d6b50;color:#fff;display:grid;place-items:center;font:700 13px Figtree,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)">${k + 1}</div>` }) }).addTo(pMap).bindPopup(`<b>${k + 1}. ${esc(l.nom)}</b><br><a href="#lieu-${l.id}">Lire la fiche</a>`));
+    pMap.fitBounds(pts, { padding: [30, 30], maxZoom: 15 });
+  }, 30);
+}
+
+/* ---------- guide ---------- */
+function guide(t) {
+  t = t || "chrono";
+  document.querySelectorAll("#g-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
+  ["chrono", "pratique", "lexique", "favoris"].forEach(k => $("#g-" + k).hidden = k !== t);
+  if (t === "chrono") $("#chrono").innerHTML = window.CHRONO.map(e => `<li><div class="an">${esc(e.an)}<small>${esc(e.h)}</small></div><a href="#lieu-${e.lieu}">${esc(e.t)}<span>${esc(parId[e.lieu].nom)} →</span></a></li>`).join("");
+  if (t === "pratique") $("#g-pratique").innerHTML = window.PRATIQUE.map((s, i) => `<details class="acc"${i ? "" : " open"}><summary>${esc(s.titre)}</summary><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`).join("");
+  if (t === "lexique") $("#lex").innerHTML = window.LEXIQUE.map(([f, a, d]) => `<tr><td>${esc(f)}</td><td class="ar" lang="ar">${esc(a)}</td><td>${esc(d)}</td></tr>`).join("");
+  if (t === "favoris") {
+    const f = L.filter(l => favs.has(l.id)), nv = L.filter(l => vus.has(l.id)).length;
+    $("#g-favoris").innerHTML = `<div class="bloc" style="margin-bottom:18px"><h4>Votre progression</h4><p style="margin:0">${nv} lieu${nv > 1 ? "x" : ""} visité${nv > 1 ? "s" : ""} sur ${L.length}.</p><div style="height:10px;background:var(--bg2);border-radius:5px;margin-top:10px;overflow:hidden"><div style="height:100%;width:${(nv / L.length * 100).toFixed(1)}%;background:var(--vert)"></div></div></div>
+      ${f.length ? `<div class="grille">${f.map(carteLieu).join("")}</div>` : `<div class="vide">Aucun lieu enregistré pour l’instant. Touchez « Enregistrer » sur une fiche pour la retrouver ici, même hors connexion.</div>`}`;
+  }
+}
+$("#g-tabs").onclick = e => { const b = e.target.closest("button"); if (b) location.hash = "#guide-" + b.dataset.t; };
+
+/* ---------- recherche plein écran ---------- */
+function ovRech() {
+  const q = $("#q-ov").value.trim();
+  const r = q ? L.filter(l => correspond(l, q)).slice(0, 30) : L.slice(0, 12);
+  $("#ov-res").innerHTML = r.length ? r.map(l => `<a href="#lieu-${l.id}">${esc(l.nom)} <span class="ar" style="font-size:17px">${esc(l.ar)}</span><small>${esc(V[l.ville].nom)} · ${esc(C[l.cat].nom)}</small></a>`).join("") : `<div class="vide">Aucun résultat.</div>`;
+}
+$("#btn-srch").onclick = () => { $("#ov").classList.add("on"); ovRech(); setTimeout(() => $("#q-ov").focus(), 50); };
+$("#ov-x").onclick = () => $("#ov").classList.remove("on");
+$("#q-ov").oninput = ovRech;
+$("#ov-res").onclick = e => { if (e.target.closest("a")) $("#ov").classList.remove("on"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#ov").classList.remove("on"); });
+
+/* ---------- routeur ---------- */
+function route() {
+  const h = location.hash.slice(1) || "accueil";
+  let vue = h, arg = "";
+  if (h.startsWith("lieu-")) { vue = "fiche"; arg = h.slice(5); }
+  else if (h.startsWith("lieux-")) { vue = "lieux"; arg = h.slice(6); }
+  else if (h.startsWith("parcours-")) { vue = "parcours"; arg = h.slice(9); }
+  else if (h.startsWith("guide-")) { vue = "guide"; arg = h.slice(6); }
+  if (!["accueil", "carte", "lieux", "fiche", "parcours", "guide"].includes(vue)) vue = "accueil";
+  document.querySelectorAll(".vue").forEach(v => v.classList.toggle("on", v.id === "v-" + vue));
+  const onglet = vue === "fiche" ? "lieux" : vue;
+  document.querySelectorAll(".top nav a, .bot a").forEach(a => a.removeAttribute("aria-current"));
+  document.querySelectorAll(".top nav a, .bot a").forEach(a => { if (a.getAttribute("href") === "#" + onglet) a.setAttribute("aria-current", "page"); });
+  document.querySelector("footer").style.display = vue === "carte" ? "none" : "";
+  if (vue === "accueil") accueil();
+  if (vue === "lieux") { if (arg) { fVille = V[arg] ? arg : ""; } liste(); }
+  if (vue === "fiche") fiche(arg);
+  if (vue === "parcours") parcours(arg);
+  if (vue === "guide") guide(arg);
+  if (vue === "carte") { initCarte(); setTimeout(() => map.invalidateSize(), 50); }
+  if (vue !== "carte") window.scrollTo(0, 0);
+  const l = parId[arg];
+  document.title = vue === "fiche" && l ? l.nom + " – Guide de La Mecque et Médine" : "Guide de La Mecque et Médine";
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* ---------- hors connexion ---------- */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+}
+}
