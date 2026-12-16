@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guide de La Mecque et Médine</title>
-<meta name="claude:search" content="Guide de voyage et d’histoire des curiosités de La Mecque et de Médine : 56 lieux documentés avec cartes interactives, textes arabes et traductions, anecdotes, chiffres clés et conseils de visite. On explore une carte, des fiches détaillées, des parcours, une chronologie et un guide pratique. Fond nuit, or et vert, typographie classique ; comparable à un guide touristique illustré ou à une application de visite de musée.">
+<meta name="claude:search" content="Guide de voyage et d’histoire des curiosités de La Mecque et de Médine : plus de 75 lieux documentés avec cartes interactives, textes arabes et traductions, anecdotes, chiffres clés et conseils de visite. On explore une carte, des fiches détaillées, des parcours, une chronologie et un guide pratique. Fond nuit, or et vert, typographie classique ; comparable à un guide touristique illustré ou à une application de visite de musée.">
 <meta name="description" content="Guide touristique et historique de La Mecque et de Médine : curiosités, cartes, histoires documentées, parcours, chronologie.">
 <meta name="theme-color" content="#0b1210">
 <link rel="manifest" href="manifest.json">
@@ -34,7 +34,7 @@
       <div>
         <p class="ar">مكة المكرمة · المدينة المنورة</p>
         <h1>La Mecque et Médine<span>Curiosités, histoire et lieux à visiter</span></h1>
-        <p>Cinquante-six lieux expliqués en détail — des abords de la Kaaba aux champs de bataille de Badr — avec leurs récits authentiques, les versets et hadiths qui s’y rapportent, des cartes et des parcours prêts à suivre.</p>
+        <p>Plus de soixante-quinze lieux expliqués en détail — des abords de la Kaaba aux champs de bataille de Badr — avec leurs récits authentiques, les versets et hadiths qui s’y rapportent, les rites, les horaires des prières, des cartes et des parcours, même hors connexion.</p>
         <div class="cta"><a class="btn or" href="#carte">Ouvrir la carte</a><a class="btn" href="#parcours">Voir les parcours</a></div>
       </div>
       <svg class="ill" viewBox="0 0 640 400" role="img" aria-label="Illustration : la Kaaba dans la Mosquée sacrée, la nuit, avec les minarets et la tour de l’Horloge">
@@ -99,7 +99,7 @@
       <div>
         <h2>Accomplir la ʿumra et le Hajj</h2>
         <p class="sous">Les rites pas à pas, jour par jour, avec les textes de la Sunna : ihrâm, tawâf, saʿy, ʿArafa, Minâ, et les erreurs à éviter.</p>
-        <div class="cta"><a class="btn or" href="#guide-rites-umra">La ʿumra pas à pas</a><a class="btn" href="#guide-rites-hajj">Le Hajj jour par jour</a></div>
+        <div class="cta"><a class="btn or" href="#guide-rites-umra">La ʿumra pas à pas</a><a class="btn" href="#guide-rites-hajj">Le Hajj jour par jour</a><a class="btn" href="#guide-prieres">Horaires des prières</a><a class="btn" href="#guide-prepa">Préparer ses bagages</a></div>
       </div>
     </div>
   </section>
@@ -162,11 +162,14 @@
 <div class="vue" id="v-guide">
   <div class="wrap" style="padding-top:24px">
     <h2>Guide</h2>
-    <p class="sous" style="color:var(--mut)">Les rites de la ʿumra et du Hajj, la chronologie, les conseils pratiques, le lexique et vos lieux enregistrés.</p>
+    <p class="sous" style="color:var(--mut)">Rites, horaires des prières, préparatifs, restaurants, chronologie, conseils pratiques et lexique — tout fonctionne hors connexion.</p>
     <div class="seg" id="g-tabs" role="group" aria-label="Rubriques" style="margin:6px 0 22px;flex-wrap:wrap">
-      <button data-t="rites" aria-pressed="true">ʿUmra & Hajj</button><button data-t="chrono" aria-pressed="false">Chronologie</button><button data-t="pratique" aria-pressed="false">Pratique</button><button data-t="lexique" aria-pressed="false">Lexique</button><button data-t="favoris" aria-pressed="false">Mes lieux</button>
+      <button data-t="rites" aria-pressed="true">ʿUmra & Hajj</button><button data-t="prieres" aria-pressed="false">Prières</button><button data-t="prepa" aria-pressed="false">Préparatifs</button><button data-t="restos" aria-pressed="false">Restaurants</button><button data-t="chrono" aria-pressed="false">Chronologie</button><button data-t="pratique" aria-pressed="false">Pratique</button><button data-t="lexique" aria-pressed="false">Lexique</button><button data-t="favoris" aria-pressed="false">Mes lieux</button>
     </div>
     <div id="g-rites"></div>
+    <div id="g-prieres" hidden></div>
+    <div id="g-prepa" hidden></div>
+    <div id="g-restos" hidden></div>
     <div id="g-chrono" hidden><ol class="chrono" id="chrono"></ol></div>
     <div id="g-pratique" hidden></div>
     <div id="g-lexique" hidden><div class="scroll"><table class="lex" id="lex"></table></div></div>
@@ -195,6 +198,10 @@
 <script src="data/medine.js"></script>
 <script src="data/extras.js"></script>
 <script src="data/rites.js"></script>
+<script src="data/plus.js"></script>
+<script src="data/preparatifs.js"></script>
+<script src="data/restaurants.js"></script>
+<script src="prieres.js"></script>
 <script src="lib/leaflet.js"></script>
 <script src="app.js"></script>
 </body>

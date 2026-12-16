@@ -1,6 +1,6 @@
 /* Service worker : application disponible hors connexion, tuiles de carte consultées gardées en cache */
-const V = "mm-guide-v4";
-const COEUR = ["./", "index.html", "app.css", "app.js", "manifest.json", "data/mecque.js", "data/medine.js", "data/extras.js", "data/rites.js",
+const V = "mm-guide-v6";
+const COEUR = ["./", "index.html", "app.css", "app.js", "manifest.json", "data/mecque.js", "data/medine.js", "data/extras.js", "data/rites.js", "data/plus.js", "data/preparatifs.js", "data/restaurants.js", "prieres.js", "fonds/fond-mecque.json", "fonds/fond-medine.json",
   "lib/leaflet.js", "lib/leaflet.css", "lib/images/layers.png", "lib/images/layers-2x.png", "icons/icon-192.png", "icons/icon-512.png",
   "fonts/figtree-latin-400-normal.woff2", "fonts/figtree-latin-600-normal.woff2", "fonts/figtree-latin-700-normal.woff2",
   "fonts/figtree-latin-ext-400-normal.woff2", "fonts/figtree-latin-ext-600-normal.woff2", "fonts/figtree-latin-ext-700-normal.woff2",

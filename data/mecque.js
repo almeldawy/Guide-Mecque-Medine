@@ -231,7 +231,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "maktaba-mawlid", ville: "mecque", cat: "histoire",
   nom: "Lieu de naissance du Prophète ﷺ (Bibliothèque de La Mecque)", ar: "مكتبة مكة المكرمة (موضع المولد)", translit: "Maktabat Makka al-Mukarrama",
-  lat: 21.42390, lng: 39.82920, approx: true,
+  lat: 21.424928, lng: 39.82994,
   resume: "Bâtiment de deux étages au nord-est de la mosquée, élevé à l’emplacement traditionnellement donné comme la maison natale du Prophète ﷺ, dans l’ancien quartier de Sûq al-Layl.",
   epoque: "Naissance : Année de l’Éléphant (≈ 570) ; bâtiment de 1370 H (1951)",
   duree: "Vue extérieure",
@@ -255,7 +255,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "abraj-al-bait", ville: "mecque", cat: "moderne",
   nom: "Abraj al-Bait – la Tour de l’Horloge", ar: "أبراج البيت – برج الساعة", translit: "Abrâj al-Bayt",
-  lat: 21.41891, lng: 39.82571,
+  lat: 21.417976, lng: 39.825539,
   resume: "Le complexe de sept tours dominant la mosquée au sud, couronné par l’horloge géante de La Mecque (601 m), l’un des plus hauts bâtiments du monde, avec un musée de l’astronomie et du temps.",
   epoque: "2004–2012",
   duree: "1 à 2 h pour le musée",
@@ -277,7 +277,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "jabal-nour-hira", ville: "mecque", cat: "montagne",
   nom: "Jabal an-Nûr et la grotte de Hirâ’", ar: "جبل النور وغار حراء", translit: "Jabal an-Nûr – Ghâr Ḥirâʾ",
-  lat: 21.45762, lng: 39.86118,
+  lat: 21.457371, lng: 39.859195,
   resume: "La « Montagne de la Lumière », au nord-est de La Mecque, abrite la petite grotte où le Prophète ﷺ se retirait pour méditer et où l’ange Jibrîl lui apporta la première révélation : « Lis ! »",
   epoque: "Ramadan, 610",
   duree: "Ascension : 1 à 2 h aller-retour",
@@ -326,7 +326,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "jabal-thawr", ville: "mecque", cat: "montagne",
   nom: "Jabal Thawr et sa grotte", ar: "جبل ثور وغاره", translit: "Jabal Thawr",
-  lat: 21.37717, lng: 39.84974,
+  lat: 21.377119, lng: 39.849816,
   resume: "La montagne au sud de La Mecque où le Prophète ﷺ et Abû Bakr se cachèrent trois nuits au début de l’Hégire, alors que Quraysh les cherchait partout.",
   epoque: "Rabîʿ al-Awwal, an 1 de l’Hégire (622)",
   duree: "Ascension : 2 à 3 h aller-retour (difficile)",
@@ -376,7 +376,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "maala", ville: "mecque", cat: "cimetiere",
   nom: "Cimetière d’al-Maʿlâ (Jannat al-Muʿallâ)", ar: "مقبرة المعلاة", translit: "Maqbarat al-Maʿlâ",
-  lat: 21.43280, lng: 39.82860, approx: true,
+  lat: 21.435132, lng: 39.828807,
   resume: "Le principal cimetière historique de La Mecque, au nord de la mosquée, où repose Khadîja, la première épouse du Prophète ﷺ, ainsi que plusieurs membres de sa famille et des Compagnons.",
   epoque: "Antérieur à l’Islam",
   duree: "20 à 30 min",
@@ -423,7 +423,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "tanim-aicha", ville: "mecque", cat: "mosquee",
   nom: "Masjid ʿÂ’icha à at-Tanʿîm", ar: "مسجد عائشة بالتنعيم", translit: "Masjid ʿÂʾicha – at-Tanʿîm",
-  lat: 21.46600, lng: 39.77900,
+  lat: 21.467705, lng: 39.801368,
   resume: "Grande mosquée à la limite nord-ouest du territoire sacré, d’où ʿÂ’icha entra en état de sacralisation pour sa ʿumra en l’an 10 ; c’est le point le plus proche pour ceux qui se trouvent à La Mecque et veulent faire une ʿumra.",
   epoque: "An 10 de l’Hégire",
   duree: "30 min (+ trajet)",
@@ -447,7 +447,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "jirana", ville: "mecque", cat: "mosquee",
   nom: "Masjid al-Jiʿrâna", ar: "مسجد الجعرانة", translit: "Masjid al-Jiʿrâna",
-  lat: 21.56030, lng: 39.95430, approx: true,
+  lat: 21.568178, lng: 39.951137,
   resume: "Mosquée au nord-est de La Mecque, là où le Prophète ﷺ partagea le butin de Hunayn et d’où il entra en ihrâm, de nuit, pour une ʿumra.",
   epoque: "Dhû al-Qaʿda, an 8 de l’Hégire",
   duree: "1 h (+ trajet)",
@@ -471,7 +471,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "hudaybiyya", ville: "mecque", cat: "histoire",
   nom: "Al-Hudaybiyya (ach-Chumaysî)", ar: "الحديبية (الشميسي)", translit: "al-Ḥudaybiyya",
-  lat: 21.44400, lng: 39.54500, approx: true,
+  lat: 21.438624, lng: 39.628206,
   resume: "Le lieu, à l’ouest de La Mecque, où fut conclu en l’an 6 le traité de Hudaybiyya entre le Prophète ﷺ et Quraysh, que le Coran appelle « une victoire éclatante ».",
   epoque: "Dhû al-Qaʿda, an 6 de l’Hégire (628)",
   duree: "1 h (+ trajet)",
@@ -497,7 +497,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "mina", ville: "mecque", cat: "hajj",
   nom: "Minâ et les Jamarât", ar: "منى والجمرات", translit: "Minâ – al-Jamarât",
-  lat: 21.42280, lng: 39.87250,
+  lat: 21.420781, lng: 39.87268,
   resume: "La vallée de Minâ, « ville de tentes » qui accueille les pèlerins pendant les jours du Hajj, et le pont des Jamarât où l’on lapide les trois stèles en souvenir d’Ibrâhîm.",
   epoque: "Rites depuis Ibrâhîm ; pont actuel 2006–2009",
   duree: "Jours du Hajj (8, 10–13 Dhû al-Hijja)",
@@ -523,7 +523,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "masjid-khayf", ville: "mecque", cat: "mosquee",
   nom: "Masjid al-Khayf", ar: "مسجد الخيف", translit: "Masjid al-Khayf",
-  lat: 21.41480, lng: 39.89340, approx: true,
+  lat: 21.415139, lng: 39.878031,
   resume: "La grande mosquée de Minâ, au pied du mont sud, où le Prophète ﷺ priait durant les jours de Tachrîq de son pèlerinage d’adieu.",
   epoque: "An 10 de l’Hégire ; bâtiment actuel 1407 H",
   duree: "Pendant les jours de Minâ",
@@ -546,7 +546,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "masjid-bayah", ville: "mecque", cat: "histoire",
   nom: "Masjid al-Bayʿa (allégeances d’al-ʿAqaba)", ar: "مسجد البيعة", translit: "Masjid al-Bayʿa",
-  lat: 21.42520, lng: 39.86900, approx: true,
+  lat: 21.424718, lng: 39.867494,
   resume: "Petite mosquée abbasside à l’entrée de Minâ, commémorant les deux serments d’al-ʿAqaba par lesquels les gens de Yathrib (Médine) prêtèrent allégeance au Prophète ﷺ, préparant l’Hégire.",
   epoque: "621 et 622 ; mosquée bâtie en 144 H",
   duree: "15 min",
@@ -570,7 +570,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "wadi-muhassir", ville: "mecque", cat: "hajj",
   nom: "La vallée de Muhassir", ar: "وادي محسر", translit: "Wâdî Muḥassir",
-  lat: 21.39800, lng: 39.91300, approx: true,
+  lat: 21.4035, lng: 39.9005, approx: true,
   resume: "La courte vallée qui sépare Muzdalifa de Minâ, que le Prophète ﷺ traversa en pressant sa monture.",
   epoque: "An 10 de l’Hégire",
   duree: "Passage",
@@ -593,7 +593,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "muzdalifa", ville: "mecque", cat: "hajj",
   nom: "Muzdalifa et al-Machʿar al-Harâm", ar: "مزدلفة والمشعر الحرام", translit: "Muzdalifa – al-Mashʿar al-Ḥarâm",
-  lat: 21.38360, lng: 39.93640,
+  lat: 21.386211, lng: 39.912486,
   resume: "La plaine entre ʿArafât et Minâ où les pèlerins passent la nuit du 10 Dhû al-Hijja à la belle étoile, après avoir quitté ʿArafât au coucher du soleil.",
   epoque: "Rites depuis Ibrâhîm",
   duree: "Nuit du 9 au 10 Dhû al-Hijja",
@@ -617,7 +617,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "arafat", ville: "mecque", cat: "hajj",
   nom: "ʿArafât et Jabal ar-Rahma", ar: "عرفات وجبل الرحمة", translit: "ʿArafât – Jabal ar-Raḥma",
-  lat: 21.35467, lng: 39.98385,
+  lat: 21.3548, lng: 39.984102,
   resume: "La vaste plaine où les pèlerins se tiennent le 9 Dhû al-Hijja : « le Hajj, c’est ʿArafât ». Au centre, une colline granitique surmontée d’une stèle blanche, appelée de nos jours Jabal ar-Rahma.",
   epoque: "Pèlerinage d’adieu, an 10 de l’Hégire",
   duree: "Du zénith au coucher du soleil le 9 Dhû al-Hijja",
@@ -645,7 +645,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "masjid-namira", ville: "mecque", cat: "mosquee",
   nom: "Masjid Namira", ar: "مسجد نمرة", translit: "Masjid Namira",
-  lat: 21.35190, lng: 39.96630, approx: true,
+  lat: 21.35298, lng: 39.96636,
   resume: "Immense mosquée à la lisière ouest d’ʿArafât, à l’endroit où le Prophète ﷺ prononça son sermon d’adieu ; une partie de la mosquée se trouve hors d’ʿArafât.",
   epoque: "An 10 ; bâtiment actuel de l’époque saoudienne",
   duree: "Le 9 Dhû al-Hijja",
@@ -669,7 +669,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "musee-haramayn", ville: "mecque", cat: "musee",
   nom: "Exposition de l’architecture des Deux Saintes Mosquées", ar: "معرض عمارة الحرمين الشريفين", translit: "Maʿraḍ ʿImârat al-Ḥaramayn",
-  lat: 21.43459, lng: 39.75465,
+  lat: 21.433808, lng: 39.754299,
   resume: "Musée de 1 200 m² en sept salles retraçant quatorze siècles d’histoire architecturale des mosquées de La Mecque et de Médine : ancienne porte de la Kaaba, colonne de bois d’Ibn az-Zubayr, escalier de la Kaaba, manuscrits…",
   epoque: "Ouvert le 25 Chawwâl 1420 H (2000) ; rénové en 2025",
   duree: "1 h à 1 h 30",
@@ -717,7 +717,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "gare-haramain", ville: "mecque", cat: "moderne",
   nom: "Train à grande vitesse al-Haramayn", ar: "قطار الحرمين السريع", translit: "Qiṭâr al-Ḥaramayn",
-  lat: 21.39360, lng: 39.79670, approx: true,
+  lat: 21.417656, lng: 39.788532,
   resume: "La ligne à grande vitesse qui relie La Mecque à Médine via Djeddah et son aéroport en un peu plus de deux heures, à 300 km/h.",
   epoque: "Mise en service : octobre 2018",
   duree: "≈ 2 h 15 entre La Mecque et Médine",

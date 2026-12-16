@@ -97,13 +97,49 @@ function icone(l, sel) {
 function popup(l) {
   return `<h4>${esc(l.nom)}</h4><div class="ar">${esc(l.ar)}</div><p>${esc(l.resume.length > 150 ? l.resume.slice(0, 147) + "…" : l.resume)}</p><a class="btn" href="#lieu-${l.id}">Lire la fiche</a>`;
 }
+/* fond de carte vectoriel embarqué (OpenStreetMap), utilisable sans connexion */
+const STYLE_HL = { r1: [5.5, "#e9a53f"], r2: [4.5, "#f3c66a"], r3: [3.6, "#ffffff"], r4: [3, "#ffffff"], r5: [2.2, "#ffffff"], r6: [1.2, "#fbfaf6"], fer: [2, "#8b8b8b"], eau: [2, "#9ccbe8"] };
+const REMP_HL = { bat: ["#dcd6ca", "#cfc8ba"], mosquee: ["#e7d29a", "#c9a14a"], vert: ["#cfe5c3", "#b5d3a5"], cim: ["#dfe0d4", "#c9cab9"], eau: ["#a9d3ee", "#8fc2e3"] };
+function coucheHorsLigne() {
+  const grp = L_.layerGroup(), rendu = L_.canvas({ padding: 0.3 });
+  grp.charger = () => {
+    if (grp.ok) return; grp.ok = true;
+    ["mecque", "medine"].forEach(v => fetch("fonds/fond-" + v + ".json").then(r => r.json()).then(F => {
+      const ordre = ["vert", "cim", "eau", "bat", "mosquee", "r6", "r5", "fer", "r4", "r3", "r2", "r1"];
+      F.sort((a, b) => ordre.indexOf(a.c) - ordre.indexOf(b.c));
+      F.forEach(f => {
+        const ll = f.g.map(p => [p[1], p[0]]);
+        if (f.p && REMP_HL[f.c]) L_.polygon(ll, { renderer: rendu, stroke: true, weight: 0.6, color: REMP_HL[f.c][1], fillColor: REMP_HL[f.c][0], fillOpacity: 1, interactive: false }).addTo(grp);
+        else if (STYLE_HL[f.c] || f.c === "eau") { const s = STYLE_HL[f.c] || STYLE_HL.eau; L_.polyline(ll, { renderer: rendu, weight: s[0], color: s[1], opacity: 1, interactive: false, dashArray: f.c === "fer" ? "6 4" : null }).addTo(grp); }
+      });
+    }).catch(() => {}));
+  };
+  grp.on("add", () => { grp.charger(); $("#map").classList.add("hl"); $("#map-note").style.display = "none"; });
+  grp.on("remove", () => $("#map").classList.remove("hl"));
+  return grp;
+}
+let restoCouche, restoOn = false;
+const iconeResto = sel => L_.divIcon({ className: "", iconSize: [24, 24], iconAnchor: [12, 12], popupAnchor: [0, -10],
+  html: `<div class="pin-r${sel ? " sel" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.5 1-2.5 3-2.5 6s1 4 2.5 4v8"/></svg></div>` });
+function initRestos() {
+  if (restoCouche) return;
+  restoCouche = L_.layerGroup();
+  (window.RESTOS || []).forEach(r => { r.m = L_.marker([r.lat, r.lng], { icon: iconeResto(), title: r.nom }).bindPopup(`<h4>${esc(r.nom)}</h4>${r.ar && r.ar !== r.nom ? `<div class="ar">${esc(r.ar)}</div>` : ""}<p>${esc({ restaurant: "Restaurant", fast_food: "Restauration rapide", cafe: "Café" }[r.type] || "")}${r.cuisine ? " · " + esc(r.cuisine) : ""}${r.horaires ? "<br>" + esc(r.horaires) : ""}</p><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lng}" target="_blank" rel="noopener">Itinéraire</a>`, { maxWidth: 240 }).addTo(restoCouche); });
+}
+function voirResto(id) {
+  const r = (window.RESTOS || []).find(x => x.id === id); if (!r) return;
+  location.hash = "#carte";
+  setTimeout(() => { initRestos(); restoOn = true; restoCouche.addTo(map); majCarte(); map.setView([r.lat, r.lng], 18, { animate: false }); r.m.openPopup(); }, 400);
+}
 function initCarte() {
   if (map) return;
-  map = L_.map("map", { zoomControl: false }).setView(V.mecque.centre, V.mecque.zoom);
+  map = L_.map("map", { zoomControl: false, maxZoom: 19 }).setView(V.mecque.centre, V.mecque.zoom);
   L_.control.zoom({ position: "bottomleft" }).addTo(map);
-  const f = fonds(); f.Plan.addTo(map);
+  const f = fonds(); f["Plan hors connexion"] = coucheHorsLigne();
+  (navigator.onLine === false ? f["Plan hors connexion"] : f.Plan).addTo(map);
   L_.control.layers(f, null, { position: "topright" }).addTo(map);
-  setTimeout(() => { if (!fondOk) $("#map-note").style.display = "block"; }, 5000);
+  map.attributionControl.addAttribution("Hors ligne © OpenStreetMap");
+  setTimeout(() => { if (!fondOk && map.hasLayer(f.Plan)) { map.removeLayer(f.Plan); f["Plan hors connexion"].addTo(map); toast("Pas de connexion : plan hors connexion affiché"); } }, 6000);
   L.forEach(l => { marqueurs[l.id] = L_.marker([l.lat, l.lng], { icon: icone(l), title: l.nom }).bindPopup(popup(l), { maxWidth: 260 }); });
   majCarte(true);
   $("#map-ville").onclick = e => { const b = e.target.closest("button"); if (!b) return; mVille = b.dataset.v; majCarte(true); };
@@ -113,6 +149,9 @@ function initCarte() {
 function majCarte(recentrer) {
   document.querySelectorAll("#map-ville button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === mVille));
   chipsCats($("#map-cats"), mCat, c => { mCat = c; majCarte(); });
+  $("#map-cats").insertAdjacentHTML("beforeend", `<button class="chip" data-r="1" aria-pressed="${restoOn}"><i style="background:#c0392b"></i>Restaurants</button>`);
+  const oc = $("#map-cats").onclick;
+  $("#map-cats").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.r) { initRestos(); restoOn = !restoOn; restoOn ? restoCouche.addTo(map) : restoCouche.remove(); majCarte(); return; } oc(e); };
   const vis = [];
   L.forEach(l => { const m = marqueurs[l.id], ok = (!mCat || l.cat === mCat); if (ok) { m.addTo(map); if (l.ville === mVille) vis.push([l.lat, l.lng]); } else m.remove(); });
   if (recentrer) {
@@ -135,7 +174,7 @@ function localiser() {
 function voirSurCarte(id) {
   const l = parId[id]; mVille = l.ville; mCat = "";
   location.hash = "#carte";
-  setTimeout(() => { majCarte(); map.setView([l.lat, l.lng], l.ville === "excursion" ? 13 : 17); marqueurs[id].openPopup(); }, 80);
+  setTimeout(() => { majCarte(); map.setView([l.lat, l.lng], l.ville === "excursion" ? 13 : 17, { animate: false }); marqueurs[id].openPopup(); }, 400);
 }
 
 /* ---------- fiche ---------- */
@@ -255,12 +294,78 @@ function rites(sid) {
   <div class="r-nav">${i > 0 ? `<a class="btn" href="#guide-rites-${R[i - 1].id}">← ${esc(R[i - 1].titre)}</a>` : "<span></span>"}${i < R.length - 1 ? `<a class="btn vert" href="#guide-rites-${R[i + 1].id}">${esc(R[i + 1].titre)} →</a>` : ""}</div>
   <p class="ref">Sources : le long hadith de Jâbir sur le pèlerinage d’adieu (Sahîh Muslim n° 1218), Ibn Bâz (at-Tahqîq wal-Îdâh li-kathîr min masâ’il al-hajj wal-ʿumra), Sâlih Al-Fawzân (al-Mulakhkhas al-Fiqhî, livre du Hajj). Textes arabes vérifiés sur les recueils de hadiths.</p></div>`;
 }
+/* ---------- horaires des prières ---------- */
+const NOMS_P = [["fajr", "Fajr", "الفجر"], ["lever", "Lever du soleil", "الشروق"], ["dhuhr", "Dhuhr", "الظهر"], ["asr", "ʿAsr", "العصر"], ["maghrib", "Maghrib", "المغرب"], ["isha", "ʿIchâ’", "العشاء"]];
+let pDate = null;
+function prieresVue() {
+  const P = window.PRIERES, now = P.maintenant(), d = pDate || now.date, auj = !pDate;
+  const decal = Math.round((-new Date().getTimezoneOffset() / 60 - 3) * 60);
+  const carte = v => {
+    const t = P.calc(v, d); let proch = null;
+    if (auj) proch = NOMS_P.filter(n => n[0] !== "lever").find(n => t[n[0]] > now.min);
+    const reste = proch ? Math.round(t[proch[0]] - now.min) : 0;
+    return `<div class="p-ville"><header><h3>${P.VILLES_P[v].nom}</h3>${proch ? `<span>${esc(proch[1])} dans ${reste >= 60 ? Math.floor(reste / 60) + " h " : ""}${reste % 60} min</span>` : ""}</header>
+      <ul>${NOMS_P.map(([k, f, a]) => `<li class="${proch && proch[0] === k ? "proch" : ""}${k === "lever" ? " lev" : ""}"><span>${f} <i class="ar">${a}</i></span><b>${P.hm(t[k])}</b>${decal ? `<small>${P.hm(t[k] + decal)} chez vous</small>` : ""}</li>`).join("")}</ul></div>`;
+  };
+  const sem = [...Array(7)].map((_, i) => { const x = new Date(d); x.setDate(x.getDate() + i); return x; });
+  $("#g-prieres").innerHTML = `<div class="p-tete"><div><h3 class="r-t">Horaires des prières</h3>
+    <p class="r-s">${d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })} · ${esc(P.hijri(d))}${auj ? ` · il est ${P.hm(now.min)} en Arabie saoudite` : ""}</p></div>
+    <div class="p-nav"><button class="btn" id="p-prec" aria-label="Jour précédent">←</button><input type="date" id="p-date" value="${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}" aria-label="Choisir une date"><button class="btn" id="p-suiv" aria-label="Jour suivant">→</button>${auj ? "" : `<button class="btn vert" id="p-auj">Aujourd’hui</button>`}</div></div>
+    <div class="p-villes">${carte("mecque")}${carte("medine")}</div>
+    <h4 class="r-h">Les 7 jours suivants</h4>
+    ${["mecque", "medine"].map(v => `<p style="font-weight:700;margin:14px 0 6px">${P.VILLES_P[v].nom}</p><div class="scroll"><table class="p-tab"><thead><tr><th>Date</th>${NOMS_P.map(n => `<th>${n[1]}</th>`).join("")}</tr></thead><tbody>${sem.map(x => { const t = P.calc(v, x); return `<tr><td>${x.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })}</td>${NOMS_P.map(n => `<td>${P.hm(t[n[0]])}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`).join("")}
+    <div class="r-note">Calcul hors connexion selon la méthode Umm al-Qura (calendrier officiel saoudien) : fajr à 18,5°, ʿichâ’ 90 minutes après le maghrib (120 minutes en Ramadan). Les heures de l’adhân dans les deux mosquées peuvent différer d’une à deux minutes ; l’iqâma suit l’adhân d’environ 10 à 25 minutes selon la prière. Heures exprimées à l’heure saoudienne (UTC+3)${decal ? ", avec l’équivalent à l’heure de votre téléphone" : ""}.</div>`;
+  const aller = x => { pDate = x; prieresVue(); };
+  $("#p-prec").onclick = () => { const x = new Date(d); x.setDate(x.getDate() - 1); aller(x); };
+  $("#p-suiv").onclick = () => { const x = new Date(d); x.setDate(x.getDate() + 1); aller(x); };
+  $("#p-date").onchange = e => { if (e.target.value) aller(new Date(e.target.value + "T12:00:00")); };
+  if ($("#p-auj")) $("#p-auj").onclick = () => aller(null);
+}
+
+/* ---------- préparatifs à cocher ---------- */
+let coches = new Set(lire("mm-prepa", [])), profil = lire("mm-profil", "");
+function prepaVue() {
+  const G = window.PREPARATIFS, vis = it => !it[2] || !profil || it[2] === profil;
+  const tous = G.flatMap(g => g.items.filter(vis)), faits = tous.filter(i => coches.has(i[0])).length;
+  $("#g-prepa").innerHTML = `<h3 class="r-t">Démarches et bagages</h3><p class="r-s">Cochez au fur et à mesure : vos cases restent enregistrées sur ce téléphone.</p>
+    <div class="seg" id="pr-profil" role="group" aria-label="Profil" style="margin-bottom:14px"><button data-p="" aria-pressed="${!profil}">Tout afficher</button><button data-p="h" aria-pressed="${profil === "h"}">Homme</button><button data-p="f" aria-pressed="${profil === "f"}">Femme</button></div>
+    <div class="bloc" style="margin-bottom:18px"><b>${faits} / ${tous.length}</b> éléments prêts<div class="barre"><i style="width:${(faits / tous.length * 100).toFixed(1)}%"></i></div></div>
+    ${G.map(g => `<h4 class="r-h">${esc(g.titre)}</h4><ul class="coche">${g.items.filter(vis).map(([id, t]) => `<li><label><input type="checkbox" data-id="${id}"${coches.has(id) ? " checked" : ""}><span>${esc(t)}</span></label></li>`).join("")}</ul>`).join("")}
+    <div class="r-nav"><button class="btn" id="pr-raz">Tout décocher</button><a class="btn vert" href="#guide-rites-bases">Revoir les rites</a></div>`;
+  $("#g-prepa").onchange = e => { const c = e.target.closest("input[data-id]"); if (!c) return; c.checked ? coches.add(c.dataset.id) : coches.delete(c.dataset.id); ecrire("mm-prepa", [...coches]); prepaVue(); };
+  $("#pr-profil").onclick = e => { const b = e.target.closest("button"); if (!b) return; profil = b.dataset.p; ecrire("mm-profil", profil); prepaVue(); };
+  $("#pr-raz").onclick = () => { if ($("#pr-raz").dataset.ok) { coches = new Set(); ecrire("mm-prepa", []); prepaVue(); } else { $("#pr-raz").dataset.ok = 1; $("#pr-raz").textContent = "Confirmer : tout décocher"; } };
+}
+
+/* ---------- restaurants ---------- */
+let rVille = "mecque", rType = "";
+function restosVue(v) {
+  if (v && V[v]) rVille = v;
+  const R = (window.RESTOS || []).filter(r => r.ville === rVille && (!rType || r.type === rType));
+  const h = HARAM[rVille];
+  R.forEach(r => r.d = dist(h[0], h[1], r.lat, r.lng)); R.sort((a, b) => a.d - b.d);
+  const TY = { restaurant: "Restaurants", fast_food: "Restauration rapide", cafe: "Cafés" };
+  $("#g-restos").innerHTML = `<h3 class="r-t">Où manger ?</h3><p class="r-s">Restaurants, restauration rapide et cafés autour des deux mosquées, triés par distance.</p>
+    <div class="outils" style="margin-top:0"><div class="seg" id="rs-ville"><button data-v="mecque" aria-pressed="${rVille === "mecque"}">La Mecque</button><button data-v="medine" aria-pressed="${rVille === "medine"}">Médine</button></div>
+    <div class="chips" id="rs-type"><button class="chip" data-t="" aria-pressed="${!rType}">Tout</button>${Object.entries(TY).map(([k, n]) => `<button class="chip" data-t="${k}" aria-pressed="${rType === k}">${n}</button>`).join("")}</div></div>
+    <div class="resto-liste">${R.map(r => `<a class="resto" href="#" data-id="${esc(r.id)}"><div><b>${esc(r.nom)}</b>${r.ar && r.ar !== r.nom ? ` <span class="ar">${esc(r.ar)}</span>` : ""}<small>${esc(TY[r.type] || "")}${r.cuisine ? " · " + esc(r.cuisine) : ""}${r.horaires ? " · " + esc(r.horaires) : ""}</small></div><span class="km">${fmtKm(r.d)}</span></a>`).join("") || `<div class="vide">Aucun établissement.</div>`}</div>
+    <div class="r-note">Données issues d’OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), relevées en décembre 2026. Les établissements ouvrent et ferment souvent : vérifiez sur place. Toute la nourriture vendue dans le pays est halal ; aux heures de prière, les commerces ferment temporairement.</div>`;
+  $("#rs-ville").onclick = e => { const b = e.target.closest("button"); if (b) { rVille = b.dataset.v; restosVue(); } };
+  $("#rs-type").onclick = e => { const b = e.target.closest("button"); if (b) { rType = b.dataset.t; restosVue(); } };
+  $("#g-restos .resto-liste").onclick = e => { const a = e.target.closest("a.resto"); if (!a) return; e.preventDefault(); voirResto(a.dataset.id); };
+}
+
 function guide(t) {
   t = t || "rites";
   let sous = "";
   if (t.startsWith("rites-")) { sous = t.slice(6); t = "rites"; }
+  if (t.startsWith("restos-")) { sous = t.slice(7); t = "restos"; }
   document.querySelectorAll("#g-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t));
-  ["rites", "chrono", "pratique", "lexique", "favoris"].forEach(k => $("#g-" + k).hidden = k !== t);
+  ["rites", "prieres", "prepa", "restos", "chrono", "pratique", "lexique", "favoris"].forEach(k => $("#g-" + k).hidden = k !== t);
+  clearInterval(guide.tic);
+  if (t === "prieres") { prieresVue(); guide.tic = setInterval(prieresVue, 30000); }
+  if (t === "prepa") prepaVue();
+  if (t === "restos") restosVue(sous);
   if (t === "rites") { rites(sous); const p = document.querySelector('.r-tabs [aria-pressed="true"]'); if (p) p.parentNode.scrollLeft = p.offsetLeft - 16; }
   if (t === "chrono") $("#chrono").innerHTML = window.CHRONO.map(e => `<li><div class="an">${esc(e.an)}<small>${esc(e.h)}</small></div><a href="#lieu-${e.lieu}">${esc(e.t)}<span>${esc(parId[e.lieu].nom)} →</span></a></li>`).join("");
   if (t === "pratique") $("#g-pratique").innerHTML = window.PRATIQUE.map((s, i) => `<details class="acc"${i ? "" : " open"}><summary>${esc(s.titre)}</summary><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`).join("");

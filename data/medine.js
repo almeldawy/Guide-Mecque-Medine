@@ -3,7 +3,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "masjid-nabawi", ville: "medine", cat: "sacre",
   nom: "Al-Masjid an-Nabawî", ar: "المسجد النبوي الشريف", translit: "al-Masjid an-Nabawî",
-  lat: 24.46723, lng: 39.61112,
+  lat: 24.468647, lng: 39.611172,
   resume: "La Mosquée du Prophète ﷺ, bâtie de ses mains à son arrivée à Médine en l’an 1 de l’Hégire. Deuxième lieu saint de l’Islam, elle abrite la Rawda, le minbar et la chambre où il est enterré.",
   epoque: "Fondée en 1 H (622)",
   duree: "Toute la durée du séjour",
@@ -131,7 +131,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "baqi", ville: "medine", cat: "cimetiere",
   nom: "Le cimetière d’al-Baqîʿ (Baqîʿ al-Gharqad)", ar: "بقيع الغرقد", translit: "Baqîʿ al-Gharqad",
-  lat: 24.46730, lng: 39.61630,
+  lat: 24.466672, lng: 39.616325,
   resume: "Le cimetière historique de Médine, à l’est de la mosquée, où reposent des milliers de Compagnons, dont ʿUthmân ibn ʿAffân, la plupart des épouses du Prophète ﷺ, son fils Ibrâhîm et sa fille Ruqayya.",
   epoque: "Depuis l’an 2 ou 3 de l’Hégire",
   duree: "30 min",
@@ -157,7 +157,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "quba", ville: "medine", cat: "mosquee",
   nom: "Masjid Qubâ’", ar: "مسجد قباء", translit: "Masjid Qubâʾ",
-  lat: 24.43917, lng: 39.61722,
+  lat: 24.439364, lng: 39.617255,
   resume: "La première mosquée de l’Islam, fondée par le Prophète ﷺ à son arrivée de La Mecque. Prier dans cette mosquée équivaut à la récompense d’une ʿumra.",
   epoque: "Rabîʿ al-Awwal, an 1 de l’Hégire (622)",
   duree: "45 min",
@@ -184,7 +184,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "qiblatayn", ville: "medine", cat: "mosquee",
   nom: "Masjid al-Qiblatayn", ar: "مسجد القبلتين", translit: "Masjid al-Qiblatayn",
-  lat: 24.48405, lng: 39.57904,
+  lat: 24.484157, lng: 39.578811,
   resume: "La « mosquée aux deux qiblas », chez les Banû Salima, associée par la tradition au changement de direction de la prière de Jérusalem vers La Mecque.",
   epoque: "Rajab ou Chaʿbân, an 2 de l’Hégire",
   duree: "30 min",
@@ -208,7 +208,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "masjid-jumua", ville: "medine", cat: "mosquee",
   nom: "Masjid al-Jumuʿa", ar: "مسجد الجمعة", translit: "Masjid al-Jumuʿa",
-  lat: 24.45175, lng: 39.61207, approx: true,
+  lat: 24.445556, lng: 39.615509,
   resume: "La mosquée bâtie à l’endroit où le Prophète ﷺ accomplit sa première prière du vendredi, sur la route entre Qubâ’ et le centre de Médine.",
   epoque: "Vendredi, an 1 de l’Hégire",
   duree: "20 min",
@@ -232,7 +232,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "ghamama", ville: "medine", cat: "mosquee",
   nom: "Masjid al-Ghamâma (le musallâ des fêtes)", ar: "مسجد الغمامة", translit: "Masjid al-Ghamâma",
-  lat: 24.46559, lng: 39.60816,
+  lat: 24.465808, lng: 39.606955,
   resume: "Élégante mosquée ottomane à 500 m au sud-ouest de la Mosquée du Prophète, à l’emplacement de l’ancien terrain de prière (musallâ) où le Prophète ﷺ priait les deux fêtes et la prière pour la pluie.",
   epoque: "Dernières années de la vie du Prophète ﷺ ; bâtiment ottoman de 1275 H",
   duree: "15 min",
@@ -280,7 +280,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "masjid-ijaba", ville: "medine", cat: "mosquee",
   nom: "Masjid al-Ijâba", ar: "مسجد الإجابة", translit: "Masjid al-Ijâba",
-  lat: 24.47040, lng: 39.61480, approx: true,
+  lat: 24.471964, lng: 39.618444,
   resume: "La mosquée des Banû Muʿâwiya, où le Prophète ﷺ adressa à son Seigneur trois demandes pour sa communauté : deux lui furent accordées, la troisième refusée.",
   epoque: "Époque médinoise",
   duree: "15 min",
@@ -303,7 +303,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "uhud", ville: "medine", cat: "montagne",
   nom: "Le mont Uhud", ar: "جبل أحد", translit: "Jabal Uḥud",
-  lat: 24.50900, lng: 39.61700, approx: true,
+  lat: 24.521599, lng: 39.626318,
   resume: "La grande montagne de granit rouge au nord de Médine, au pied de laquelle eut lieu la bataille d’Uhud en l’an 3. Le Prophète ﷺ a dit : « Uhud est une montagne qui nous aime et que nous aimons. »",
   epoque: "Bataille : Chawwâl, an 3 de l’Hégire (625)",
   duree: "1 à 2 h avec le cimetière des martyrs",
@@ -330,7 +330,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "chuhada-uhud", ville: "medine", cat: "cimetiere",
   nom: "Cimetière des martyrs d’Uhud", ar: "مقبرة شهداء أحد", translit: "Maqbarat Shuhadâʾ Uḥud",
-  lat: 24.50200, lng: 39.61172,
+  lat: 24.5038, lng: 39.611752,
   resume: "L’enclos où reposent les soixante-dix martyrs de la bataille d’Uhud, dont Hamza ibn ʿAbd al-Muttalib, « le maître des martyrs », Musʿab ibn ʿUmayr et ʿAbdallâh ibn Jahch.",
   epoque: "An 3 de l’Hégire",
   duree: "20 à 30 min",
@@ -355,7 +355,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "jabal-rumat", ville: "medine", cat: "bataille",
   nom: "Jabal ar-Rumât (la colline des archers)", ar: "جبل الرماة", translit: "Jabal ar-Rumât",
-  lat: 24.50090, lng: 39.61100, approx: true,
+  lat: 24.502283, lng: 39.612141,
   resume: "La petite colline face au cimetière d’Uhud où le Prophète ﷺ posta cinquante archers, avec l’ordre de ne jamais quitter leur position. Leur désobéissance changea le cours de la bataille.",
   epoque: "An 3 de l’Hégire",
   duree: "15 à 20 min",
@@ -379,7 +379,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "khandaq-fath", ville: "medine", cat: "bataille",
   nom: "Le Khandaq et Masjid al-Fath", ar: "الخندق ومسجد الفتح", translit: "al-Khandaq – Masjid al-Fatḥ",
-  lat: 24.47766, lng: 39.59551,
+  lat: 24.477844, lng: 39.59566,
   resume: "Le site de la bataille du Fossé (an 5), au pied du mont Salʿ, où le Prophète ﷺ invoqua contre les coalisés ; l’ensemble est aujourd’hui dominé par la grande mosquée du Khandaq.",
   epoque: "Chawwâl, an 5 de l’Hégire (627)",
   duree: "30 à 45 min",
@@ -406,7 +406,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "bir-ruma", ville: "medine", cat: "histoire",
   nom: "Le puits de Rûma (puits de ʿUthmân)", ar: "بئر رومة (بئر عثمان)", translit: "Biʾr Rûma",
-  lat: 24.50700, lng: 39.58100, approx: true,
+  lat: 24.493259, lng: 39.585072,
   resume: "Le puits qu’acheta ʿUthmân ibn ʿAffân pour en faire don à tous les musulmans ; il est devenu le symbole du waqf (bien de mainmorte) perpétuel.",
   epoque: "Premières années de l’Hégire",
   duree: "20 min (vue extérieure)",
@@ -430,7 +430,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "wadi-aqiq", ville: "medine", cat: "histoire",
   nom: "La vallée bénie d’al-ʿAqîq", ar: "وادي العقيق", translit: "Wâdî al-ʿAqîq",
-  lat: 24.47600, lng: 39.57400, approx: true,
+  lat: 24.454052, lng: 39.584587, approx: true,
   resume: "Le grand oued qui longe l’ouest de Médine, qualifié de « vallée bénie » par le Prophète ﷺ ; ses crues spectaculaires après les pluies attirent les habitants.",
   epoque: "Époque prophétique",
   duree: "30 min",
@@ -454,7 +454,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "dhul-hulayfa", ville: "medine", cat: "hajj",
   nom: "Dhû al-Hulayfa (Abyâr ʿAlî) – Masjid ach-Chajara", ar: "ذو الحليفة (أبيار علي) – مسجد الشجرة", translit: "Dhû al-Ḥulayfa",
-  lat: 24.41389, lng: 39.54306,
+  lat: 24.413637, lng: 39.542991,
   resume: "Le mîqât des gens de Médine, où le Prophète ﷺ entra en état d’ihrâm pour son pèlerinage d’adieu. C’est le mîqât le plus éloigné de La Mecque (≈ 420 km).",
   epoque: "An 10 de l’Hégire",
   duree: "30 à 45 min",
@@ -478,7 +478,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "limites-haram-medine", ville: "medine", cat: "montagne",
   nom: "Les limites du Haram de Médine (ʿAyr et Thawr)", ar: "حدود حرم المدينة: عير وثور", translit: "Ḥudûd Ḥaram al-Madîna",
-  lat: 24.39600, lng: 39.57500, approx: true,
+  lat: 24.373632, lng: 39.581649,
   resume: "Médine possède, comme La Mecque, un territoire sacré : il s’étend du mont ʿAyr au sud jusqu’au mont Thawr au nord, derrière Uhud.",
   epoque: "Établi par le Prophète ﷺ",
   duree: "Vue depuis la route",
@@ -527,7 +527,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "gare-hejaz", ville: "medine", cat: "musee",
   nom: "Gare du chemin de fer du Hedjaz", ar: "محطة سكة حديد الحجاز", translit: "Maḥaṭṭat Sikkat Ḥadîd al-Ḥijâz",
-  lat: 24.46210, lng: 39.60010, approx: true,
+  lat: 24.46198, lng: 39.60097,
   resume: "Le terminus ottoman de la ligne Damas–Médine, inaugurée en 1908 pour transporter les pèlerins. Restaurée, la gare abrite un musée avec locomotives d’époque, à côté de la mosquée al-ʿAnbariyya.",
   epoque: "1908",
   duree: "1 h",
@@ -598,7 +598,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "badr", ville: "excursion", cat: "bataille",
   nom: "Badr", ar: "بدر", translit: "Badr",
-  lat: 23.77870, lng: 38.79050, approx: true,
+  lat: 23.771984, lng: 38.788554,
   resume: "Le site de la première grande bataille de l’Islam (17 Ramadan, an 2), où 313 musulmans vainquirent une armée mecquoise trois fois plus nombreuse. Le Coran l’appelle « le jour du discernement ».",
   epoque: "17 Ramadan, an 2 de l’Hégire (624)",
   duree: "Demi-journée (≈ 150 km de Médine)",
@@ -625,7 +625,7 @@ window.LIEUX = (window.LIEUX || []).concat([
 {
   id: "khaybar", ville: "excursion", cat: "bataille",
   nom: "Khaybar", ar: "خيبر", translit: "Khaybar",
-  lat: 25.69900, lng: 39.28900, approx: true,
+  lat: 25.69861, lng: 39.2925, approx: true,
   resume: "L’oasis fortifiée au nord de Médine, conquise en l’an 7 ; ses forteresses de basalte, dont celle de Marhab, dominent encore les palmeraies.",
   epoque: "Muharram, an 7 de l’Hégire (628)",
   duree: "Journée (≈ 170 km de Médine)",
