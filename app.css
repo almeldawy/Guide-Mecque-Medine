@@ -112,9 +112,10 @@ main{padding-bottom:calc(var(--nav) + var(--sb) + 16px)}
 #v-carte{position:relative}
 #map{height:calc(100dvh - 64px - var(--st) - var(--nav) - var(--sb));min-height:380px;background:var(--bg2)}
 @media(min-width:900px){#map{height:calc(100dvh - 66px)}}
-.map-ui{position:absolute;z-index:500;left:12px;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.map-ui{position:absolute;z-index:500;left:12px;right:64px;top:12px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .map-ui>*{pointer-events:auto}
-.map-ui .seg{background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.2);align-self:flex-start}
+.map-ui .seg{background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.2);align-self:flex-start;max-width:100%}
+@media(max-width:420px){.map-ui .seg button{padding:8px 10px;font-size:14px}}
 .map-ui .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .map-ui .chip{flex:none;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .map-btns{position:absolute;z-index:500;right:12px;bottom:24px;display:flex;flex-direction:column;gap:8px}

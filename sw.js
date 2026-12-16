@@ -1,5 +1,5 @@
 /* Service worker : application disponible hors connexion, tuiles de carte consultées gardées en cache */
-const V = "mm-guide-v1";
+const V = "mm-guide-v2";
 const COEUR = ["./", "index.html", "app.css", "app.js", "manifest.json", "data/mecque.js", "data/medine.js", "data/extras.js",
   "lib/leaflet.js", "lib/leaflet.css", "lib/images/layers.png", "lib/images/layers-2x.png", "icons/icon-192.png", "icons/icon-512.png",
   "fonts/figtree-latin-400-normal.woff2", "fonts/figtree-latin-600-normal.woff2", "fonts/figtree-latin-700-normal.woff2",
@@ -13,7 +13,7 @@ async function rogner(c) { const k = await c.keys(); for (let i = 0; i < k.lengt
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET") return;
-  if (/basemaps\.cartocdn\.com|arcgisonline\.com/.test(u.hostname)) {
+  if (/arcgisonline\.com/.test(u.hostname)) {
     e.respondWith(caches.open(TUILES).then(async c => {
       const m = await c.match(e.request); if (m) return m;
       try { const r = await fetch(e.request); if (r.ok || r.type === "opaque") { c.put(e.request, r.clone()); rogner(c); } return r; }

@@ -82,7 +82,7 @@ $("#q-lieux").oninput = liste;
 /* ---------- carte ---------- */
 let map, couches = {}, marqueurs = {}, mVille = "mecque", mCat = "", posMarq, fondOk = false;
 function fonds() {
-  const plan = L_.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: "© contributeurs OpenStreetMap © CARTO" });
+  const plan = L_.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Tuiles © Esri — sources : Esri, HERE, Garmin, OpenStreetMap" });
   const sat = L_.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Imagerie © Esri, Maxar, Earthstar Geographics" });
   plan.on("tileload", () => { fondOk = true; $("#map-note").style.display = "none"; });
   sat.on("tileload", () => { fondOk = true; $("#map-note").style.display = "none"; });
@@ -197,7 +197,7 @@ function fiche(id) {
   if (miniMap) { miniMap.remove(); miniMap = null; }
   setTimeout(() => {
     miniMap = L_.map("mini", { zoomControl: false, attributionControl: false, dragging: !L_.Browser.mobile, scrollWheelZoom: false }).setView([l.lat, l.lng], l.ville === "excursion" ? 12 : 16);
-    L_.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd" }).addTo(miniMap);
+    L_.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(miniMap);
     L_.marker([l.lat, l.lng], { icon: icone(l, true) }).addTo(miniMap);
   }, 30);
 }
@@ -223,7 +223,7 @@ function parcours(id) {
     <ol class="etapes">${et.map((l, k) => `<li><a href="#lieu-${l.id}"><h4>${esc(l.nom)}</h4><p>${esc(l.resume)}</p>${k ? `<p style="color:var(--vert);font-weight:600;margin-top:4px">${fmtKm(dist(et[k - 1].lat, et[k - 1].lng, l.lat, l.lng))} depuis l’étape précédente</p>` : ""}</a></li>`).join("")}</ol>`;
   setTimeout(() => {
     pMap = L_.map("pmap", { scrollWheelZoom: false });
-    L_.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 20, subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }).addTo(pMap);
+    L_.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Tuiles © Esri — sources : Esri, HERE, Garmin, OpenStreetMap" }).addTo(pMap);
     const pts = et.map(l => [l.lat, l.lng]);
     L_.polyline(pts, { color: "#c9a14a", weight: 4, dashArray: "6 8" }).addTo(pMap);
     et.forEach((l, k) => L_.marker([l.lat, l.lng], { icon: L_.divIcon({ className: "", iconSize: [28, 28], iconAnchor: [14, 14], html: `<div style="width:28px;height:28px;border-radius:50%;background:#1d6b50;color:#fff;display:grid;place-items:center;font:700 13px Figtree,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)">${k + 1}</div>` }) }).addTo(pMap).bindPopup(`<b>${k + 1}. ${esc(l.nom)}</b><br><a href="#lieu-${l.id}">Lire la fiche</a>`));
