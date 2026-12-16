@@ -4,18 +4,19 @@
 import json, os, time, urllib.request, urllib.parse, math, sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else "osm"
 os.makedirs(OUT, exist_ok=True)
-SERVEURS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-            "https://overpass.private.coffee/api/interpreter"]
+SERVEURS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+            "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+PARTIE = sys.argv[2] if len(sys.argv) > 2 else "tout"
 def overpass(q):
-    for essai in range(9):
+    for essai in range(8):
         url = SERVEURS[essai % len(SERVEURS)]
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({"data": q}).encode(),
                                          headers={"User-Agent": "Guide-Mecque-Medine/1.0 (github.com/almeldawy/Guide-Mecque-Medine)"})
-            with urllib.request.urlopen(req, timeout=400) as r:
+            with urllib.request.urlopen(req, timeout=200) as r:
                 return json.load(r)
         except Exception as e:
-            print("Overpass", url, "erreur :", e, flush=True); time.sleep(45)
+            print("Overpass", url, "erreur :", e, flush=True); time.sleep(15)
     print("ÉCHEC de la requête :", q[:200], flush=True); return {"elements": []}
 
 ZONES = {
@@ -27,12 +28,12 @@ ZONES = {
 }
 # 1. lieux nommés
 pois = {}
-for z, bb in ZONES.items():
+for z, bb in (ZONES.items() if PARTIE in ("tout", "lieux") else []):
     els = []
-    for part in ['nwr["amenity"="place_of_worship"]["name"]', 'nwr["historic"]["name"]', 'nwr["tourism"~"museum|attraction|viewpoint|artwork"]["name"]',
-                 'nwr["natural"~"peak|cave_entrance|hill|valley|ridge|spring"]["name"]', 'nwr["landuse"="cemetery"]["name"]', 'nwr["amenity"="grave_yard"]["name"]',
-                 'nwr["railway"="station"]["name"]', 'nwr["man_made"="water_well"]["name"]', 'nwr["amenity"="library"]["name"]', 'nwr["leisure"="park"]["name"]']:
-        els += overpass(f"[out:json][timeout:300];({part}({bb}););out center tags;")["elements"]; time.sleep(3)
+    for parts in [['nwr["amenity"="place_of_worship"]["name"]'],
+                  ['nwr["historic"]["name"]', 'nwr["tourism"~"museum|attraction|viewpoint|artwork"]["name"]', 'nwr["amenity"="library"]["name"]', 'nwr["railway"="station"]["name"]'],
+                  ['nwr["natural"~"peak|cave_entrance|hill|valley|ridge|spring"]["name"]', 'nwr["landuse"="cemetery"]["name"]', 'nwr["amenity"="grave_yard"]["name"]', 'nwr["man_made"="water_well"]["name"]', 'nwr["leisure"="park"]["name"]']]:
+        els += overpass("[out:json][timeout:180];(" + "".join(p + "(" + bb + ");" for p in parts) + ");out center tags;")["elements"]; time.sleep(3)
     d = {"elements": els}; L = []
     for e in d["elements"]:
         c = e.get("center") or {"lat": e.get("lat"), "lon": e.get("lon")}
@@ -42,14 +43,14 @@ for z, bb in ZONES.items():
                   "name": t.get("name"), "ar": t.get("name:ar"), "en": t.get("name:en"), "fr": t.get("name:fr"),
                   "k": {k: v for k, v in t.items() if k in ("amenity", "historic", "tourism", "natural", "landuse", "railway", "man_made", "leisure", "building", "religion", "wikidata", "wikipedia", "ele")}})
     pois[z] = L; print(z, len(L), "lieux", flush=True); time.sleep(5)
-    json.dump(pois, open(f"{OUT}/lieux.json", "w"), ensure_ascii=False)
+    if pois: json.dump(pois, open(f"{OUT}/lieux.json", "w"), ensure_ascii=False)
 json.dump(pois, open(f"{OUT}/lieux.json", "w"), ensure_ascii=False)
 
 # 2. restaurants et cafés autour des deux mosquées
 HARAM = {"mecque": (21.42250, 39.82620), "medine": (24.46723, 39.61112)}
 restos = {}
-for z, (la, lo) in HARAM.items():
-    q = f"""[out:json][timeout:300];(nwr["amenity"~"restaurant|fast_food|cafe|food_court"]["name"](around:3000,{la},{lo}););out center tags;"""
+for z, (la, lo) in (HARAM.items() if PARTIE in ("tout", "restos") else []):
+    q = f"""[out:json][timeout:180];(nwr["amenity"~"restaurant|fast_food|cafe|food_court"]["name"](around:3000,{la},{lo}););out center tags;"""
     d = overpass(q); L = []
     for e in d["elements"]:
         c = e.get("center") or {"lat": e.get("lat"), "lon": e.get("lon")}
@@ -60,7 +61,7 @@ for z, (la, lo) in HARAM.items():
                   "addr": " ".join(x for x in [t.get("addr:housenumber"), t.get("addr:street")] if x) or None,
                   "level": t.get("level"), "website": t.get("website") or t.get("contact:website"), "phone": t.get("phone") or t.get("contact:phone")})
     restos[z] = L; print(z, len(L), "restaurants", flush=True); time.sleep(5)
-json.dump(restos, open(f"{OUT}/restaurants.json", "w"), ensure_ascii=False)
+if restos: json.dump(restos, open(f"{OUT}/restaurants.json", "w"), ensure_ascii=False)
 
 # 3. fond de carte vectoriel
 def simplif(pts, tol):
@@ -77,7 +78,7 @@ CLASSE = {"motorway": 1, "trunk": 1, "motorway_link": 2, "trunk_link": 2, "prima
           "service": 6, "pedestrian": 6, "footway": 6, "steps": 6}
 def fond(z, bb, centre, r_fin, r_bat):
     la, lo = centre
-    q = f"""[out:json][timeout:600];(
+    q = f"""[out:json][timeout:300];(
  way["highway"~"^(motorway|trunk|primary|secondary|tertiary|motorway_link|trunk_link|primary_link|secondary_link)$"]({bb});
  way["highway"~"^(tertiary_link|residential|unclassified|living_street|pedestrian|service)$"](around:{r_fin},{la},{lo});
  way["highway"~"^(footway|steps)$"](around:{r_bat},{la},{lo});
@@ -105,7 +106,8 @@ def fond(z, bb, centre, r_fin, r_bat):
         feats.append(f)
     json.dump(feats, open(f"{OUT}/fond-{z}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(z, "fond :", len(feats), "objets", os.path.getsize(f"{OUT}/fond-{z}.json") // 1024, "Ko", flush=True)
-fond("mecque", "21.33,39.72,21.50,40.02", HARAM["mecque"], 4000, 900)
-time.sleep(10)
-fond("medine", "24.38,39.50,24.56,39.70", HARAM["medine"], 4000, 900)
+if PARTIE in ("tout", "fond"):
+    fond("mecque", "21.33,39.72,21.50,40.02", HARAM["mecque"], 3500, 800)
+    time.sleep(10)
+    fond("medine", "24.38,39.50,24.56,39.70", HARAM["medine"], 3500, 800)
 print("Terminé")

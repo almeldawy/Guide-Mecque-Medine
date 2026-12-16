@@ -14,12 +14,22 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
-      - name: Interroger OpenStreetMap
-        run: python3 outils/osm.py /tmp/osm
+      - name: Restaurants
+        run: python3 outils/osm.py /tmp/osm restos
+        timeout-minutes: 30
+        continue-on-error: true
+      - name: Fond de carte
+        run: python3 outils/osm.py /tmp/osm fond
+        timeout-minutes: 40
+        continue-on-error: true
+      - name: Lieux nommés
+        run: python3 outils/osm.py /tmp/osm lieux
+        timeout-minutes: 40
+        continue-on-error: true
       - name: Enregistrer dans la branche « donnees-osm »
         if: always()
         run: |
-          cd /tmp/osm && ls -la
+          mkdir -p /tmp/osm && cd /tmp/osm && touch .ok && ls -la
           git init -q -b donnees-osm
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add -A && git commit -qm "Données OpenStreetMap du $(date -u '+%d/%m/%Y %H:%M')"
