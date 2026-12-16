@@ -492,6 +492,12 @@ $("#r-maj").onclick = async () => {
 
 /* ---------- hors connexion ---------- */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+  try {
+    /* nouvelle version du site installée : on recharge une fois pour l'afficher tout de suite */
+    const avait = !!navigator.serviceWorker.controller;
+    let recharge = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (avait && !recharge) { recharge = true; location.reload(); } });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
+  } catch (e) {}
 }
 }
