@@ -14,34 +14,48 @@ aller() { ui "location.hash='$1';'ok'" >/dev/null; sleep 4; }
 
 adb logcat -c
 adb install -r "$APK"; res "Installation de l'APK" $?
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell pm grant $PKG android.permission.ACCESS_FINE_LOCATION 2>/dev/null
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 12
 shot 1-accueil
 PID=$(adb shell pidof $PKG | tr -d '\r'); [ -n "$PID" ]; res "L'application démarre" $?
 adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null
 ui "window.LIEUX.length" | tee $OUT/lieux.txt | grep -qE "^[1-9][0-9]+$"; res "Les fiches sont chargées ($(cat $OUT/lieux.txt) lieux)" $?
-ui "document.querySelectorAll('#incontournables .carte-l').length" | grep -q "^8$"; res "Accueil : lieux incontournables affichés" $?
-ui "getComputedStyle(document.querySelector('h1')).fontFamily" | grep -q Marcellus; res "Polices locales appliquées" $?
+ui "document.querySelectorAll('.q4 a').length + '-' + document.querySelectorAll('.sec .lg li').length" | grep -q "4-9"; res "Accueil : entrées et lieux à ne pas manquer" $?
+ui "document.fonts.check('30px Lalezar') && document.fonts.check('18px \"Alegreya Sans\"') && getComputedStyle(document.querySelector('h1')).fontFamily" | grep -q Lalezar; res "Polices locales appliquées" $?
 ui "window.APP_VERSION" | grep -qE "^[0-9]+$"; res "Numéro de version inscrit (détection des mises à jour)" $?
 ui "window.verifierMaj && (window.APP_VERSION = 1, localStorage.removeItem('mm-maj-ignoree'), verifierMaj(true), 'lancé')" >/dev/null; sleep 8; shot 1b-mise-a-jour
 ui "!!document.querySelector('#maj')" | grep -q true; res "Mise à jour : la fenêtre de proposition s'affiche (connexion à GitHub)" $?
 ui "document.querySelector('#maj') && document.querySelector('#maj').remove(); 'ok'" >/dev/null
-ui "document.querySelector('#btn-srch').getBoundingClientRect().right <= innerWidth && document.querySelector('#btn-regl').getBoundingClientRect().right <= innerWidth" | grep -q true; res "En-tête : boutons Réglages et Recherche visibles en entier" $?
+ui "[...document.querySelectorAll('.haut a:not(nav a),.bas a')].every(a => a.getBoundingClientRect().right <= innerWidth && a.getBoundingClientRect().height >= 44) && document.documentElement.scrollWidth <= innerWidth" | grep -q true; res "En-tête et menu entiers, rien ne déborde" $?
+adb shell dumpsys window | grep -E "mCurrentFocus|InsetsSource|statusBars|navigationBars" > $OUT/barres.txt
+ui "Math.abs(screen.height - innerHeight) <= 60" | grep -q true; res "Plein écran : barres du téléphone masquées" $?
 aller reglages
-ui "document.querySelector('#r-theme [data-v=dark]').click(); document.documentElement.dataset.theme" | grep -q dark; res "Réglages : thème sombre appliqué" $?
+ui "document.querySelector('.rg [data-t=dark]').click(); document.documentElement.dataset.theme" | grep -q dark; res "Réglages : thème sombre appliqué" $?
 shot 1c-reglages-sombre
-ui "document.querySelector('#r-theme [data-v=auto]').click(); document.documentElement.dataset.theme || 'auto'" | grep -q auto; res "Réglages : retour au thème automatique" $?
+ui "document.querySelector('.rg [data-t=auto]').click(); document.documentElement.dataset.theme || 'auto'" | grep -q auto; res "Réglages : retour au thème automatique" $?
 aller carte; shot 2-carte
 ui "document.querySelectorAll('.leaflet-marker-icon').length" | grep -qE "^[1-9][0-9]+$"; res "Carte : marqueurs affichés" $?
 ui "document.querySelectorAll('.leaflet-tile-loaded').length" | tee $OUT/tuiles.txt; grep -qE "^[1-9][0-9]*$" $OUT/tuiles.txt; res "Carte : fond de carte chargé (internet)" $?
 aller lieu-kaaba; shot 3-fiche-kaaba
-ui "document.querySelectorAll('#v-fiche .bloc-ar').length" | grep -qE "^[1-9]$"; res "Fiche : textes arabes en blocs séparés" $?
-ui "(document.querySelector('#v-fiche figure.photo img')||{}).naturalWidth || 0" | grep -qE "^[1-9][0-9]+$"; res "Fiche : photo affichée (hors connexion, depuis l'APK)" $?
-ui "document.querySelector('#v-fiche figure.photo figcaption').textContent" | grep -q "Wikimedia Commons"; res "Fiche : auteur et licence de la photo indiqués" $?
+ui "document.querySelectorAll('.fi .bar').length" | grep -qE "^[1-9]$"; res "Fiche : textes arabes en blocs séparés" $?
+ui "(document.querySelector('.fi figure img')||{}).naturalWidth || 0" | grep -qE "^[1-9][0-9]+$"; res "Fiche : photo affichée (depuis l'APK)" $?
+ui "document.querySelector('.fi figcaption').textContent" | grep -q "Wikimedia Commons"; res "Fiche : auteur et licence de la photo indiqués" $?
+adb shell dumpsys window | grep -q "KEEP_SCREEN_ON"; res "Écran maintenu allumé pendant la lecture" $?
 aller parcours-ziyara; shot 4-parcours
-ui "document.querySelectorAll('.etapes li').length" | grep -q "^6$"; res "Parcours : étapes affichées" $?
+ui "document.querySelectorAll('.pe li').length" | grep -q "^6$"; res "Parcours : étapes affichées" $?
+aller anecdotes; shot 4b-anecdotes
+ui "document.querySelector('.an').textContent.includes('sur 180')" | grep -q true; res "Anecdotes : les 180 sont là" $?
 aller guide-chrono; shot 5-chronologie
-ui "document.querySelectorAll('#chrono li').length" | grep -qE "^[1-9][0-9]+$"; res "Guide : chronologie affichée" $?
+ui "document.querySelectorAll('.ch li').length" | grep -qE "^[1-9][0-9]+$"; res "Guide : chronologie affichée" $?
+aller guide-prieres; shot 5b-prieres
+ui "[...document.querySelectorAll('.ho .t')].length" | grep -q "^14$\|^12$"; res "Guide : horaires des prières affichés" $?
+aller umra; ui "document.querySelector('.um [data-e=\"2\"]').click(); 'ok'" >/dev/null; sleep 1; ui "document.querySelector('#u-plus').click(); 'ok'" >/dev/null; sleep 1; shot 6-umra
+ui "document.querySelector('.an7 p').textContent" | grep -q 1; res "ʿUmra : le compteur avance" $?
+aller kaaba; shot 7-kaaba
+adb shell am force-stop $PKG; sleep 2; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 9
+PID=$(adb shell pidof $PKG | tr -d '\r'); adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null
+aller umra; ui "document.querySelector('.an7 p').textContent" | grep -q 1; res "ʿUmra : compteur gardé après fermeture de l'application" $?
 adb logcat -d > $OUT/logcat.txt
 grep -E "FATAL EXCEPTION|AndroidRuntime: .*$PKG" $OUT/logcat.txt > $OUT/plantages.txt
 [ ! -s $OUT/plantages.txt ]; res "Aucun plantage dans le journal Android" $?

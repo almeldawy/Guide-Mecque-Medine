@@ -11,6 +11,8 @@ L'APK est reconstruit, testé sur émulateur et republié automatiquement à cha
 
 Conçu par Abdelmalik Al-Meldawy.
 
+Le site : `index.html`, `app.css`, `app.js`, `sw.js` ; les textes dans `data/`. Polices Lalezar et Alegreya Sans (licence OFL, `polices/`) et Amiri. La version d’avant le nouveau design est gardée dans `outils/original/avant-nouveau-design/`.
+
 ## Publicité à l'ouverture (fichier `pub.json`)
 
 L'appli peut afficher une annonce à l'ouverture : elle apparaît, un compte à rebours défile, le bouton « Passer » apparaît après quelques secondes, puis l'annonce disparaît d'elle-même. Tout se règle dans **`pub.json`**, à la racine du dépôt, sans toucher au code ni refaire l'APK : l'appli lit ce fichier sur le site à chaque ouverture avec réseau, et garde la dernière version (et ses images) pour l'afficher aussi hors connexion.

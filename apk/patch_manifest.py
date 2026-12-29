@@ -3,7 +3,7 @@ import sys
 p = sys.argv[1]
 s = open(p, encoding='utf-8').read()
 perms = ['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE',
-         'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION']
+         'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION', 'android.permission.VIBRATE']
 add = ''.join(f'    <uses-permission android:name="{x}" />\n' for x in perms if x not in s)
 s = s.replace('    <application', add + '    <application', 1)
 if 'android.hardware.location.gps' not in s:

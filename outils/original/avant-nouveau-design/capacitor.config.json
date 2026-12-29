@@ -1,0 +1,9 @@
+{
+  "appId": "fr.almeldawy.guidemecquemedine",
+  "appName": "Mecque & Médine",
+  "webDir": "www",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force",
+    "backgroundColor": "#0b1210"
+  }
+}
