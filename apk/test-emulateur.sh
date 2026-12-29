@@ -37,6 +37,7 @@ ui "document.querySelector('.rg [data-t=auto]').click(); document.documentElemen
 aller carte; shot 2-carte
 ui "document.querySelectorAll('.leaflet-marker-icon').length" | grep -qE "^[1-9][0-9]+$"; res "Carte : marqueurs affichés" $?
 ui "document.querySelectorAll('.leaflet-tile-loaded').length" | tee $OUT/tuiles.txt; grep -qE "^[1-9][0-9]*$" $OUT/tuiles.txt; res "Carte : fond de carte chargé (internet)" $?
+ui "(() => { const r = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()), T = [...r('.vi'), ...r('.leaflet-control-layers'), ...r('.leaflet-control-zoom'), ...r('.leaflet-control-attribution'), ...r('.mo2 button,.mo2 a').filter(x => x.width)]; return T.every((a, i) => T.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1)); })()" | grep -q true; res "Carte : aucun bouton n'en recouvre un autre" $?
 aller lieu-kaaba; shot 3-fiche-kaaba
 ui "document.querySelectorAll('.fi .bar').length" | grep -qE "^[1-9]$"; res "Fiche : textes arabes en blocs séparés" $?
 ui "(document.querySelector('.fi figure img')||{}).naturalWidth || 0" | grep -qE "^[1-9][0-9]+$"; res "Fiche : photo affichée (depuis l'APK)" $?
@@ -50,6 +51,7 @@ aller guide-chrono; shot 5-chronologie
 ui "document.querySelectorAll('.ch li').length" | grep -qE "^[1-9][0-9]+$"; res "Guide : chronologie affichée" $?
 aller guide-prieres; shot 5b-prieres
 ui "[...document.querySelectorAll('.ho .t')].length" | grep -q "^14$\|^12$"; res "Guide : horaires des prières affichés" $?
+ui "/^\\d+ \\S.* 1[45]\\d\\d H$/.test(PRIERES.hijri(new Date())) && !/juillet|J\\.-C/.test(document.querySelector('#gc').textContent)" | grep -q true; res "Date hégirienne correcte" $?
 aller umra; ui "document.querySelector('.um [data-e=\"2\"]').click(); 'ok'" >/dev/null; sleep 1; ui "document.querySelector('#u-plus').click(); 'ok'" >/dev/null; sleep 1; shot 6-umra
 ui "document.querySelector('.an7 p').textContent" | grep -q 1; res "ʿUmra : le compteur avance" $?
 aller kaaba; shot 7-kaaba

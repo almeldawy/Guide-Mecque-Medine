@@ -35,8 +35,13 @@ window.PRIERES = (() => {
   function ramadan(date) {
     try { const m = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { month: "numeric" }).format(date); return parseInt(m, 10) === 9; } catch (e) { return false; }
   }
+  /* noms des mois écrits ici : certains téléphones Android ne les connaissent pas (« 20 juillet 1448 av. J.-C. ») */
+  const MOIS_H = ["muharram", "safar", "rabîʿ al-awwal", "rabîʿ ath-thânî", "jumâdâ al-ûlâ", "jumâdâ ath-thâniya", "rajab", "chaʿbân", "ramadan", "chawwâl", "dhû al-qaʿda", "dhû al-hijja"];
   function hijri(date) {
-    try { return new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }).format(date).replace(/ AH| ap\. ?J\.?-?C\.?| A\.H\./i, " H"); } catch (e) { return ""; }
+    try {
+      const p = {}; new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" }).formatToParts(date).forEach(x => { p[x.type] = parseInt(x.value, 10); });
+      return p.year > 1300 && p.year < 1700 && MOIS_H[p.month - 1] ? p.day + " " + MOIS_H[p.month - 1] + " " + p.year + " H" : "";
+    } catch (e) { return ""; }
   }
   const hm = m => { m = Math.floor(((m % 1440) + 1440) % 1440); return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
   /* heure actuelle en Arabie saoudite (UTC+3), en minutes depuis minuit, et date saoudienne */
