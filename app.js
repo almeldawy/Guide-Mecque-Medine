@@ -39,7 +39,7 @@ function distHaram(l) {
 }
 const sombre = h => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * .55).toString(16).padStart(2, "0")).join("");
 const grad = cat => { const c = C[cat].coul; return `linear-gradient(135deg,${c},${sombre(c)})`; };
-const initiale = cat => ({ sacre: "★", mosquee: "M", hajj: "H", montagne: "▲", histoire: "i", bataille: "⚔", cimetiere: "†", musee: "◆", moderne: "▣" })[cat] || "•";
+const initiale = cat => ({ sacre: "★", mosquee: "M", hajj: "H", montagne: "▲", histoire: "i", bataille: "⚔", cimetiere: "C", musee: "◆", moderne: "▣" })[cat] || "•";
 const ic = {
   carte: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/></svg>',
   route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
