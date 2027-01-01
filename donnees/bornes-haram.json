@@ -1,0 +1,836 @@
+[
+{
+"ville": "mecque",
+"lat": 21.361471,
+"lng": 39.960155,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - عرفات",
+"name:ar": "حد الحرم - عرفات",
+"name:en": "Al Haram boundary - Arafat",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.341296,
+"lng": 39.939951,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم العوالي طريق الطائف",
+"name:ar": "حد الحرم العوالي طريق الطائف",
+"name:en": "Al Haram boundary - Al Awaly-Taif Road",
+"panoramax": "1ec71baa-ec04-4d00-8f77-e45ce6d25bbd",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.327143,
+"lng": 39.882334,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الجنوبية الحسينية",
+"name:ar": "حدود الحرم الجنوبية الحسينية",
+"name:en": "Al Haram boundary - Al Husayniyah",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.312882,
+"lng": 39.706948,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الجنوبية الغربية",
+"name:ar": "حدود الحرم الجنوبية الغربية",
+"name:en": "Al Haram boundary - southwest",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.34032,
+"lng": 39.647887,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم قطار الحرمين",
+"name:ar": "حدود الحرم قطار الحرمين",
+"name:en": "Al Haram boundary - HHR",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.340812,
+"lng": 39.647537,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم قطار الحرمين",
+"name:ar": "حدود الحرم قطار الحرمين",
+"name:en": "Al Haram boundary - HHR",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.351837,
+"lng": 39.635245,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم طريق جدة السريع",
+"name:ar": "حدود الحرم طريق جدة السريع",
+"name:en": "Al Haram boundary - Jeddah-Makkah Expressway",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.352668,
+"lng": 39.635399,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم طريق جدة السريع",
+"name:ar": "حدود الحرم طريق جدة السريع",
+"name:en": "Al Haram boundary - Jeddah-Makkah Expressway",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.455479,
+"lng": 39.721968,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية",
+"name:ar": "حدود الحرم الشمالية",
+"name:en": "Al Haram boundary - North",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.472838,
+"lng": 39.761962,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية - الفيحاء",
+"name:ar": "حدود الحرم الشمالية - الفيحاء",
+"name:en": "Al Haram boundary - Al Fayhaa",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.467006,
+"lng": 39.801329,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية - التنعيم",
+"name:ar": "حدود الحرم الشمالية - التنعيم",
+"name:en": "Al Haram boundary - At Tanim",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.467651,
+"lng": 39.80219,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية - التنعيم",
+"name:ar": "حدود الحرم الشمالية - التنعيم",
+"name:en": "Al Haram boundary - At Tanim",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.482107,
+"lng": 39.81995,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية - بشم",
+"name:ar": "حدود الحرم الشمالية - بشم",
+"name:en": "Al Haram boundary - Bashm",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.486921,
+"lng": 39.834509,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية",
+"name:ar": "حدود الحرم الشمالية",
+"name:en": "Al Haram boundary - North",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.504438,
+"lng": 39.86679,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية",
+"name:ar": "حدود الحرم الشمالية",
+"name:en": "Al Haram boundary - North",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.505843,
+"lng": 39.868562,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية",
+"name:ar": "حدود الحرم الشمالية",
+"name:en": "Al Haram boundary - North",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.519481,
+"lng": 39.880088,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية",
+"name:ar": "حدود الحرم الشمالية",
+"name:en": "Al Haram boundary - North",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.340971,
+"lng": 39.939275,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم العوالي طريق الطائف",
+"name:ar": "حد الحرم العوالي طريق الطائف",
+"name:en": "Al Haram boundary - Al Awaly-Taif Road",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.327134,
+"lng": 39.881833,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الجنوبية الحسينية",
+"name:ar": "حدود الحرم الجنوبية الحسينية",
+"name:en": "Al Haram boundary - Al Husayniyah",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.316828,
+"lng": 39.813565,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الجنوبية العكيشية",
+"name:ar": "حدود الحرم الجنوبية العكيشية",
+"name:en": "Al Haram boundary - Al Ukayshiyah",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.316974,
+"lng": 39.812888,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الجنوبية العكيشية",
+"name:ar": "حدود الحرم الجنوبية العكيشية",
+"name:en": "Al Haram boundary - Al Ukayshiyah",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.312887,
+"lng": 39.715359,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الجنوبية الغربية",
+"name:ar": "حدود الحرم الجنوبية الغربية",
+"name:en": "Al Haram boundary - southwest",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.313046,
+"lng": 39.706332,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم طريق الليث",
+"name:ar": "حدود الحرم طريق الليث",
+"name:en": "Al Haram boundary - Al Laith Road",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.332547,
+"lng": 39.658602,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم طريق الليث",
+"name:ar": "حدود الحرم طريق الليث",
+"name:en": "Al Haram boundary - Al Laith Road",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.333378,
+"lng": 39.658428,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم طريق الليث",
+"name:ar": "حدود الحرم طريق الليث",
+"name:en": "Al Haram boundary - Al Laith Road",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.430584,
+"lng": 39.64845,
+"tags": {
+"alt_name": "حدود الحرم المكي;حدود الحرم الشميسي",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم طريق جدة القديم",
+"name:ar": "حدود الحرم طريق جدة القديم",
+"name:en": "Al Haram boundary - Old Jeddah Road",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.430614,
+"lng": 39.647503,
+"tags": {
+"alt_name": "حدود الحرم المكي;حدود الحرم الشميسي",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم طريق جدة القديم",
+"name:ar": "حدود الحرم طريق جدة القديم",
+"name:en": "Al Haram boundary - Old Jeddah Road",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.472926,
+"lng": 39.762183,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية - الفيحاء",
+"name:ar": "حدود الحرم الشمالية - الفيحاء",
+"name:en": "Al Haram boundary - Al Fayhaa",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.474643,
+"lng": 39.791579,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية - التنعيم",
+"name:ar": "حدود الحرم الشمالية - التنعيم",
+"name:en": "Al Haram boundary - At Tanim",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.466608,
+"lng": 39.801138,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية - التنعيم",
+"name:ar": "حدود الحرم الشمالية - التنعيم",
+"name:en": "Al Haram boundary - At Tanim",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.504192,
+"lng": 39.866178,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حدود الحرم الشمالية",
+"name:ar": "حدود الحرم الشمالية",
+"name:en": "Al Haram boundary - North",
+"religion": "islam",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.493074,
+"lng": 39.937738,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.485918,
+"lng": 39.94157,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.485343,
+"lng": 39.941612,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.477495,
+"lng": 39.944275,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.477334,
+"lng": 39.944412,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.473365,
+"lng": 39.94779,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.473204,
+"lng": 39.947927,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.467852,
+"lng": 39.951711,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.467664,
+"lng": 39.95184,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.463235,
+"lng": 39.954867,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.462991,
+"lng": 39.955034,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.458832,
+"lng": 39.958166,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.458476,
+"lng": 39.958634,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.448741,
+"lng": 39.964636,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.448339,
+"lng": 39.964758,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - الشرائع",
+"name:ar": "حد الحرم - الشرائع",
+"name:en": "Al Haram boundary - Ash Sharai",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.444644,
+"lng": 39.96561,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - شارع عمر قاضي",
+"name:ar": "حد الحرم - شارع عمر قاضي",
+"name:en": "Al Haram boundary - Umar Qadi Street",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.443849,
+"lng": 39.965794,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - شارع عمر قاضي",
+"name:ar": "حد الحرم - شارع عمر قاضي",
+"name:en": "Al Haram boundary - Umar Qadi Street",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+},
+{
+"ville": "mecque",
+"lat": 21.359325,
+"lng": 39.957954,
+"tags": {
+"alt_name": "حدود الحرم المكي;حد الحرم;حدود الحرم;بداية حدود الحرم;نهاية حدود الحرم;بداية حد الحرم;نهاية حد الحرم",
+"boundary": "marker",
+"historic": "boundary_stone",
+"information": "board",
+"name": "حد الحرم - عرفات",
+"name:ar": "حد الحرم - عرفات",
+"name:en": "Al Haram boundary - Arafat",
+"religion": "muslim",
+"tourism": "information"
+},
+"type": "node"
+}
+]

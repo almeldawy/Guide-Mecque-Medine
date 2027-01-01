@@ -1,0 +1,14 @@
+{
+  "last_release": "2026-12-16.0",
+  "last_run": "2027-01-01T08:51:59.495215+00:00",
+  "theme": "places",
+  "type": "place",
+  "bbox": {
+    "xmin": 39.52,
+    "ymin": 24.4,
+    "xmax": 39.7,
+    "ymax": 24.55
+  },
+  "backend": "geojson",
+  "output": "/tmp/dc/donnees/overture-medine.geojson"
+}
