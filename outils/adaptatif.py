@@ -287,6 +287,13 @@ html.md .an .bt .b.g{background:var(--m-primary)!important;color:var(--m-on-prim
 html.ios .an .x h2{font-size:28px}html.md .an .x h2{font-size:28px;font-weight:400}
 html.ad .an blockquote{font-weight:400}
 @media(max-width:759px){html.ad .gn a[aria-current=page],html.ad .pl a[aria-current=page]{background:var(--cel)!important;color:inherit!important}html.md .gn a[aria-current=page],html.md .pl a[aria-current=page]{background:none!important}html.ad .gn a[aria-current=page] small{color:var(--doux)!important}}
+
+/* accueil : titre plus compact et ligne de la prochaine prière toujours lisible au-dessus des montagnes */
+html.ad .sc .h{z-index:2;padding-top:18px}
+html.ad .sc .h h1{font-size:clamp(34px,9.6vw,46px);line-height:1.06}
+html.ad .sc .pr{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:14px;font-size:15px;font-weight:600;background:rgba(255,255,255,.72);color:#1c1c1e;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html.ad .nuit .pr,html.ad .sc.nuit .pr{background:rgba(0,0,0,.45);color:#fff}
+@media(min-width:760px){html.ad .sc .h h1{font-size:72px}html.ad .sc .pr{font-size:17px}}
 /* effet d'onde au toucher (Material) */
 html.md :is(.b,.seg button,.puces button,.gn a,.pl a,.lg a,.mo2 button,.mo2 a,.q4 a,.g3 a,.jr button,.outils .ob,.bas .i,.haut .ic,.haut nav a){position:relative;overflow:hidden}
 .onde{position:absolute;border-radius:50%;background:currentColor;opacity:.14;transform:scale(0);animation:onde .5s cubic-bezier(.2,0,0,1) forwards;pointer-events:none}

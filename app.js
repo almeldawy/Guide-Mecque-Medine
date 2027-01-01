@@ -594,17 +594,16 @@ function route() {
   scrollTo(0, retour ? memoire[h] || 0 : 0); avant = h; veille(); lecture(); grandTitre();
 }
 /* titre de la page qui passe dans la barre du haut quand il sort de l'écran (Apple et Google) */
-let obsTitre = null;
-function grandTitre() {
-  const r = document.documentElement; r.classList.remove("titre-haut"); if (obsTitre) { obsTitre.disconnect(); obsTitre = null; }
-  const h = [...$$("#vue h1, #vue [aria-level='1']")].find(x => x.offsetParent !== null && !x.closest(".vh"));
-  $(".haut .tt2").textContent = h ? h.textContent.trim() : "";
-  if (!h || !("IntersectionObserver" in window)) return;
-  obsTitre = new IntersectionObserver(([e]) => r.classList.toggle("titre-haut", !e.isIntersecting && e.boundingClientRect.top < 80), { rootMargin: "-" + (parseInt(getComputedStyle(r).getPropertyValue("--haut")) || 50) + "px 0px 0px 0px" });
-  obsTitre.observe(h);
+let titreEl = null;
+const trouverTitre = () => [...$$("#vue h1, #vue [aria-level='1']")].find(x => x.offsetParent !== null && !x.closest(".vh")) || null;
+function suivreTitre() {
+  const r = document.documentElement; if (!titreEl || !titreEl.isConnected) { titreEl = trouverTitre(); $(".haut .tt2").textContent = titreEl ? titreEl.textContent.trim() : ""; }
+  const haut = $(".haut").getBoundingClientRect().bottom;
+  r.classList.toggle("titre-haut", !!titreEl && titreEl.getBoundingClientRect().bottom < haut);
+  r.classList.toggle("defile", scrollY > 4);
 }
-/* barre du haut teintée quand la page défile (Material) */
-addEventListener("scroll", () => document.documentElement.classList.toggle("defile", scrollY > 4), { passive: true });
+function grandTitre() { titreEl = null; suivreTitre(); }
+addEventListener("scroll", suivreTitre, { passive: true });
 /* pictogrammes de la barre d'onglets */
 const ICO_ONGLETS = { accueil: '<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1z"/>', carte: '<path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>', parcours: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/>', anecdotes: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/>', guide: '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2z"/><path d="M12 6.5v14"/>' };
 $$(".bas a").forEach(a => { const k = a.getAttribute("href").slice(1); if (ICO_ONGLETS[k]) a.innerHTML = `<span class="i" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO_ONGLETS[k]}</svg></span><span class="l">${a.textContent}</span>`; });
