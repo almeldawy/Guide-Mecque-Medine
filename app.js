@@ -420,7 +420,7 @@ async function courbeAnnee(d) {
   if (ech) { try { ech.dispose(); } catch (e) {} }
   ech = window.echarts.init(el, null, { renderer: "svg" });
   ech.setOption({
-    animationDuration: doux() ? 700 : 0, textStyle: { fontFamily: "Alegreya Sans, sans-serif", color: txt },
+    animationDuration: doux() ? 700 : 0, textStyle: { fontFamily: getComputedStyle(document.body).fontFamily, color: txt },
     grid: { left: 44, right: 12, top: 56, bottom: 30 },
     legend: { top: 0, textStyle: { color: txt, fontSize: 14 }, itemWidth: 14, itemHeight: 8, icon: "roundRect" },
     tooltip: { trigger: "axis", valueFormatter: v => Q.hm(v * 60), backgroundColor: sombre ? "#2c131e" : "#fff", borderColor: grille, textStyle: { color: txt } },
@@ -523,8 +523,16 @@ vue.kaaba = () => {
 
 /* ---------- réglages ---------- */
 const reg = Object.assign({ ar: 1, tx: 0, anim: true, ecran: true, vibre: true }, lire("mm-n-reglages", {}));
+/* style de l'interface : Apple (ios), Google (md) ou d'origine */
+function styleVoulu() { const y = lire("mm-style", "auto"); return y === "auto" ? (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? "ios" : "md") : y; }
+function couleurBarre() {
+  const m = document.querySelector('meta[name="theme-color"]'); if (!m) return;
+  const r = document.documentElement; m.content = r.classList.contains("ad") ? getComputedStyle(document.body).backgroundColor : "#3a1020";
+}
 function appliquer() {
-  const t = lire("mm-theme", "auto"), r = document.documentElement;
+  const t = lire("mm-theme", "auto"), r = document.documentElement, y = styleVoulu();
+  r.classList.toggle("ad", y === "ios" || y === "md"); r.classList.toggle("ios", y === "ios"); r.classList.toggle("md", y === "md");
+  requestAnimationFrame(couleurBarre);
   t === "light" || t === "dark" ? r.dataset.theme = t : delete r.dataset.theme;
   r.style.setProperty("--ar", [27, 32, 41][reg.ar] + "px");
   r.style.setProperty("--zoom", [1, 1.12, 1.25][reg.tx] || 1);
@@ -535,6 +543,7 @@ vue.reglages = () => {
   const v = window.APP_VERSION, t = lire("mm-theme", "auto"), ids = Object.keys(PH).filter(i => parId[i]);
   const seg = (a, x, L) => `<div class="seg" role="group">${L.map(([k, n]) => `<button data-${a}="${k}" aria-pressed="${String(k) === String(x)}">${n}</button>`).join("")}</div>`, sw = (k, n, d) => `<div class="sw"><span><b>${n}</b><span class="a">${d}</span></span><button role="switch" data-s="${k}" aria-checked="${reg[k]}" aria-label="${att(n)}"></button></div>`;
   page(`<div class="re0"><h1>Réglages</h1><div class="rg"><section><h2>Apparence</h2><p class="a">« Auto » suit le réglage clair ou sombre du téléphone.</p>${seg("t", t, [["light", "Clair"], ["dark", "Sombre"], ["auto", "Auto"]])}</section>
+  <section><h2>Style de l’interface</h2><p class="a">« Auto » prend le style Apple sur iPhone, iPad et Mac, et le style Google (Material) ailleurs.</p><div class="seg quatre" role="group">${[["auto", "Auto"], ["ios", "Apple"], ["md", "Google"], ["origine", "D’origine"]].map(([k, n]) => `<button data-y="${k}" aria-pressed="${k === lire("mm-style", "auto")}">${n}</button>`).join("")}</div></section>
   <section><h2>Texte arabe</h2><p class="a">La taille des versets, des hadiths et des invocations.</p>${seg("a", reg.ar, [[0, "Normale"], [1, "Grande"], [2, "Très grande"]])}<p lang="ar" dir="rtl" class="am" style="margin-top:14px;font-size:var(--ar);line-height:1.9">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</p></section>
   <section><h2>Taille du texte</h2><p class="a">Agrandit les textes et les boutons des pages (la carte garde sa taille).</p>${seg("x", reg.tx, [[0, "Normale"], [1, "Grande"], [2, "Très grande"]])}</section>
   <section><h2 style="margin-bottom:10px">Pendant l’utilisation</h2>${sw("anim", "Animations", "Transitions entre les pages, ciel animé, petits effets. Désactivées aussi si le téléphone demande moins d’animations.")}${sw("ecran", "Garder l’écran allumé", "Pendant la lecture, les parcours et les rites.")}${sw("vibre", "Vibrer à chaque tour", "Une courte vibration du compteur, si le téléphone le permet.")}</section>
@@ -542,9 +551,9 @@ vue.reglages = () => {
   <section><h2>Crédits des photos</h2><p>${ids.length} photos libres de droits, issues de Wikimedia Commons, redimensionnées et gardées sur l’appareil pour l’affichage hors connexion.</p><details><summary>Voir les auteurs et les licences</summary><ul class="cred">${ids.map(i => `<li><b>${esc(parId[i].nom)}</b>. ${credit(PH[i])}</li>`).join("")}</ul></details></section></div></div>${PIED()}`);
   $(".rg").onclick = async e => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.t) ecrire("mm-theme", d.t); else if (d.a) reg.ar = +d.a; else if (d.x) reg.tx = +d.x; else if (d.s) reg[d.s] = !reg[d.s];
+    if (d.t) ecrire("mm-theme", d.t); else if (d.y) ecrire("mm-style", d.y); else if (d.a) reg.ar = +d.a; else if (d.x) reg.tx = +d.x; else if (d.s) reg[d.s] = !reg[d.s];
     else { b.disabled = true; $("#r-etat").textContent = "Recherche en cours…"; const r = await verifierMaj(true); b.disabled = false; $("#r-etat").textContent = { maj: "Une nouvelle version est disponible.", ajour: "Votre application est à jour.", horsligne: "Pas de connexion internet : réessayez une fois connecté.", erreur: "La vérification n’a pas abouti. Réessayez dans un moment." }[r] || ""; return; }
-    ecrire("mm-n-reglages", reg); appliquer(); veille(); const y = scrollY, s = d.t ? `[data-t="${d.t}"]` : d.a ? `[data-a="${d.a}"]` : d.x ? `[data-x="${d.x}"]` : `[data-s="${d.s}"]`; vue.reglages(); scrollTo(0, y); $(".rg " + s).focus({ preventScroll: true });
+    ecrire("mm-n-reglages", reg); appliquer(); veille(); const y = scrollY, s = d.y ? `[data-y="${d.y}"]` : d.t ? `[data-t="${d.t}"]` : d.a ? `[data-a="${d.a}"]` : d.x ? `[data-x="${d.x}"]` : `[data-s="${d.s}"]`; vue.reglages(); scrollTo(0, y); $(".rg " + s).focus({ preventScroll: true });
   };
 };
 /* écran allumé pendant la lecture et les rites */
@@ -582,8 +591,32 @@ function route() {
   vueActive = v; vue[v](arg);
   $$(".haut nav a,.bas a,.haut .ic").forEach(a => { const c = a.getAttribute("href").slice(1); (v === "lieux" ? c === "lieux" || c === "carte" : c === (ONGLET[v] || v)) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   document.title = (v === "lieu" && parId[arg] ? parId[arg].nom + " – " : TITRES[v] ? TITRES[v] + " – " : "") + "Guide de La Mecque et Médine";
-  scrollTo(0, retour ? memoire[h] || 0 : 0); avant = h; veille(); lecture();
+  scrollTo(0, retour ? memoire[h] || 0 : 0); avant = h; veille(); lecture(); grandTitre();
 }
+/* titre de la page qui passe dans la barre du haut quand il sort de l'écran (Apple et Google) */
+let obsTitre = null;
+function grandTitre() {
+  const r = document.documentElement; r.classList.remove("titre-haut"); if (obsTitre) { obsTitre.disconnect(); obsTitre = null; }
+  const h = [...$$("#vue h1, #vue [aria-level='1']")].find(x => x.offsetParent !== null && !x.closest(".vh"));
+  $(".haut .tt2").textContent = h ? h.textContent.trim() : "";
+  if (!h || !("IntersectionObserver" in window)) return;
+  obsTitre = new IntersectionObserver(([e]) => r.classList.toggle("titre-haut", !e.isIntersecting && e.boundingClientRect.top < 80), { rootMargin: "-" + (parseInt(getComputedStyle(r).getPropertyValue("--haut")) || 50) + "px 0px 0px 0px" });
+  obsTitre.observe(h);
+}
+/* barre du haut teintée quand la page défile (Material) */
+addEventListener("scroll", () => document.documentElement.classList.toggle("defile", scrollY > 4), { passive: true });
+/* pictogrammes de la barre d'onglets */
+const ICO_ONGLETS = { accueil: '<path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6h-6v6H4.5a1 1 0 0 1-1-1z"/>', carte: '<path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>', parcours: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.8"/>', anecdotes: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/>', guide: '<path d="M12 6.5C10.5 5 8 4.5 4 4.5v14c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-14c-4 0-6.5.5-8 2z"/><path d="M12 6.5v14"/>' };
+$$(".bas a").forEach(a => { const k = a.getAttribute("href").slice(1); if (ICO_ONGLETS[k]) a.innerHTML = `<span class="i" aria-hidden="true"><svg viewBox="0 0 24 24">${ICO_ONGLETS[k]}</svg></span><span class="l">${a.textContent}</span>`; });
+/* effet d'onde au toucher (style Google) */
+document.addEventListener("pointerdown", e => {
+  if (!document.documentElement.classList.contains("md") || !doux()) return;
+  const el = e.target.closest(".b,.seg button,.puces button,.gn a,.pl a,.lg a,.mo2 button,.mo2 a,.q4 a,.g3 a,.jr button,.outils .ob,.bas a,.haut .ic,.haut nav a"); if (!el) return;
+  const c = el.matches(".bas a") ? el.querySelector(".i") || el : el, r = c.getBoundingClientRect(), d = Math.hypot(r.width, r.height) * 2;
+  const o = document.createElement("span"); o.className = "onde"; o.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  c.appendChild(o); setTimeout(() => o.remove(), 550);
+}, { passive: true });
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => requestAnimationFrame(couleurBarre));
 /* transition douce entre les pages (navigateurs récents) ; rien si le téléphone demande moins d'animations */
 const doux = () => !matchMedia("(prefers-reduced-motion: reduce)").matches && reg.anim !== false;
 window.addEventListener("hashchange", () => {

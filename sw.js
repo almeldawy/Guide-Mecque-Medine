@@ -1,8 +1,8 @@
 /* Application disponible hors connexion. Ne touche qu'à ses propres caches :
    tous les sites almeldawy.github.io partagent le même espace. */
-const V = "mm-guide-v18", TUILES = "mm-tuiles-v1", PHC = "mm-photos-v1", CARTE = "mm-carte-v1", MAX_TUILES = 1500;
+const V = "mm-guide-v19", TUILES = "mm-tuiles-v1", PHC = "mm-photos-v1", CARTE = "mm-carte-v1", MAX_TUILES = 1500;
 const P = n => "polices/" + n + "-normal.woff2", A = n => "fonts/amiri-arabic-" + n + "-normal.woff2";
-const COEUR = ["./", "index.html", "app.css", "app.js", "manifest.json", ...["lalezar-latin-400", "lalezar-latin-ext-400", "lalezar-arabic-400"].map(P), ...[400, 500, 700, 800].flatMap(w => [P("alegreya-sans-latin-" + w), P("alegreya-sans-latin-ext-" + w)]), A(400), A(700),
+const COEUR = ["./", "index.html", "app.css", "adaptatif.css", "polices/inter-latin-wght-normal.woff2", "polices/inter-latin-ext-wght-normal.woff2", "polices/roboto-flex-latin-wght-normal.woff2", "polices/roboto-flex-latin-ext-wght-normal.woff2", "app.js", "manifest.json", ...["lalezar-latin-400", "lalezar-latin-ext-400", "lalezar-arabic-400"].map(P), ...[400, 500, 700, 800].flatMap(w => [P("alegreya-sans-latin-" + w), P("alegreya-sans-latin-ext-" + w)]), A(400), A(700),
   ...["mecque", "medine", "extras", "rites", "plus", "plus2", "photos", "preparatifs", "restaurants"].map(n => "data/" + n + ".js"), "prieres.js", "pub.js", "fonds/fond-mecque.json", "fonds/fond-medine.json",
   "lib/leaflet.js", "lib/leaflet.css", "lib/maplibre-gl.js", "lib/maplibre-gl.css", "lib/carte-outils.js", "lib/mapbox-gl-rtl-text.js", "lib/echarts-guide.js", "carte-gl.js", "data/poi.js", "data/haram-limites.js", "data/routes-hist.js", "lib/images/layers.png", "lib/images/layers-2x.png", "icons/icon-192.png", "icons/icon-512.png"];
 self.window = self;

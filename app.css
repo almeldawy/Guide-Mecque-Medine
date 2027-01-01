@@ -346,3 +346,5 @@ details[open]>div{animation:deplie .26s cubic-bezier(.23,1,.32,1)}
 .cd .sp{padding:0 1px}
 .annee{height:340px;margin:4px 0 8px}
 @media(min-width:760px){.annee{height:400px}}
+.seg.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.quatre button{font-size:16px}
+.haut .tt2{display:none}html.ad .haut .tt2{display:block}@media(min-width:760px){html.ad .haut .tt2{display:none}}

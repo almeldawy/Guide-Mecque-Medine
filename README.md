@@ -62,3 +62,12 @@ Sources : © les contributeurs d’OpenStreetMap (ODbL), Protomaps, Overture Map
 - Horaires des prières : compte à rebours à la seconde et courbe de l'année (ECharts, `lib/echarts-guide.js`, chargé à la demande).
 - Garde-fou visuel : `.github/workflows/captures.yml` photographie les pages principales (390 et 1366 px, clair et sombre) et signale les pixels changés ; références dans la branche `captures`.
 - Fichiers d'origine conservés dans `outils/original/*-avant-design.*`.
+
+## Style adaptatif Apple / Google (janvier 2027)
+
+- `adaptatif.css` (généré par `outils/adaptatif.py`) : style Apple (`html.ios`) et style Google Material 3 (`html.md`), clair et sombre.
+- « Auto » (par défaut) : Apple sur iPhone, iPad et Mac ; Google ailleurs, donc dans l'APK Android. Réglages › Style de l'interface : Auto, Apple, Google ou D'origine (l'ancien design).
+- Polices hors ligne : Inter (Apple) et Roboto Flex (Google), Amiri pour l'arabe. La police SF Pro d'Apple ne peut pas être intégrée (licence).
+- Palette Material calculée avec material-color-utilities à partir de l'or #f6b53c.
+- Barre d'onglets avec pictogrammes, titre qui passe dans la barre du haut en défilant, verre flouté (Apple), onde au toucher et pastille d'onglet (Google).
+- Fichiers d'origine : `outils/original/*-avant-adaptatif.*`.

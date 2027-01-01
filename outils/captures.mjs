@@ -1,4 +1,4 @@
-// Captures d'écran de référence du site (390 px et 1366 px, clair et sombre)
+// Captures d'écran de référence du site (styles Google et Apple, 390 px et 1366 px, clair et sombre)
 // puis comparaison pixel à pixel avec les captures précédentes (dossier avant/).
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -9,10 +9,12 @@ const TAILLES = [["mobile", 390, 844], ["bureau", 1366, 860]];
 fs.mkdirSync("apres", { recursive: true });
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--use-gl=angle", "--use-angle=swiftshader"] });
 const lignes = [], erreurs = [];
-for (const [nom, w, h] of TAILLES) for (const theme of ["light", "dark"]) {
+for (const style of ["md", "ios"]) for (const [taille, w, h] of TAILLES) for (const theme of ["light", "dark"]) {
+  const nom = style + "-" + taille;
   const ctx = await b.newContext({ viewport: { width: w, height: h }, colorScheme: theme, serviceWorkers: "block", reducedMotion: "reduce" });
   const pg = await ctx.newPage();
   pg.on("pageerror", e => erreurs.push(`${nom}/${theme} : ${e.message}`));
+  await pg.addInitScript(y => localStorage.setItem("mm-style", JSON.stringify(y)), style);
   await pg.addInitScript(() => { let s = 7; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; }); // hasard reproductible
   await pg.clock.setFixedTime(new Date("2027-01-01T09:00:00Z")); // date figée pour des captures comparables
   for (const v of VUES) {
