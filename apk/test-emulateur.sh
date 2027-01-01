@@ -29,6 +29,11 @@ ui "document.querySelectorAll('.q4 a').length + '-' + document.querySelectorAll(
 ui "document.documentElement.classList.contains('md') && getComputedStyle(document.querySelector('h1')).fontFamily" | grep -q "Roboto Flex G"; res "Style Google (Material) et polices locales appliqués" $?
 ui "window.APP_VERSION" | grep -qE "^[0-9]+$"; res "Numéro de version inscrit (détection des mises à jour)" $?
 ui "window.verifierMaj && (window.APP_VERSION = 1, localStorage.removeItem('mm-maj-ignoree'), verifierMaj(true), 'lancé')" >/dev/null; sleep 8; shot 1b-mise-a-jour
+if ! ui "!!document.querySelector('#maj')" | grep -q true; then
+  ui "fetch('https://api.github.com/repos/almeldawy/Guide-Mecque-Medine/releases/latest?t='+Date.now(),{cache:'no-store'}).then(r=>{window.__st=r.status+' '+r.headers.get('x-ratelimit-remaining')}).catch(e=>{window.__st='erreur '+e}); 'ok'" >/dev/null; sleep 6
+  ui "String(window.__st)" > $OUT/api-github.txt
+  ui "window.verifierMaj(true); 'ok'" >/dev/null; sleep 12
+fi
 ui "!!document.querySelector('#maj')" | grep -q true; res "Mise à jour : la fenêtre de proposition s'affiche (connexion à GitHub)" $?
 ui "document.querySelector('#maj') && document.querySelector('#maj').remove(); 'ok'" >/dev/null
 ui "[...document.querySelectorAll('.haut a:not(nav a),.bas a')].every(a => a.getBoundingClientRect().right <= innerWidth && a.getBoundingClientRect().height >= 44) && document.documentElement.scrollWidth <= innerWidth" | grep -q true; res "En-tête et menu entiers, rien ne déborde" $?
