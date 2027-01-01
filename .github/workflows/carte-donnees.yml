@@ -64,4 +64,4 @@ jobs:
           cd /tmp/dc
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add -A && git commit -q -m "Données de la carte $(date -u +%F) (${{ inputs.partie }})" || true
-          for i in 1 2 3 4; do git pull -q --rebase origin donnees-carte 2>/dev/null; git push -q origin HEAD:donnees-carte && break; sleep 10; done
+          for i in 1 2 3 4; do git pull -q --rebase origin donnees-carte 2>/dev/null || true; git push -q origin HEAD:donnees-carte && break; sleep 10; done
