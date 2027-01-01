@@ -524,7 +524,7 @@ vue.kaaba = () => {
 /* ---------- réglages ---------- */
 const reg = Object.assign({ ar: 1, tx: 0, anim: true, ecran: true, vibre: true }, lire("mm-n-reglages", {}));
 /* style de l'interface : Apple (ios), Google (md) ou d'origine */
-function styleVoulu() { const y = lire("mm-style", "auto"); return y === "auto" ? (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? "ios" : "md") : y; }
+function styleVoulu() { const y = lire("mm-style", "auto"); return "origine"; }
 function couleurBarre() {
   const m = document.querySelector('meta[name="theme-color"]'); if (!m) return;
   const r = document.documentElement; m.content = r.classList.contains("ad") ? getComputedStyle(document.body).backgroundColor : "#3a1020";
