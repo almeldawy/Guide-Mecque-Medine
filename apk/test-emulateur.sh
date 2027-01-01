@@ -10,12 +10,16 @@ ok=0; ko=0
 res() { if [ "$2" = 0 ]; then echo "OK    $1"; ok=$((ok+1)); else echo "ÉCHEC $1"; ko=$((ko+1)); fi; echo "$1 : $([ "$2" = 0 ] && echo OK || echo ÉCHEC)" >> $OUT/rapport.txt; }
 shot() { adb exec-out screencap -p > $OUT/$1.png; }
 ui() { python3 apk/cdp.py "$1"; }
-aller() { ui "location.hash='$1';'ok'" >/dev/null; sleep 4; }
+# Le système Android de l'émulateur redémarre parfois les services Google Play juste après le démarrage,
+# ce qui ferme aussi les applications qui s'en servent (WebView). Dans ce cas, on relance l'application.
+assure() { local P; P=$(adb shell pidof $PKG | tr -d '\r'); if [ -z "$P" ]; then echo "Application relancée après une fermeture par le système" >> $OUT/relances.txt; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 9; P=$(adb shell pidof $PKG | tr -d '\r'); fi; if [ -n "$P" ] && [ "$P" != "$PID" ]; then PID=$P; adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null; fi; }
+aller() { assure; ui "location.hash='$1';'ok'" >/dev/null; sleep 4; }
 
 adb logcat -c
 adb install -r "$APK"; res "Installation de l'APK" $?
 adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell pm grant $PKG android.permission.ACCESS_FINE_LOCATION 2>/dev/null
+sleep 45
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 12
 shot 1-accueil
 PID=$(adb shell pidof $PKG | tr -d '\r'); [ -n "$PID" ]; res "L'application démarre" $?
