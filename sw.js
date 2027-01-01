@@ -1,6 +1,6 @@
 /* Application disponible hors connexion. Ne touche qu'à ses propres caches :
    tous les sites almeldawy.github.io partagent le même espace. */
-const V = "mm-guide-v16", TUILES = "mm-tuiles-v1", PHC = "mm-photos-v1", CARTE = "mm-carte-v1", MAX_TUILES = 1500;
+const V = "mm-guide-v17", TUILES = "mm-tuiles-v1", PHC = "mm-photos-v1", CARTE = "mm-carte-v1", MAX_TUILES = 1500;
 const P = n => "polices/" + n + "-normal.woff2", A = n => "fonts/amiri-arabic-" + n + "-normal.woff2";
 const COEUR = ["./", "index.html", "app.css", "app.js", "manifest.json", ...["lalezar-latin-400", "lalezar-latin-ext-400", "lalezar-arabic-400"].map(P), ...[400, 500, 700, 800].flatMap(w => [P("alegreya-sans-latin-" + w), P("alegreya-sans-latin-ext-" + w)]), A(400), A(700),
   ...["mecque", "medine", "extras", "rites", "plus", "plus2", "photos", "preparatifs", "restaurants"].map(n => "data/" + n + ".js"), "prieres.js", "pub.js", "fonds/fond-mecque.json", "fonds/fond-medine.json",

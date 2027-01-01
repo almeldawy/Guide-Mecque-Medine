@@ -100,7 +100,7 @@ window.creerCarteGL = function (X) {
   function marge() {
     if (!map) return;
     const p = [$("#pan"), $("#outils")].find(e => e && !e.hidden), mob = matchMedia("(max-width:999px)").matches;
-    map.setPadding({ top: 120, left: 0, right: 0, bottom: p && mob ? Math.min(p.offsetHeight, $("#map").clientHeight * 0.7) : 0 });
+    map.setPadding({ top: mob ? 105 : 120, left: 0, right: 0, bottom: p && mob ? Math.min(p.offsetHeight, $("#map").clientHeight * 0.55) : 0 });
   }
 
   /* ---------- regroupement des points (Supercluster) ---------- */
@@ -258,6 +258,7 @@ window.creerCarteGL = function (X) {
     o.innerHTML = `<button class="x" aria-label="Fermer">×</button><h2>${titre || "Outils de la carte"}</h2>${html}`;
     o.hidden = false; $("#pan").hidden = true; choisi = null; $("#v-carte").classList.add("avec-pan");
     o.querySelector(".x").onclick = fermerOutils;
+    marge();
     o.onclick = actionOutils;
     setTimeout(() => { map.resize(); marge(); }, 30);
   }
@@ -292,7 +293,7 @@ window.creerCarteGL = function (X) {
     if (a.startsWith("h-")) return animerRoute(a.slice(2));
     if (a === "zone") return menuZone();
     if (a.startsWith("dz-")) return dessiner(a.slice(3));
-    if (a === "haram") { haramOn = !haramOn; ecrire("mm-carte-haram", haramOn); dessinerHaram(); b.setAttribute("aria-pressed", haramOn); if (haramOn) { toast("Tracé approximatif des limites du Haram"); map.fitBounds(bbHaram(mVille === "medine" ? "medine" : "mecque"), { padding: 40 }); } return; }
+    if (a === "haram") { haramOn = !haramOn; ecrire("mm-carte-haram", haramOn); dessinerHaram(); b.setAttribute("aria-pressed", haramOn); if (haramOn) { toast("Tracé approximatif des limites du Haram"); map.fitBounds(bbHaram(mVille === "medine" ? "medine" : "mecque"), { padding: 24 }); } return; }
     if (a === "3d") { troisD = !troisD; ecrire("mm-carte-3d", troisD); appliquer3D(); b.setAttribute("aria-pressed", troisD); return; }
     if (a === "sat") { fond(!sat); b.setAttribute("aria-pressed", sat); return; }
     if (a.startsWith("go-")) { const l = parId[a.slice(3)]; if (l) { fermerOutils(); map.easeTo({ center: [l.lng, l.lat], zoom: Math.max(map.getZoom(), 16) }); choisir(l.id); } return; }
@@ -312,7 +313,6 @@ window.creerCarteGL = function (X) {
     const cercle = T.circle([ll[1], ll[0]], km, { steps: 80, units: "kilometers" });
     effacer(); map.getSource("autour").setData({ type: "FeatureCollection", features: [cercle] }); trace = true;
     const b = new gl.LngLatBounds(); cercle.geometry.coordinates[0].forEach(p => b.extend(p));
-    map.fitBounds(b, { padding: 30, maxZoom: 17 });
     const zone = dansHaram(ll[0], ll[1]);
     const compte = f => f.filter(x => d(x) <= km).length;
     const ray = [0.5, 1, 2, 5].map(r => `<button data-a="ray-${r}" aria-pressed="${r === km}">${fmtKm(r)}</button>`).join("");
@@ -324,6 +324,7 @@ window.creerCarteGL = function (X) {
       ${dedans.length ? "" : '<p class="on">Aucun lieu du guide dans ce rayon : voici les plus proches.</p>'}
       <p class="on">Temps de marche estimé à ${String(MARCHE).replace(".", ",")} km/h, à vol d’oiseau. Pour le vrai chemin, utilisez « À pied ».</p>
       <button class="b trait" data-a="menu">Retour aux outils</button>`, "Autour de moi");
+    map.fitBounds(b, { padding: 20, maxZoom: 17 });
   }
 
   /* ---------- itinéraire à pied sans réseau (ngraph.path sur le réseau OpenStreetMap) ---------- */
@@ -374,7 +375,7 @@ window.creerCarteGL = function (X) {
     const ligne = ordonner(p, G, A, B);
     const km = (m + (da + db) * 1000) / 1000;
     effacer(); map.getSource("route").setData({ type: "FeatureCollection", features: [T.lineString(ligne)] }); trace = true;
-    const bb = new gl.LngLatBounds(); ligne.forEach(c => bb.extend(c)); map.fitBounds(bb, { padding: 50, maxZoom: 17 });
+    const bb = new gl.LngLatBounds(); ligne.forEach(c => bb.extend(c)); map.fitBounds(bb, { padding: 24, maxZoom: 17 });
     res.innerHTML = `<p class="rt"><b>${fmtKm(km)}</b> · environ <b>${Math.max(1, Math.round(km / MARCHE * 60))} min</b> à pied</p>`;
   }
   function ordonner(p, G, A, B) {
@@ -401,8 +402,8 @@ window.creerCarteGL = function (X) {
     const pts = r.etapes.map(e => [e[2], e[1]]), ligne = T.lineString(pts), tot = T.length(ligne, { units: "kilometers" });
     const bb = new gl.LngLatBounds(); pts.forEach(p => bb.extend(p));
     if (troisD) { troisD = false; appliquer3D(); }
-    map.fitBounds(bb, { padding: 40, duration: 800 });
     ouvrirOutils(`<p class="on">${esc(r.intro)}</p><ol class="et">${r.etapes.map((e, k) => `<li data-k="${k}"><b>${esc(e[0])}</b>${e[3] ? `<small>${esc(e[3])}</small>` : ""}${e[4] ? ` <a href="#lieu-${e[4]}">Voir la fiche</a>` : ""}</li>`).join("")}</ol><p class="on">${Math.round(tot)} km environ · tracé approximatif.</p><button class="b trait" data-a="hist">Autres routes</button>`, r.titre);
+    map.fitBounds(bb, { padding: 24, duration: 800 });
     const t0 = performance.now(), D = 7000;
     const coupes = r.etapes.map((e, k) => k === 0 ? 0 : T.length(T.lineString(pts.slice(0, k + 1)), { units: "kilometers" }));
     const pas = now => {
