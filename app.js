@@ -77,7 +77,8 @@ function dessin(l) {
 }
 
 /* ---------- listes ---------- */
-const ligne = l => `<li><a href="#lieu-${l.id}"><span class="vig">${vignette(l)}</span><span><b>${esc(l.nom)}</b><span lang="ar" dir="rtl" class="am">${esc(arabe(l))}</span><small>${esc(COURT[l.cat])}${distHaram(l) ? ". " + esc(distHaram(l)) : ""}${favs.has(l.id) ? ". Enregistré" : ""}${vus.has(l.id) ? ". Visité" : ""}</small></span></a></li>`;
+const ligne = l => `<li><a href="#lieu-${l.id}"><span class="vig">${vignette(l)}</span><span><b>${esc(l.nom)}</b><span lang="ar" dir="rtl" class="am">${esc(arabe(l))}</span><small><i class="pico" style="background:${C[l.cat].coul}">${PICTO[l.cat]}</i>${esc(COURT[l.cat])}${distHaram(l) ? ". " + esc(distHaram(l)) : ""}${favs.has(l.id) ? ". Enregistré" : ""}${vus.has(l.id) ? ". Visité" : ""}</small></span></a></li>`;
+const aLaUne = l => `<a class="une-l" href="#lieu-${l.id}"><span class="im">${PH[l.id] ? `<img src="${RACINE}photos/${l.id}.webp" srcset="${RACINE}photos/p/${l.id}.webp 480w, ${RACINE}photos/${l.id}.webp 900w" sizes="(min-width:1100px) 560px, 100vw" alt="" loading="lazy" decoding="async">` : dessin(l)}</span><span class="tx"><span class="k"><i class="pico" style="background:${C[l.cat].coul}">${PICTO[l.cat]}</i>${esc(COURT[l.cat])}${distHaram(l) ? " · " + esc(distHaram(l)) : ""}</span><b>${esc(l.nom)}</b><span lang="ar" dir="rtl" class="am">${esc(arabe(l))}</span><span class="r">${esc(l.resume)}</span></span></a>`;
 function correspond(l, q) {
   if (!q) return true;
   l._t = l._t || sans([l.nom, l.translit, l.resume, ...(l.histoire || []), ...(l.anecdotes || []), C[l.cat].nom, V[l.ville].nom].join(" "));
@@ -108,12 +109,20 @@ function prochaine(v) {
   m = Math.max(1, Math.round(m));
   return { cle: p[0], nom: p[1], dans: (m >= 60 ? Math.floor(m / 60) + " h " : "") + (m % 60 || m < 60 ? m % 60 + " min" : "") };
 }
+/* ciel de l'heure : étoiles la nuit, bandeau des pages Guide et Parcours */
+const etoiles = n => `<svg class="etoiles" aria-hidden="true" viewBox="0 0 100 60" preserveAspectRatio="none">${[...Array(n)].map((_, k) => { const x = (k * 37.7) % 100, y = (k * 23.3) % 55, r = k % 5 ? .28 : .5; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="animation-delay:${(k % 7) * .6}s"/>`; }).join("")}</svg>`;
+function ciel(titre) {
+  const i = momentActuel(), h = MOMENTS[i];
+  return `<div class="ciel" style="background:${h.g};color:${h.c}">${i === 4 ? etoiles(38) : ""}<span class="soleil" aria-hidden="true" style="left:${h.x}%;width:${Math.round(h.r * .6)}px;height:${Math.round(h.r * .6)}px;background:${h.s}"></span><h1>${titre}</h1><svg class="crete" aria-hidden="true" viewBox="0 0 390 30" preserveAspectRatio="none">${poly("M0 22 60 8 130 18 210 2 290 16 390 6V30H0Z", "var(--fond)")}</svg></div>`;
+}
+/* écran vide animé (palmier au vent, soleil qui respire) */
+const vide = (titre, texte) => `<div class="vide"><svg viewBox="0 0 200 120" aria-hidden="true"><circle class="v-sol" cx="150" cy="38" r="16" fill="#f6b53c"/><path d="M0 104 50 92 110 100 200 88V120H0Z" fill="#e7c48f"/><g class="v-palme"><path d="M78 102c2-22 3-40 0-60" stroke="#8a6d4f" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M78 42c-14-8-30-6-40 4 12-3 26-2 40-4zM78 42c10-12 26-16 40-10-12 1-26 5-40 10zM78 42c-6-14-2-28 8-36-3 12-5 24-8 36zM78 42c-16 2-28 12-32 26 8-10 20-18 32-26zM78 42c14 2 26 12 30 26-8-10-18-18-30-26z" fill="#2f8f6b"/></g></svg><p class="t">${titre}</p>${texte ? `<p>${texte}</p>` : ""}</div>`;
 const ANEC = L.flatMap(l => (l.anecdotes || []).map((x, k) => ({ l, x, k })));
 let mom = null;
 vue.accueil = () => {
   const i = mom ?? momentActuel(), h = MOMENTS[i], p = prochaine("mecque"), a = ANEC[Math.floor(Math.random() * ANEC.length)];
   page(`<div class="une"><section class="sc" style="background:${h.g};color:${h.c}">
-    <div class="soleil" aria-hidden="true" style="left:${h.x}%;top:${h.y}%;width:${h.r}px;height:${h.r}px;background:${h.s}"></div>
+    ${i === 4 ? etoiles(60) : ""}<div class="soleil" aria-hidden="true" style="left:${h.x}%;top:${h.y}%;width:${h.r}px;height:${h.r}px;background:${h.s}"></div>
     <svg aria-hidden="true" viewBox="0 400 390 200" preserveAspectRatio="none">${poly("M0 500 40 476 84 484 118 440 142 414 166 404 190 412 206 436 232 446 262 434 288 456 326 480 390 462V600H0Z", h.m1)}</svg>
     <div class="h"><h1>${h.t}</h1><p class="pr">${esc(p.nom)} dans ${p.dans} à La Mecque</p></div>
     <div class="bm" style="background:${h.m2}"><svg aria-hidden="true" viewBox="0 0 390 36" preserveAspectRatio="none">${poly("M0 26 90 4 180 22 270 0 390 22V36H0Z", h.m2)}</svg>
@@ -131,17 +140,34 @@ const fl = { q: "", v: "", c: "" };
 const puce = (a, k, v, t, i) => `<button data-${a}="${k}" aria-pressed="${k === v}">${i || ""}${t}</button>`;
 vue.lieux = arg => {
   if (arg !== undefined && arg !== "") fl.v = V[arg] ? arg : "";
-  page(`<section class="lt"><h1>Tous les lieux</h1><input id="q" type="search" value="${att(fl.q)}" placeholder="Un lieu, un Compagnon, un événement" aria-label="Rechercher"><div class="puces" id="fv" role="group" aria-label="Ville"></div><div class="puces" id="fc" role="group" aria-label="Catégorie"></div></section><div class="pad"><p id="nb" role="status" style="font-weight:800"></p><ul class="lg" id="li"></ul></div>${PIED()}`);
-  const maj = () => {
+  page(`<section class="lt"><h1>Tous les lieux</h1><input id="q" type="search" value="${att(fl.q)}" placeholder="Un lieu, un Compagnon, un événement" aria-label="Rechercher"><div class="puces" id="fv" role="group" aria-label="Ville"></div><div class="puces" id="fc" role="group" aria-label="Catégorie"></div></section><div class="lxm"><div class="pad"><p id="nb" role="status" style="font-weight:800"></p><div id="li"></div></div><div class="lm" aria-hidden="true"><div id="lmap"></div></div></div>${PIED()}`);
+  let lcarte = null; const large = matchMedia("(min-width:1100px)").matches;
+  const maj = () => { if (!$("#li")) return;
     const r = L.filter(l => (!fl.v || l.ville === fl.v) && (!fl.c || l.cat === fl.c) && correspond(l, fl.q.trim()));
-    $("#nb").textContent = r.length ? r.length + (r.length > 1 ? " lieux" : " lieu") : "Aucun lieu ne correspond. Essayez un autre mot ou enlevez un filtre.";
-    $("#li").innerHTML = r.map(ligne).join("");
+    if ($("#nb")) $("#nb").textContent = r.length ? r.length + (r.length > 1 ? " lieux" : " lieu") : "";
+    // mise en page « magazine » : un lieu à la une par ville, puis des lignes compactes
+    const groupes = fl.v || fl.q.trim() || r.length < 6 ? [["", r]] : Object.keys(V).map(v => [v, r.filter(l => l.ville === v)]).filter(g => g[1].length);
+    if (!r.length) { $("#li").innerHTML = vide("Aucun lieu ne correspond", "Essayez un autre mot ou enlevez un filtre."); if (lcarte) lcarte.poser([], false); return; }
+    $("#li").innerHTML = groupes.map(([v, R]) => {
+      const une = !fl.q.trim() && R.length > 3 ? (R.find(l => PH[l.id]) || R[0]) : null, reste = R.filter(l => l !== une);
+      return `${v ? `<h2 class="lv" style="color:var(--t-${{ mecque: "rouge", medine: "bleu", excursion: "violet" }[v]})">${esc(V[v].nom)}<small>${R.length} lieux</small></h2>` : ""}${une ? aLaUne(une) : ""}<ul class="lg">${reste.map(ligne).join("")}</ul>`;
+    }).join("");
+    if (large) {
+      const pts = r.map(l => ({ id: l.id, lat: l.lat, lng: l.lng, html: `<div class="pin" style="background:${C[l.cat].coul}" title="${att(l.nom)}"><b>${PICTO[l.cat]}</b></div>`, clic: () => { location.hash = "#lieu-" + l.id; }, survol: (p, on) => { const a = $(`#li a[href="#lieu-${l.id}"]`); if (a) a.classList.toggle("hl", on); } }));
+      if (lcarte) lcarte.poser(pts, true, true);
+      else miniCarte("lmap", { points: pts, zoomMax: 14, marge: 50, boutons: true, pret: x => { lcarte = x; } });
+    }
     const sv = $("#fv").scrollLeft, sc = $("#fc").scrollLeft;
     $("#fv").innerHTML = puce("v", "", fl.v, "Toutes") + Object.keys(V).map(k => puce("v", k, fl.v, esc(V[k].nom))).join("");
     $("#fc").innerHTML = puce("c", "", fl.c, "Tout") + Object.keys(C).map(k => puce("c", k, fl.c, COURT[k], `<i style="background:${C[k].coul}"></i>`)).join("");
     $("#fv").scrollLeft = sv; $("#fc").scrollLeft = sc;
   };
-  $("#q").oninput = e => { fl.q = e.target.value; maj(); };
+  $("#q").oninput = e => { fl.q = e.target.value; clearTimeout(maj.t); maj.t = setTimeout(maj, 180); };
+  if (large) {
+    const sel = (id, on) => { const m = lcarte && lcarte.marqueurs[id]; if (!m) return; const e = m.getElement(); e.querySelector(".pin").classList.toggle("sel", on); e.style.zIndex = on ? 5 : ""; if (on) { const c = lcarte.carte; if (!c.getBounds().contains(m.getLngLat())) c.easeTo({ center: m.getLngLat(), duration: 400 }); } };
+    $("#li").addEventListener("mouseover", e => { const a = e.target.closest("a[href^='#lieu-']"); if (a) sel(a.getAttribute("href").slice(6), true); });
+    $("#li").addEventListener("mouseout", e => { const a = e.target.closest("a[href^='#lieu-']"); if (a) sel(a.getAttribute("href").slice(6), false); });
+  }
   $("#fv").onclick = e => { const b = e.target.closest("button"); if (b) { fl.v = b.dataset.v; maj(); } };
   $("#fc").onclick = e => { const b = e.target.closest("button"); if (b) { fl.c = b.dataset.c; maj(); } };
   maj();
@@ -150,7 +176,19 @@ vue.lieux = arg => {
 /* ---------- carte ( fonds, repères, catégories, hors connexion) ---------- */
 const L_ = window.L, ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/", CR = "Tuiles © Esri — sources : Esri, HERE, Garmin, OpenStreetMap";
 let map, marqueurs = {}, mVille = "mecque", mCat = "", posMarq, fondOk = false, choisi = null, anneaux, anneauxOn = lire("mm-n-distances", false), restoCouche, restoOn = false;
-const INIT = { sacre: "★", mosquee: "M", hajj: "H", montagne: "▲", histoire: "i", bataille: "⚔", cimetiere: "C", musee: "◆", moderne: "▣" };
+/* pictogrammes des catégories (épingles de la carte, listes, fiches) */
+const PICTO = {
+  sacre: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 20 8 12 12 4 8z" fill="#fff"/><path d="M4 8 12 12v8L4 16z" fill="#fff" opacity=".82"/><path d="M20 8v8l-8 4v-8z" fill="#fff" opacity=".64"/><path d="M4 10.3 12 14.3 20 10.3v1.7L12 16 4 12z" fill="rgba(0,0,0,.32)"/></svg>`,
+  mosquee: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-5.5a5 5 0 0 1 10 0V20z" fill="#fff"/><path d="M9 7.2a1.6 1.6 0 1 0 1 2.8 2 2 0 1 1-1-2.8z" fill="#fff"/><path d="M16 20V8.5h3.4V20zM16 8.5 17.7 4l1.7 4.5z" fill="#fff"/><path d="M2.5 20.2h19" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  hajj: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21.5 19.5h-19z" fill="#fff"/><path d="M12 11.5 15.2 19.5H8.8z" fill="rgba(0,0,0,.32)"/></svg>`,
+  montagne: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 20 9 7.5l3.8 6.2 2.7-3.7L22.2 20z" fill="#fff"/><path d="M9 7.5 7 11l2 1.2 1.6-1.6z" fill="rgba(0,0,0,.25)"/></svg>`,
+  histoire: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20.5V11a7.5 7.5 0 0 1 15 0v9.5z" fill="#fff"/><path d="M9 20.5v-7a3 3 0 0 1 6 0v7z" fill="rgba(0,0,0,.32)"/></svg>`,
+  bataille: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20 5.8v6.1c0 4.8-3.4 8-8 9.3-4.6-1.3-8-4.5-8-9.3V5.8z" fill="#fff"/><path d="M12 6v12.6" stroke="rgba(0,0,0,.32)" stroke-width="1.6"/><path d="M8 10.5h8" stroke="rgba(0,0,0,.32)" stroke-width="1.6"/></svg>`,
+  cimetiere: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 19.5v-7.2a3.2 3.2 0 0 1 6.4 0v7.2zM13.6 19.5v-5a2.6 2.6 0 0 1 5.2 0v5z" fill="#fff"/><path d="M2.5 20h19" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  musee: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 3.8 21.5 9z" fill="#fff"/><path d="M4.6 10.4h2.6v7.4H4.6zM10.7 10.4h2.6v7.4h-2.6zM16.8 10.4h2.6v7.4h-2.6z" fill="#fff"/><path d="M2.5 18.8h19v2.2h-19z" fill="#fff"/></svg>`,
+  moderne: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 21V7.2L12 3l2 4.2V21zM4.6 21v-8h4.2v8zM15.2 21v-10.5h4.2V21z" fill="#fff"/><circle cx="12" cy="9.6" r="1.5" fill="rgba(0,0,0,.32)"/></svg>`
+};
+const INIT = PICTO;
 const icone = (l, sel) => L_.divIcon({ className: "", iconSize: [30, 30], iconAnchor: [15, 30], html: `<div class="pin${sel ? " sel" : ""}" style="background:${C[l.cat].coul}"><b>${INIT[l.cat] || "•"}</b></div>` });
 const STYLE_HL = { r1: [5.5, "#e9a53f"], r2: [4.5, "#f3c66a"], r3: [3.6, "#ffffff"], r4: [3, "#ffffff"], r5: [2.2, "#ffffff"], r6: [1.2, "#fbfaf6"], fer: [2, "#8b8b8b"], eau: [2, "#9ccbe8"] };
 const REMP_HL = { bat: ["#dcd6ca", "#cfc8ba"], mosquee: ["#e7d29a", "#c9a14a"], vert: ["#cfe5c3", "#b5d3a5"], cim: ["#dfe0d4", "#c9cab9"], eau: ["#a9d3ee", "#8fc2e3"] };
@@ -256,17 +294,19 @@ const voirResto = r => { aFaire = g => g ? g.voirResto(r) : (initRestos(), resto
 
 /* ---------- fiche d'un lieu ---------- */
 let petites = [];
+/* petite carte : plan vectoriel hors connexion si possible, sinon Leaflet (repli) */
+const miniCarte = (id, o, repli) => setTimeout(() => chargerGL().then(g => { const el = $("#" + id); if (!el || !el.isConnected) return; if (g) { const x = g.mini(el, o); petites.push(x); if (o.pret) o.pret(x); } else if (repli) repli(); }), 40);
 const petiteCarte = (id, opt, f) => setTimeout(() => { if (!$("#" + id)) return; const m = L_.map(id, opt); petites.push(m); L_.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: CR }).addTo(m); f(m); }, 40);
 vue.lieu = id => {
   const l = parId[id]; if (!l) { location.replace("#lieux"); return; }
   const meme = L.filter(x => x.ville === l.ville), i = meme.indexOf(l), prec = meme[(i - 1 + meme.length) % meme.length], suiv = meme[(i + 1) % meme.length];
   const proches = L.filter(x => x !== l).map(x => [x, entre(l, x)]).sort((a, b) => a[1] - b[1]).slice(0, 5), ph = PH[id], pal = PAL[sujetDe(l)[1]];
   const ok = x => x && x !== "—", f = (k, v) => ok(v) ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
-  page(`<article><header class="aff" style="background:${pal[0]}">${affiche(l)}<div class="tx"><a class="rt" href="#lieux-${l.ville}">${esc(V[l.ville].nom)}, tous les lieux</a><h1>${esc(l.nom)}</h1><p class="ar" lang="ar" dir="rtl">${esc(l.ar)}</p>${l.translit && sans(l.translit) !== sans(l.nom) ? `<p style="font-weight:700;margin-top:4px">${esc(l.translit)}</p>` : ""}</div></header>
+  page(`<article><header class="aff" style="background:${pal[0]}">${affiche(l)}<div class="tx"><a class="rt" href="#lieux-${l.ville}">${esc(V[l.ville].nom)}, tous les lieux</a><h1>${esc(l.nom)}</h1><p class="ar" lang="ar" dir="rtl">${esc(l.ar)}</p>${l.translit && sans(l.translit) !== sans(l.nom) ? `<p style="font-weight:700;margin-top:4px">${esc(l.translit)}</p>` : ""}<p class="cat"><i class="pico" style="background:${C[l.cat].coul}">${PICTO[l.cat]}</i>${esc(C[l.cat].nom)}</p></div></header>
   <div class="act"><button class="b rouge" id="a-carte">Voir sur la carte</button><a class="b trait" href="${itin(l)}" target="_blank" rel="noopener">Itinéraire</a><button class="b trait" id="a-fav"></button><button class="b trait" id="a-vu"></button><button class="b trait" id="a-part">Copier</button></div>
   <div class="fi"><div class="col">
     <p class="chapo">${esc(l.resume)}</p>
-    ${ph ? `<figure><img src="${RACINE}photos/${id}.webp" alt="${att(ph.legende || l.nom)}" width="${ph.w || 900}" height="${ph.h || 600}"><figcaption>${ph.legende ? esc(ph.legende) + ". " : ""}${credit(ph)}</figcaption></figure>` : ""}
+    ${ph ? `<figure><img src="${RACINE}photos/${id}.webp" srcset="${RACINE}photos/p/${id}.webp 480w, ${RACINE}photos/${id}.webp 900w" sizes="(min-width:1000px) 640px, 100vw" alt="${att(ph.legende || l.nom)}" width="${ph.w || 900}" height="${ph.h || 600}"><figcaption>${ph.legende ? esc(ph.legende) + ". " : ""}${credit(ph)}</figcaption></figure>` : ""}
     <section><h2>Histoire</h2>${l.histoire.map(x => `<p>${esc(x)}</p>`).join("")}</section>
     ${(l.textes || []).length ? `<section><h2>Dans les textes</h2>${l.textes.map(texteHTML).join("")}</section>` : ""}
     ${(l.anecdotes || []).length ? `<section><h2>Anecdotes et curiosités</h2><ul class="puc">${l.anecdotes.map(a => `<li>${esc(a)}</li>`).join("")}</ul></section>` : ""}
@@ -283,7 +323,8 @@ vue.lieu = id => {
   $("#a-fav").onclick = () => { toast(basculer(favs, "mm-favs", id) ? "Ajouté à vos lieux" : "Retiré de vos lieux"); maj(); };
   $("#a-vu").onclick = () => { basculer(vus, "mm-vus", id); maj(); };
   $("#a-part").onclick = () => copier(`${l.nom} (${l.ar})\n${l.resume}\nhttps://www.google.com/maps?q=${l.lat},${l.lng}`, "Fiche copiée");
-  petiteCarte("mini", { zoomControl: false, dragging: !L_.Browser.mobile, scrollWheelZoom: false, center: [l.lat, l.lng], zoom: l.ville === "excursion" ? 12 : 16 }, m => L_.marker([l.lat, l.lng], { icon: icone(l, true) }).addTo(m));
+  miniCarte("mini", { centre: [l.lat, l.lng], zoom: l.ville === "excursion" ? 11 : 15.5, cooperatif: true, boutons: true, points: [{ lat: l.lat, lng: l.lng, html: `<div class="pin sel" style="background:${C[l.cat].coul}"><b>${PICTO[l.cat]}</b></div>` }] },
+    () => petiteCarte("mini", { zoomControl: false, dragging: !L_.Browser.mobile, scrollWheelZoom: false, center: [l.lat, l.lng], zoom: l.ville === "excursion" ? 12 : 16 }, m => L_.marker([l.lat, l.lng], { icon: icone(l, true) }).addTo(m)));
 };
 async function copier(t, ok) { try { await navigator.clipboard.writeText(t); toast(ok); } catch (e) { toast("Copie impossible"); } }
 
@@ -291,18 +332,18 @@ async function copier(t, ok) { try { await navigator.clipboard.writeText(t); toa
 vue.parcours = id => {
   const p = P.find(x => x.id === id) || P[0], c = COUL[p.ville], et = p.etapes.map(i => parId[i]);
   let total = 0; for (let k = 1; k < et.length; k++) total += entre(et[k - 1], et[k]);
-  page(`<div class="duo${id ? " ouvert" : ""}"><section class="g pl"><h1>Les parcours</h1>${Object.keys(V).map(v => `<h2 style="color:var(--t-${{ mecque: "rouge", medine: "bleu", excursion: "violet" }[v]})">${esc(V[v].nom)}</h2>${P.filter(x => x.ville === v).map(x => { const n = x.etapes.filter(e => vus.has(e)).length; return `<a href="#parcours-${x.id}" style="--c:${COUL[v]}"${x === p ? ' aria-current="page"' : ""}><b>${esc(x.titre)}</b><small>${esc(x.duree)}, ${x.etapes.length} étapes${n ? `, ${n} visitée${n > 1 ? "s" : ""}` : ""}</small></a>`; }).join("")}`).join("")}<div style="height:24px"></div></section>
-  <section class="d" style="--c:${c}"><div class="pt" style="background:${c}"><a class="retour" href="#parcours">Tous les parcours</a><h2>${esc(p.titre)}</h2><p style="margin-top:10px;font-size:20px;line-height:1.4;max-width:36em">${esc(p.intro)}</p><p style="margin-top:12px;font-weight:800">${esc(p.duree)}. ${esc(p.mode)}. Environ ${fmtKm(total)} à vol d’oiseau.</p><div class="br" aria-hidden="true"></div><p id="cpt" role="status" style="margin-top:8px;font-size:18px;font-weight:700"></p></div>
+  page(`<div class="duo${id ? " ouvert" : ""}"><section class="g pl">${ciel("Les parcours")}${Object.keys(V).map(v => `<h2 style="color:var(--t-${{ mecque: "rouge", medine: "bleu", excursion: "violet" }[v]})">${esc(V[v].nom)}</h2>${P.filter(x => x.ville === v).map(x => { const n = x.etapes.filter(e => vus.has(e)).length; return `<a href="#parcours-${x.id}" style="--c:${COUL[v]}"${x === p ? ' aria-current="page"' : ""}><b>${esc(x.titre)}</b><small>${esc(x.duree)}, ${x.etapes.length} étapes${n ? `, ${n} visitée${n > 1 ? "s" : ""}` : ""}</small></a>`; }).join("")}`).join("")}<div style="height:24px"></div></section>
+  <section class="d" style="--c:${c}"><div class="pt" style="background:${c}"><a class="retour" href="#parcours">Tous les parcours</a><h2${id ? ' role="heading" aria-level="1"' : ""}>${esc(p.titre)}</h2><p style="margin-top:10px;font-size:20px;line-height:1.4;max-width:36em">${esc(p.intro)}</p><p style="margin-top:12px;font-weight:800">${esc(p.duree)}. ${esc(p.mode)}. Environ ${fmtKm(total)} à vol d’oiseau.</p><div class="br" aria-hidden="true"></div><p id="cpt" role="status" style="margin-top:8px;font-size:18px;font-weight:700"></p></div>
   <div class="pmap" id="pmap"></div><p style="padding:14px 20px 0;font-size:18px;color:var(--doux)">Touchez un numéro pour marquer l’étape comme visitée.</p><ol class="pe">${et.map((l, k) => { const d = k < et.length - 1 ? entre(l, et[k + 1]) : null; return `<li data-id="${l.id}"><button class="n" aria-label="Étape ${k + 1}, ${att(l.nom)}, visitée">${k + 1}</button><a href="#lieu-${l.id}"><span><b>${esc(l.nom)}</b><span class="am" lang="ar" dir="rtl">${esc(arabe(l))}</span></span><p>${esc(l.resume.length > 130 ? l.resume.slice(0, l.resume.lastIndexOf(" ", 127)) + "…" : l.resume)}</p><small>${d === null ? "Fin du parcours" : d < .12 ? "Étape suivante juste à côté" : "Étape suivante à " + fmtKm(d)}</small></a></li>`; }).join("")}</ol></section></div>`);
   const maj = () => { const n = et.filter(l => vus.has(l.id)).length; $(".pt .br").innerHTML = et.map(l => `<i class="${vus.has(l.id) ? "f" : ""}"></i>`).join(""); $("#cpt").textContent = `${n} ${n > 1 ? "étapes visitées" : "étape visitée"} sur ${et.length}`; $$(".pe li").forEach(x => { const o = vus.has(x.dataset.id); x.classList.toggle("f", o); x.firstChild.setAttribute("aria-pressed", o); }); };
   maj();
   $(".pe").onclick = e => { const b = e.target.closest(".n"); if (b) { basculer(vus, "mm-vus", b.parentNode.dataset.id); maj(); } };
-  if (id || matchMedia("(min-width:760px)").matches) petiteCarte("pmap", { scrollWheelZoom: false }, m => {
+  if (id || matchMedia("(min-width:760px)").matches) miniCarte("pmap", { ligne: true, couleur: c, cooperatif: true, boutons: true, marge: 36, points: et.map((l, k) => ({ id: l.id, lat: l.lat, lng: l.lng, ancre: "center", html: `<div class="num" style="background:${c}" title="${att(l.nom)}">${k + 1}</div>`, clic: () => { location.hash = "#lieu-" + l.id; } })) }, () => petiteCarte("pmap", { scrollWheelZoom: false }, m => {
     const pts = et.map(l => [l.lat, l.lng]);
     L_.polyline(pts, { color: c, weight: 4, dashArray: "6 8" }).addTo(m);
     et.forEach((l, k) => L_.marker(pts[k], { title: l.nom, icon: L_.divIcon({ className: "", iconSize: [30, 30], iconAnchor: [15, 15], html: `<div class="num" style="background:${c}">${k + 1}</div>` }) }).addTo(m).bindPopup(`<b>${k + 1}. ${esc(l.nom)}</b><br><a href="#lieu-${l.id}" style="color:#9c3520">Lire la fiche</a>`));
     m.fitBounds(pts, { padding: [30, 30], maxZoom: 15 });
-  });
+  }));
 };
 
 /* ---------- anecdotes ---------- */
@@ -328,9 +369,9 @@ vue.guide = arg => {
   if (arg === "rites" || arg === "rites-hajj") return location.replace("#hajj");
   let sous = ""; const m = /^(rites|regles|restos)-(.+)/.exec(arg); if (m) { sous = m[2]; arg = m[1] === "rites" ? "regles" : m[1]; }
   const r = RUB.find(x => x[0] === arg) || RUB[0];
-  page(`<div class="duo${arg ? " ouvert" : ""}"><section class="g gl"><h1>Le guide</h1><div class="g3"><a class="t" href="#umra" style="background:var(--rouge)">Ma ʿumra</a><a class="t" href="#hajj" style="background:var(--bleu)">Le Hajj</a><a class="t" href="#kaaba" style="background:var(--ciel);color:var(--encre)">La Kaaba</a></div><nav class="gn" aria-label="Rubriques">${RUB.map(x => `<a href="#guide-${x[0]}" style="--c:${x[3]}"${x === r ? ' aria-current="page"' : ""}><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}</nav></section><section class="d gd"><a class="retour" href="#guide">Tout le guide</a><h2>${r[1]}</h2><div id="gc"></div></section></div>`);
+  page(`<div class="duo${arg ? " ouvert" : ""}"><section class="g gl">${ciel("Le guide")}<div class="g3"><a class="t" href="#umra" style="background:var(--rouge)">Ma ʿumra</a><a class="t" href="#hajj" style="background:var(--bleu)">Le Hajj</a><a class="t" href="#kaaba" style="background:var(--ciel);color:var(--encre)">La Kaaba</a></div><nav class="gn" aria-label="Rubriques">${RUB.map(x => `<a href="#guide-${x[0]}" style="--c:${x[3]}"${x === r ? ' aria-current="page"' : ""}><b>${x[1]}</b><small>${x[2]}</small></a>`).join("")}</nav></section><section class="d gd"><a class="retour" href="#guide">Tout le guide</a><h2${arg ? ' role="heading" aria-level="1"' : ""}>${r[1]}</h2><div id="gc"></div></section></div>`);
   G[r[0]]($("#gc"), sous);
-  if (r[0] === "prieres") tic = setInterval(() => { if (!pDate && $("#gc") && document.activeElement?.type !== "date") G.prieres($("#gc")); }, 30000);
+  if (r[0] === "prieres") tic = setInterval(() => { if (!pDate && $("#gc") && document.activeElement?.type !== "date") G.prieres($("#gc")); }, 300000);
 };
 const SRC_RITES = `<p style="margin-top:22px;font-size:17px;line-height:1.4;color:var(--doux)">Sources : le long hadith de Jâbir sur le pèlerinage d’adieu (Sahîh Muslim n° 1218), Ibn Bâz (at-Tahqîq wal-Îdâh li-kathîr min masâ’il al-hajj wal-ʿumra), Sâlih Al-Fawzân (al-Mulakhkhas al-Fiqhî, livre du Hajj). Textes arabes vérifiés sur les recueils de hadiths.</p>`;
 function bloc(b) {
@@ -344,23 +385,72 @@ function bloc(b) {
   if (b.t === "tableau") return `<div class="tab"><table class="rt3"><thead><tr>${b.entetes.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.lignes.map(l => `<tr>${l.map((x, k) => `<td data-l="${att(b.entetes[k])}">${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   return "";
 }
+/* compte à rebours jusqu'à la prochaine prière, chiffres qui défilent */
+let cdTic, anV = "mecque", ech = null;
+function chiffres(el, txt) {
+  if (el.dataset.t === txt) return; el.dataset.t = txt;
+  if (el.children.length !== txt.length) el.innerHTML = [...txt].map(c => /\d/.test(c) ? `<span class="rl"><span>${[...Array(10)].map((_, k) => `<i>${k}</i>`).join("")}</span></span>` : `<span class="sp">${c}</span>`).join("");
+  [...txt].forEach((c, k) => { if (/\d/.test(c)) el.children[k].firstChild.style.transform = `translateY(-${+c * 10}%)`; });
+}
+function rebours() {
+  clearInterval(cdTic);
+  const maj = () => {
+    const E = $$(".cd"); if (!E.length) return clearInterval(cdTic);
+    const Q = window.PRIERES, n = Q.maintenant();
+    E.forEach(el => {
+      const v = el.dataset.v, t = Q.calc(v, n.date), p = NOMS_P.find(x => x[0] !== "lever" && t[x[0]] > n.min);
+      let r = p ? t[p[0]] - n.min : (() => { const d = new Date(n.date); d.setDate(d.getDate() + 1); return Q.calc(v, d).fajr + 1440 - n.min; })();
+      const s = Math.max(0, Math.round(r * 60)), hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+      chiffres(el, `${hh}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`);
+    });
+  };
+  maj(); cdTic = setInterval(maj, 1000);
+}
+/* courbe des prières sur l'année (ECharts, chargé à la demande) */
+async function courbeAnnee(d) {
+  const el = $("#annee"); if (!el) return;
+  try { if (!window.echarts) await script("lib/echarts-guide.js"); } catch (e) { el.innerHTML = '<p style="color:var(--doux)">Courbe indisponible.</p>'; return; }
+  if (!$("#annee")) return;
+  const Q = window.PRIERES, an = d.getFullYear(), jours = [];
+  for (let x = new Date(an, 0, 1, 12); x.getFullYear() === an; x.setDate(x.getDate() + 1)) jours.push(new Date(x));
+  const T = jours.map(x => Q.calc(anV, x)), sombre = getComputedStyle(document.documentElement).colorScheme === "dark";
+  const coul = { fajr: "#5a2a5e", lever: "#e0a32e", dhuhr: "#b8442c", asr: "#d9733b", maghrib: "#1d4e6b", isha: "#2a5a45" };
+  const txt = sombre ? "#fbeedd" : "#3a1020", grille = sombre ? "#53303d" : "#e8dcc6";
+  const auj = jours.findIndex(x => x.toDateString() === d.toDateString());
+  if (ech) { try { ech.dispose(); } catch (e) {} }
+  ech = window.echarts.init(el, null, { renderer: "svg" });
+  ech.setOption({
+    animationDuration: doux() ? 700 : 0, textStyle: { fontFamily: "Alegreya Sans, sans-serif", color: txt },
+    grid: { left: 44, right: 12, top: 56, bottom: 30 },
+    legend: { top: 0, textStyle: { color: txt, fontSize: 14 }, itemWidth: 14, itemHeight: 8, icon: "roundRect" },
+    tooltip: { trigger: "axis", valueFormatter: v => Q.hm(v * 60), backgroundColor: sombre ? "#2c131e" : "#fff", borderColor: grille, textStyle: { color: txt } },
+    xAxis: { type: "category", data: jours.map(x => x.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })), axisLabel: { color: txt, interval: k => jours[k].getDate() === 1, formatter: (v, k) => jours[k].toLocaleDateString("fr-FR", { month: "short" }) }, axisTick: { show: false }, axisLine: { lineStyle: { color: grille } } },
+    yAxis: { type: "value", min: 4, max: 21, interval: 2, axisLabel: { color: txt, formatter: v => v + " h" }, splitLine: { lineStyle: { color: grille } } },
+    series: NOMS_P.map(([k, n]) => ({ name: n === "Lever du soleil" ? "Lever" : n, type: "line", showSymbol: false, smooth: true, lineStyle: { width: 2.4, color: coul[k] }, itemStyle: { color: coul[k] }, data: T.map(t => +(t[k] / 60).toFixed(3)),
+      markLine: k === "fajr" && auj >= 0 ? { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: txt, type: "dashed" }, data: [{ xAxis: auj }] } : undefined }))
+  });
+  addEventListener("resize", () => ech && ech.resize(), { once: true });
+}
 let pDate = null, coches = new Set(lire("mm-prepa", [])), profil = lire("mm-profil", ""), rVille = "mecque", rType = "";
 const G = {
   prieres(e) {
     const Q = window.PRIERES, now = Q.maintenant(), d = pDate || now.date, auj = !pDate, decal = Math.round((-new Date().getTimezoneOffset() / 60 - 3) * 60);
     const iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     const carte = v => { const t = Q.calc(v, d), p = auj ? prochaine(v) : null, auj2 = p && t[p.cle] > now.min;
-      return `<div class="ho"><h3>${esc(Q.VILLES_P[v].nom)}</h3><p class="pc">${p ? esc(p.nom) + " dans " + p.dans : ""}</p><ul>${NOMS_P.map(([k, f, a]) => `<li class="${auj2 && p.cle === k ? "p" : ""}"><span>${f}</span><span class="am" lang="ar" dir="rtl" style="font-weight:400">${a}</span><span class="t">${Q.hm(t[k])}${decal ? `<small>${Q.hm(t[k] + decal)} ici</small>` : ""}</span></li>`).join("")}</ul></div>`; };
+      return `<div class="ho"><h3>${esc(Q.VILLES_P[v].nom)}</h3><p class="pc">${p ? `<span>${esc(p.nom)} dans</span> <span class="cd" data-v="${v}" aria-label="${att(p.dans)}"></span>` : ""}</p><ul>${NOMS_P.map(([k, f, a]) => `<li class="${auj2 && p.cle === k ? "p" : ""}"><span>${f}</span><span class="am" lang="ar" dir="rtl" style="font-weight:400">${a}</span><span class="t">${Q.hm(t[k])}${decal ? `<small>${Q.hm(t[k] + decal)} ici</small>` : ""}</span></li>`).join("")}</ul></div>`; };
     const sem = [...Array(7)].map((_, i) => { const x = new Date(d); x.setDate(x.getDate() + i); return x; });
     e.innerHTML = `<p style="font-size:20px;font-weight:700">${d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase())}${Q.hijri(d) ? ", " + esc(Q.hijri(d)) : ""}</p>${auj ? `<p>Il est ${Q.hm(now.min)} en Arabie saoudite.</p>` : ""}
     <div class="jr"><button id="p-prec" aria-label="Jour précédent">‹</button><input type="date" id="p-date" value="${iso}" aria-label="Choisir un jour"><button id="p-suiv" aria-label="Jour suivant">›</button></div>${auj ? "" : `<p style="margin:-6px 0 16px"><button class="b trait" id="p-auj">Revenir à aujourd’hui</button></p>`}
     <div class="cx">${carte("mecque")}${carte("medine")}</div>
     ${["mecque", "medine"].map(v => `<h4>${esc(Q.VILLES_P[v].nom)}, sept jours</h4><div class="tab"><table><thead><tr><th>Jour</th>${NOMS_P.map(n => `<th>${n[1] === "Lever du soleil" ? "Lever" : n[1]}</th>`).join("")}</tr></thead><tbody>${sem.map(x => { const t = Q.calc(v, x); return `<tr><td style="white-space:nowrap">${x.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })}</td>${NOMS_P.map(n => `<td>${Q.hm(t[n[0]])}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`).join("")}
+    <h4>Sur toute l’année</h4><div class="seg deux" id="an-v" role="group" aria-label="Ville" style="margin-bottom:8px">${["mecque", "medine"].map(k => `<button data-av="${k}" aria-pressed="${k === anV}">${esc(Q.VILLES_P[k].nom)}</button>`).join("")}</div><div id="annee" class="annee" role="img" aria-label="Courbe des heures de prière sur l’année"></div><p style="font-size:16px;color:var(--doux);margin:0">Heures d’Arabie saoudite. Le trait pointillé marque la date choisie.</p>
     <p style="margin-top:16px;font-size:17px;line-height:1.4;color:var(--doux)">Calcul hors connexion selon la méthode Umm al-Qura (calendrier officiel saoudien) : fajr à 18,5°, ʿichâ’ 90 minutes après le maghrib (120 minutes en Ramadan). Les heures de l’adhân dans les deux mosquées peuvent différer de quelques minutes : suivez l’adhân sur place.</p>`;
     const aller = n => { const x = new Date(d); x.setDate(x.getDate() + n); pDate = x; G.prieres(e); };
     $("#p-prec").onclick = () => aller(-1); $("#p-suiv").onclick = () => aller(1);
     $("#p-date").onchange = x => { if (x.target.value) { pDate = new Date(x.target.value + "T12:00:00"); G.prieres(e); } };
     if ($("#p-auj")) $("#p-auj").onclick = () => { pDate = null; G.prieres(e); };
+    $("#an-v").onclick = x => { const b = x.target.closest("button"); if (!b) return; anV = b.dataset.av; $$("#an-v button").forEach(y => y.setAttribute("aria-pressed", y === b)); courbeAnnee(d); };
+    courbeAnnee(d); rebours();
   },
   regles(e, s) { e.innerHTML = window.RITES.filter(r => r.id !== "umra" && r.id !== "hajj").map((r, i) => `<details${(s ? r.id === s : !i) ? " open" : ""}><summary>${esc(r.titre)}</summary><div><p style="font-weight:700">${esc(r.sous)}</p>${r.blocs.map(bloc).join("")}</div></details>`).join("") + SRC_RITES; },
   prepa(e) {
@@ -377,11 +467,16 @@ const G = {
     e.innerHTML = `<div class="seg deux" role="group" aria-label="Ville">${["mecque", "medine"].map(k => `<button data-v="${k}" aria-pressed="${k === rVille}">${esc(V[k].nom)}</button>`).join("")}</div><div class="seg" role="group" aria-label="Type" style="grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px">${[["", "Tout"], ["restaurant", "Restau­rants"], ["fast_food", "Rapide"], ["cafe", "Cafés"]].map(([k, t]) => `<button data-t="${k}" aria-pressed="${k === rType}" style="font-size:16px">${t}</button>`).join("")}</div><p role="status" style="margin:16px 0 4px;font-weight:800">${R.length} adresses, de la plus proche à la plus éloignée</p><div class="cx" style="gap:0 36px">${R.map(([r, d]) => `<button class="rs" data-id="${att(r.id)}"><span><b>${esc(r.nom)}</b><small>${esc(TYR[r.type] || "")}${r.cuisine ? ", " + esc(r.cuisine) : ""}${r.horaires ? ". " + esc(r.horaires) : ""}</small></span><span>${fmtKm(d)}</span></button>`).join("")}</div><p style="margin-top:16px;font-size:17px;line-height:1.4;color:var(--doux)">Données issues d’OpenStreetMap (© contributeurs OpenStreetMap, licence ODbL), relevées en ${esc(window.RESTOS_DATE || "décembre 2026")}. Les établissements ouvrent et ferment souvent : vérifiez sur place.</p>`;
     e.onclick = x => { const b = x.target.closest("button"); if (!b) return; if (b.dataset.id) return voirResto(window.RESTOS.find(r => r.id === b.dataset.id)); if (b.dataset.v) rVille = b.dataset.v; else if (b.dataset.t !== undefined) rType = b.dataset.t; G.restos(e); };
   },
-  chrono(e) { e.innerHTML = `<ol class="ch">${window.CHRONO.map(x => `<li><a href="#lieu-${x.lieu}"><span><span class="t">${esc(x.an)}</span><small>${esc(x.h)}</small></span><span>${esc(x.t)}<small>${esc(parId[x.lieu].nom)}</small></span></a></li>`).join("")}</ol>`; },
+  chrono(e) {
+    // frise par grandes époques (année de l'Hégire, négative avant)
+    const an = x => { const n = parseInt(x.h, 10) || 0; return /av/.test(x.h) ? -n : n; };
+    const ERES = [["À La Mecque, avant l’Hégire", "#b8442c", -1e4, 0], ["À Médine, au temps du Prophète ﷺ", "#1d4e6b", 1, 11], ["Les califes bien guidés", "#5a2a5e", 11.5, 40], ["Les siècles suivants", "#8a4b12", 41, 1343], ["Le royaume saoudien", "#2a5a45", 1344, 1e4]];
+    e.innerHTML = `<div class="fr">${ERES.map(([t, c, a, b]) => { const X = window.CHRONO.filter(x => { const n = an(x); return n >= a && n <= b; }); return X.length ? `<section class="ere" style="--c:${c}"><h3>${esc(t)}</h3><ol>${X.map(x => `<li><a href="#lieu-${x.lieu}"><span class="d"><b>${esc(x.an)}</b><small>${esc(x.h)}</small></span><span class="x">${esc(x.t)}<small><i class="pico" style="background:${C[parId[x.lieu].cat].coul}">${PICTO[parId[x.lieu].cat]}</i><span>${esc(parId[x.lieu].nom)}</span></small></span></a></li>`).join("")}</ol></section>` : ""; }).join("")}</div>`;
+  },
   lexique(e) { e.innerHTML = `<dl class="lx">${window.LEXIQUE.map(([f, a, d]) => `<div><dt><span>${esc(f)}</span><span class="am" lang="ar" dir="rtl">${esc(a)}</span></dt><dd>${esc(d)}</dd></div>`).join("")}</dl>`; },
   favoris(e) {
     const f = L.filter(l => favs.has(l.id)), v = L.filter(l => vus.has(l.id));
-    e.innerHTML = `<p class="t" style="font-size:31px">${v.length} ${v.length > 1 ? "lieux visités" : "lieu visité"} sur ${L.length}</p><div class="pb" aria-hidden="true"><i style="width:${v.length / L.length * 100}%"></i></div><h4>Enregistrés</h4>${f.length ? `<ul class="lg" style="grid-template-columns:minmax(0,1fr)">${f.map(ligne).join("")}</ul>` : `<p>Aucun lieu enregistré pour l’instant. Touchez « Enregistrer » sur une fiche pour la retrouver ici, même hors connexion.</p>`}${v.length ? `<h4>Visités</h4><ul class="lg" style="grid-template-columns:minmax(0,1fr)">${v.map(ligne).join("")}</ul>` : ""}<p style="margin-top:20px"><a class="b or" href="#lieux">Voir tous les lieux</a></p>`;
+    e.innerHTML = `<p class="t" style="font-size:31px">${v.length} ${v.length > 1 ? "lieux visités" : "lieu visité"} sur ${L.length}</p><div class="pb" aria-hidden="true"><i style="width:${v.length / L.length * 100}%"></i></div><h4>Enregistrés</h4>${f.length ? `<ul class="lg" style="grid-template-columns:minmax(0,1fr)">${f.map(ligne).join("")}</ul>` : vide("Aucun lieu enregistré pour l’instant", "Touchez « Enregistrer » sur une fiche pour la retrouver ici, même hors connexion.")}${v.length ? `<h4>Visités</h4><ul class="lg" style="grid-template-columns:minmax(0,1fr)">${v.map(ligne).join("")}</ul>` : ""}<p style="margin-top:20px"><a class="b or" href="#lieux">Voir tous les lieux</a></p>`;
   }
 };
 
@@ -427,11 +522,13 @@ vue.kaaba = () => {
 };
 
 /* ---------- réglages ---------- */
-const reg = Object.assign({ ar: 1, ecran: true, vibre: true }, lire("mm-n-reglages", {}));
+const reg = Object.assign({ ar: 1, tx: 0, anim: true, ecran: true, vibre: true }, lire("mm-n-reglages", {}));
 function appliquer() {
   const t = lire("mm-theme", "auto"), r = document.documentElement;
   t === "light" || t === "dark" ? r.dataset.theme = t : delete r.dataset.theme;
   r.style.setProperty("--ar", [27, 32, 41][reg.ar] + "px");
+  r.style.setProperty("--zoom", [1, 1.12, 1.25][reg.tx] || 1);
+  r.classList.toggle("sans-anim", reg.anim === false);
 }
 appliquer();
 vue.reglages = () => {
@@ -439,14 +536,15 @@ vue.reglages = () => {
   const seg = (a, x, L) => `<div class="seg" role="group">${L.map(([k, n]) => `<button data-${a}="${k}" aria-pressed="${String(k) === String(x)}">${n}</button>`).join("")}</div>`, sw = (k, n, d) => `<div class="sw"><span><b>${n}</b><span class="a">${d}</span></span><button role="switch" data-s="${k}" aria-checked="${reg[k]}" aria-label="${att(n)}"></button></div>`;
   page(`<div class="re0"><h1>Réglages</h1><div class="rg"><section><h2>Apparence</h2><p class="a">« Auto » suit le réglage clair ou sombre du téléphone.</p>${seg("t", t, [["light", "Clair"], ["dark", "Sombre"], ["auto", "Auto"]])}</section>
   <section><h2>Texte arabe</h2><p class="a">La taille des versets, des hadiths et des invocations.</p>${seg("a", reg.ar, [[0, "Normale"], [1, "Grande"], [2, "Très grande"]])}<p lang="ar" dir="rtl" class="am" style="margin-top:14px;font-size:var(--ar);line-height:1.9">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</p></section>
-  <section><h2 style="margin-bottom:10px">Pendant l’utilisation</h2>${sw("ecran", "Garder l’écran allumé", "Pendant la lecture, les parcours et les rites.")}${sw("vibre", "Vibrer à chaque tour", "Une courte vibration du compteur, si le téléphone le permet.")}</section>
+  <section><h2>Taille du texte</h2><p class="a">Agrandit les textes et les boutons des pages (la carte garde sa taille).</p>${seg("x", reg.tx, [[0, "Normale"], [1, "Grande"], [2, "Très grande"]])}</section>
+  <section><h2 style="margin-bottom:10px">Pendant l’utilisation</h2>${sw("anim", "Animations", "Transitions entre les pages, ciel animé, petits effets. Désactivées aussi si le téléphone demande moins d’animations.")}${sw("ecran", "Garder l’écran allumé", "Pendant la lecture, les parcours et les rites.")}${sw("vibre", "Vibrer à chaque tour", "Une courte vibration du compteur, si le téléphone le permet.")}</section>
   <section><h2>Application</h2>${v ? `<p>Version installée : 1.${v}.</p><p style="margin-top:12px"><button class="b or" id="r-maj">Rechercher une mise à jour</button></p><p id="r-etat" role="status" style="margin-top:8px"></p>` : `<p>Vous utilisez la version web : elle se met à jour toute seule. L’application Android se télécharge depuis la page d’accueil des livres (APK Store).</p>`}</section>
   <section><h2>Crédits des photos</h2><p>${ids.length} photos libres de droits, issues de Wikimedia Commons, redimensionnées et gardées sur l’appareil pour l’affichage hors connexion.</p><details><summary>Voir les auteurs et les licences</summary><ul class="cred">${ids.map(i => `<li><b>${esc(parId[i].nom)}</b>. ${credit(PH[i])}</li>`).join("")}</ul></details></section></div></div>${PIED()}`);
   $(".rg").onclick = async e => {
     const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
-    if (d.t) ecrire("mm-theme", d.t); else if (d.a) reg.ar = +d.a; else if (d.s) reg[d.s] = !reg[d.s];
+    if (d.t) ecrire("mm-theme", d.t); else if (d.a) reg.ar = +d.a; else if (d.x) reg.tx = +d.x; else if (d.s) reg[d.s] = !reg[d.s];
     else { b.disabled = true; $("#r-etat").textContent = "Recherche en cours…"; const r = await verifierMaj(true); b.disabled = false; $("#r-etat").textContent = { maj: "Une nouvelle version est disponible.", ajour: "Votre application est à jour.", horsligne: "Pas de connexion internet : réessayez une fois connecté.", erreur: "La vérification n’a pas abouti. Réessayez dans un moment." }[r] || ""; return; }
-    ecrire("mm-n-reglages", reg); appliquer(); veille(); const y = scrollY, s = d.t ? `[data-t="${d.t}"]` : d.a ? `[data-a="${d.a}"]` : `[data-s="${d.s}"]`; vue.reglages(); scrollTo(0, y); $(".rg " + s).focus({ preventScroll: true });
+    ecrire("mm-n-reglages", reg); appliquer(); veille(); const y = scrollY, s = d.t ? `[data-t="${d.t}"]` : d.a ? `[data-a="${d.a}"]` : d.x ? `[data-x="${d.x}"]` : `[data-s="${d.s}"]`; vue.reglages(); scrollTo(0, y); $(".rg " + s).focus({ preventScroll: true });
   };
 };
 /* écran allumé pendant la lecture et les rites */
@@ -464,20 +562,35 @@ const ONGLET = { lieu: "carte", lieux: "carte", umra: "guide", hajj: "guide", ka
 const memoire = {}; let avant = "", parLien = true;
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) { parLien = true; if (a.getAttribute("href") === location.hash) scrollTo(0, 0); } }, true);
-let posY = 0; window.addEventListener("scroll", () => { posY = scrollY; if (avant) memoire[avant] = posY; }, { passive: true });
+/* barre de progression de lecture (fiches, rites) et légère profondeur de l'affiche sur ordinateur */
+const prog = document.createElement("div"); prog.id = "prog"; prog.hidden = true; prog.setAttribute("aria-hidden", "true"); document.body.appendChild(prog);
+let rafP = 0;
+const lecture = () => {
+  rafP = 0;
+  const lit = ["lieu", "umra", "hajj"].includes(vueActive), H = document.documentElement.scrollHeight - innerHeight;
+  prog.hidden = !lit || H < 400; if (!prog.hidden) prog.style.transform = `scaleX(${Math.min(1, scrollY / H).toFixed(4)})`;
+  if (vueActive === "lieu" && doux() && matchMedia("(min-width:1000px)").matches) { const g = $(".aff .ds:nth-of-type(2)"); if (g && scrollY < 700) g.style.transform = `translateY(${(scrollY * .18).toFixed(1)}px)`; }
+};
+let posY = 0; window.addEventListener("scroll", () => { posY = scrollY; if (avant) memoire[avant] = posY; if (!rafP) rafP = requestAnimationFrame(lecture); }, { passive: true });
 function route() {
   const h = decodeURIComponent(location.hash.slice(1)) || "accueil", m = /^(lieu|lieux|parcours|guide)-(.+)$/.exec(h);
   let v = m ? m[1] : h, arg = m ? m[2] : ""; if (!vue[v]) { v = "accueil"; arg = ""; }
-  clearInterval(tic); petites.forEach(x => x.remove()); petites = [];
+  clearInterval(tic); clearInterval(cdTic); if (ech) { try { ech.dispose(); } catch (e) {} ech = null; } petites.forEach(x => x.remove()); petites = [];
   const carte = v === "carte", retour = !parLien; parLien = false; avant = "";
   $("#v-carte").hidden = !carte; $("#vue").hidden = carte;
   if (carte) $("#vue").innerHTML = "";
   vueActive = v; vue[v](arg);
   $$(".haut nav a,.bas a,.haut .ic").forEach(a => { const c = a.getAttribute("href").slice(1); (v === "lieux" ? c === "lieux" || c === "carte" : c === (ONGLET[v] || v)) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
   document.title = (v === "lieu" && parId[arg] ? parId[arg].nom + " – " : TITRES[v] ? TITRES[v] + " – " : "") + "Guide de La Mecque et Médine";
-  scrollTo(0, retour ? memoire[h] || 0 : 0); avant = h; veille();
+  scrollTo(0, retour ? memoire[h] || 0 : 0); avant = h; veille(); lecture();
 }
-window.addEventListener("hashchange", route);
+/* transition douce entre les pages (navigateurs récents) ; rien si le téléphone demande moins d'animations */
+const doux = () => !matchMedia("(prefers-reduced-motion: reduce)").matches && reg.anim !== false;
+window.addEventListener("hashchange", () => {
+  const versCarte = /^#carte/.test(location.hash), depuisCarte = !$("#v-carte").hidden;
+  if (document.startViewTransition && doux() && !versCarte && !depuisCarte) { try { document.startViewTransition(route); return; } catch (e) {} }
+  route();
+});
 route();
 
 /* ---------- mise à jour de l'application Android ---------- */

@@ -260,3 +260,89 @@ footer{padding:24px 20px 28px;font-size:16px;line-height:1.45;color:var(--doux);
 .outils .et{margin:0 0 12px;padding-left:22px}.outils .et li{margin-bottom:8px;opacity:.5;transition:opacity .3s}.outils .et li.on{opacity:1}.outils .et small{display:block;font-size:15px;color:var(--doux)}.outils .et a{font-size:15px;color:var(--lien)}
 @media(min-width:1000px){.pan.outils{position:relative;flex:0 0 380px;order:2;border-top:0;border-left:4px solid var(--or);max-height:none;padding:28px;overflow:auto}}
 @media(max-width:999px){.pan.outils{max-height:55%}}
+/* ---------- pictogrammes ---------- */
+.pin b{display:grid;place-items:center}.pin b svg{width:17px;height:17px;display:block}
+.pico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;vertical-align:-4px;margin-right:6px;flex:none}.pico svg{width:13px;height:13px}
+.aff .cat{display:inline-flex;align-items:center;margin-top:10px;padding:4px 12px 4px 4px;border-radius:99px;background:rgba(255,255,255,.72);color:#3a1020;font-weight:800;font-size:16px}.aff .cat .pico{width:26px;height:26px;margin-right:8px}.aff .cat .pico svg{width:16px;height:16px}
+/* ---------- tous les lieux : magazine + carte côte à côte ---------- */
+.lm{display:none}
+.lv{display:flex;align-items:baseline;gap:12px;font-size:32px;margin:26px 0 12px}.lv small{font:700 17px 'Alegreya Sans',sans-serif;color:var(--doux)}
+.lv:first-child{margin-top:8px}
+.une-l{display:grid;grid-template-columns:minmax(0,1fr);border-radius:10px;overflow:hidden;background:var(--creme);color:inherit;text-decoration:none;margin-bottom:10px}
+.une-l .im{aspect-ratio:16/9;overflow:hidden;background:var(--ligne)}.une-l .im img,.une-l .im svg{width:100%;height:100%;object-fit:cover;display:block}
+.une-l .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.une-l .k{font-size:15.5px;font-weight:700;color:var(--doux);display:flex;align-items:center}
+.une-l b{font-size:27px;line-height:1.1;font-family:Lalezar,'Alegreya Sans',sans-serif;font-weight:400}
+.une-l .am{font-size:22px;text-align:left}
+.une-l .r{font-size:18px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(min-width:700px){.une-l{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.une-l .im{aspect-ratio:auto;min-height:230px}.une-l .tx{padding:22px 24px;justify-content:center}.une-l b{font-size:34px}}
+.lg a.hl{background:var(--creme);box-shadow:-10px 0 0 var(--creme),10px 0 0 var(--creme)}
+@media(min-width:1100px){
+  .lxm{display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:start}
+  .lm{display:block;position:sticky;top:calc(var(--haut) + var(--st));height:calc(100dvh - var(--haut) - var(--st));border-left:4px solid var(--or)}
+  #lmap{height:100%}
+  .lxm .lg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lxm .une-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+/* ---------- chronologie en frise ---------- */
+.fr{position:relative;margin-top:6px}
+.ere{--c:#b8442c;position:relative;padding:0 0 8px 30px;margin:0}
+.ere::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--c)}
+.ere h3{position:relative;font-size:24px;color:var(--c);margin:0 0 8px;padding-top:14px}
+.ere h3::before{content:"";position:absolute;left:-30px;top:16px;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--fond)}
+:root[data-theme=dark] .ere h3{filter:brightness(1.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ere h3{filter:brightness(1.6)}}
+.ere ol{list-style:none;margin:0;padding:0}
+.ere li{position:relative}
+.ere li::before{content:"";position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--fond);border:3px solid var(--c)}
+.ere a{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--ligne)}
+.ere .d b{display:block;font-size:22px;font-weight:800;line-height:1.1}.ere .d small{font-size:15px;color:var(--doux)}
+.ere .x{font-size:18px;line-height:1.38}.ere .x small{display:flex;align-items:center;margin-top:4px;font-size:15.5px;color:var(--doux)}
+@media(min-width:760px){.ere{padding-left:40px}.ere::before{left:13px}.ere h3::before{left:-38px}.ere li::before{left:-34px}.ere a{grid-template-columns:120px minmax(0,1fr)}}
+/* ---------- ciel de l'heure (Guide, Parcours) et étoiles ---------- */
+.ciel{position:relative;overflow:hidden;padding:22px 20px 40px;margin:-20px -20px 12px}
+.pl .ciel{margin:0 0 4px}
+.ciel h1{position:relative;z-index:1;padding:0!important;margin:0!important;color:inherit}
+.ciel .soleil{position:absolute;top:18%;border-radius:50%;opacity:.95}
+.ciel .crete{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px}
+.etoiles{position:absolute;inset:0;width:100%;height:70%;fill:#fff;pointer-events:none}
+.etoiles circle{animation:scintille 4.2s ease-in-out infinite;opacity:.35;transform-box:fill-box;transform-origin:center}
+@keyframes scintille{0%,100%{opacity:.2}50%{opacity:.95}}
+@media(min-width:1000px){.ciel{margin:-32px -32px 18px;padding:34px 32px 46px}.pl .ciel{margin:0 0 6px}.g3 a{font-size:22px!important}.duo.ouvert .g3 a{font-size:17px!important;padding:10px!important}}
+/* ---------- retour au toucher et transitions ---------- */
+.b,.q4 a,.g3 a,.gn a,.pl a,.une-l,.lg a,.seg button,.puces button,.mo2 button,.mo2 a,.vi button,.outils .ob,.ere a,.pe .n,.mo button,.sw button{transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s,box-shadow .2s,color .2s}
+:is(.b,.q4 a,.g3 a,.seg button,.puces button,.mo2 button,.mo2 a,.vi button,.outils .ob,.pe .n,.mo button):active{transform:scale(.96)}
+:is(.gn a,.pl a,.une-l,.lg a,.ere a):active{transform:scale(.985)}
+@media(hover:hover){.une-l .im img{transition:transform .6s cubic-bezier(.23,1,.32,1)}.une-l:hover .im img{transform:scale(1.035)}.q4 a:hover .t{text-decoration:underline;text-underline-offset:4px}}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.haut{view-transition-name:haut}.bas{view-transition-name:bas}
+::view-transition-group(haut),::view-transition-group(bas){animation:none}
+::view-transition-old(root){animation:vt-sortie .12s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-entree .26s cubic-bezier(.23,1,.32,1) both}
+@keyframes vt-sortie{to{opacity:0}}
+@keyframes vt-entree{from{opacity:0;transform:translateY(12px)}}
+.pan:not([hidden]){animation:pan-entree .3s cubic-bezier(.23,1,.32,1)}
+@keyframes pan-entree{from{transform:translateY(28px);opacity:0}}
+@media(min-width:1000px){@keyframes pan-entree{from{transform:translateX(28px);opacity:0}}}
+details[open]>div{animation:deplie .26s cubic-bezier(.23,1,.32,1)}
+@keyframes deplie{from{opacity:0;transform:translateY(-6px)}}
+#prog{position:fixed;left:0;right:0;top:calc(var(--haut) + var(--st));height:4px;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:999;pointer-events:none}
+#prog[hidden]{display:none}
+#vue{zoom:var(--zoom,1)}
+.sans-anim *,.sans-anim *::before,.sans-anim *::after{animation:none!important;transition:none!important}
+.sans-anim::view-transition-old(root),.sans-anim::view-transition-new(root){animation:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+.vide{text-align:center;padding:24px 10px 30px;max-width:480px;margin:0 auto}.vide svg{width:220px;height:auto;margin:0 auto 10px;display:block}
+.vide .t{font-size:24px;font-weight:800;margin-bottom:6px}.vide p{color:var(--doux);font-size:18px;line-height:1.4}
+.v-palme{transform-origin:78px 102px;animation:palme 3.6s ease-in-out infinite}
+@keyframes palme{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.v-sol{transform-box:fill-box;transform-origin:center;animation:souffle 4s ease-in-out infinite}
+@keyframes souffle{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+/* compte à rebours et courbe de l'année */
+.cd{display:inline-flex;font-variant-numeric:tabular-nums;font-weight:800;vertical-align:bottom}
+.cd .rl{display:inline-block;height:1.2em;overflow:hidden;line-height:1.2em}
+.cd .rl>span{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.cd .rl i{font-style:normal;height:1.2em}
+.cd .sp{padding:0 1px}
+.annee{height:340px;margin:4px 0 8px}
+@media(min-width:760px){.annee{height:400px}}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guide de La Mecque et Médine</title>
+<meta name="description" content="Guide de La Mecque et de Médine : carte, lieux, parcours, anecdotes, ʿumra et Hajj pas à pas, horaires des prières.">
+<meta name="theme-color" content="#3a1020">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="polices/lalezar-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="app.css">
+<script>try{var t=JSON.parse(localStorage.getItem("mm-theme"));if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="haut"><a class="marque t" href="#accueil">La Mecque et Médine</a>
+<nav aria-label="Navigation principale"><a href="#accueil">Accueil</a><a href="#carte">Carte</a><a href="#parcours">Parcours</a><a href="#anecdotes">Anecdotes</a><a href="#guide">Guide</a></nav>
+<a class="ic" href="#lieux" aria-label="Rechercher un lieu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></a>
+<a class="ic" href="#reglages" aria-label="Réglages"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.8"/><circle cx="9" cy="17" r="2.8"/></svg></a></header>
+<main>
+<div id="vue"></div>
+<div id="v-carte" hidden>
+  <h1 class="vh">La carte</h1>
+  <div id="map" role="region" aria-label="Carte interactive"></div>
+  <div class="mb"><div class="vi" id="c-ville" role="group" aria-label="Zone"><button data-v="mecque" aria-pressed="true">La Mecque</button><button data-v="medine" aria-pressed="false">Médine</button><button data-v="excursion" aria-pressed="false">Excursions</button></div><div class="puces" id="c-cats" role="group" aria-label="Catégories"></div></div>
+  <div class="mo2"><button id="c-centre">Recentrer</button><button id="c-dist" aria-pressed="false">Distances</button><button id="c-pos">Autour de moi</button><button id="c-outils" class="o">Outils</button><a href="#lieux">Liste</a></div>
+  <div class="note-carte" id="note-carte">Fond de carte indisponible hors connexion.</div>
+  <aside class="pan" id="pan" hidden aria-label="Lieu choisi"></aside>
+  <aside class="pan outils" id="outils" hidden aria-label="Outils de la carte"></aside>
+</div>
+</main>
+<nav class="bas" aria-label="Navigation"><a href="#accueil">Accueil</a><a href="#carte">Carte</a><a href="#parcours">Parcours</a><a href="#anecdotes">Anecdotes</a><a href="#guide">Guide</a></nav>
+<div id="pied" hidden>Textes rédigés à partir du Coran, des recueils de hadiths authentiques (al-Bukhârî, Muslim, les Sunan), des ouvrages de sîra et d’histoire (Ibn Hichâm, Ibn Kathîr, al-Azraqî, as-Samhûdî) et des sources officielles saoudiennes. Les horaires et règlements changent : vérifiez-les sur place ou sur Nusuk. Conçu par Abdelmalik Al-Meldawy.</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="data/mecque.js"></script>
+<script src="data/medine.js"></script>
+<script src="data/extras.js"></script>
+<script src="data/rites.js"></script>
+<script src="data/plus.js"></script>
+<script src="data/plus2.js"></script>
+<script src="data/photos.js"></script>
+<script src="data/preparatifs.js"></script>
+<script src="data/restaurants.js"></script>
+<script src="prieres.js"></script>
+<script src="lib/leaflet.js"></script>
+<script src="app.js"></script>
+<script src="pub.js" data-pub="https://almeldawy.github.io/Guide-Mecque-Medine/pub.json" data-accueil="#accueil"></script>
+</body>
+</html>

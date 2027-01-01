@@ -449,8 +449,36 @@ window.creerCarteGL = function (X) {
   }
   function arreterDessin(garder) { if (td) { try { td.stop(); } catch (e) {} td = null; } if (!garder && map && map.getSource("zone")) map.getSource("zone").setData({ type: "FeatureCollection", features: [] }); }
 
+  /* ---------- petites cartes (fiche, parcours, liste des lieux) : même plan hors connexion ---------- */
+  function mini(el, o) {
+    const m = new gl.Map({ container: el, style: style(), center: o.centre ? [o.centre[1], o.centre[0]] : [39.8262, 21.4225], zoom: o.zoom || 14, attributionControl: { compact: true }, cooperativeGestures: !!o.cooperatif, interactive: o.interactif !== false, dragRotate: false, pitchWithRotate: false, locale: LOC, canvasContextAttributes: { preserveDrawingBuffer: /[?&]test\b/.test(location.search) } });
+    if (o.boutons) m.addControl(new gl.NavigationControl({ showCompass: false }), "top-left");
+    const mk = {};
+    m.on("load", () => {
+      if (o.ligne && o.points.length > 1) {
+        m.addSource("l", { type: "geojson", data: T.lineString(o.points.map(p => [p.lng, p.lat])) });
+        m.addLayer({ id: "l0", type: "line", source: "l", layout: { "line-cap": "round" }, paint: { "line-color": "#fff", "line-width": 7 } });
+        m.addLayer({ id: "l", type: "line", source: "l", layout: { "line-cap": "round" }, paint: { "line-color": o.couleur || "#b8442c", "line-width": 4, "line-dasharray": [1.5, 1.6] } });
+      }
+    });
+    const poser = (pts, cadrer, anim) => {
+      Object.keys(mk).forEach(k => { mk[k].remove(); delete mk[k]; });
+      pts.forEach((p, k) => {
+        const d = document.createElement("div"); d.className = "mk"; d.innerHTML = p.html;
+        if (p.clic) d.addEventListener("click", ev => { ev.stopPropagation(); p.clic(p, k); });
+        if (p.survol) { d.addEventListener("mouseenter", () => p.survol(p, true)); d.addEventListener("mouseleave", () => p.survol(p, false)); }
+        mk[p.id || k] = new gl.Marker({ element: d, anchor: p.ancre || "bottom" }).setLngLat([p.lng, p.lat]).addTo(m);
+      });
+      if (pts.length > 1 && cadrer !== false) { const b = new gl.LngLatBounds(); pts.forEach(p => b.extend([p.lng, p.lat])); m.fitBounds(b, { padding: o.marge || 40, maxZoom: o.zoomMax || 15, duration: anim ? 600 : 0 }); }
+      else if (pts.length === 1 && cadrer !== false && anim) m.easeTo({ center: [pts[0].lng, pts[0].lat], zoom: 15 });
+    };
+    poser(o.points, o.cadrer);
+    return { carte: m, marqueurs: mk, poser, remove: () => m.remove() };
+  }
+
   /* ---------- interface publique ---------- */
   return {
+    mini,
     vue() { init(); setTimeout(() => map.resize(), 60); },
     voirLieu(l) { init(); quand(() => { mVille = l.ville; mCat = ""; majCommandes(false); map.jumpTo({ center: [l.lng, l.lat], zoom: l.ville === "excursion" ? 12 : 17 }); choisir(l.id); }); },
     voirResto(r) { init(); quand(() => { if (!restoOn) { restoOn = true; index("restos", RESTOS().map((x, i) => ({ type: "Feature", properties: { i }, geometry: { type: "Point", coordinates: [x.lng, x.lat] } }))); majCommandes(false); } choisir(null); map.jumpTo({ center: [r.lng, r.lat], zoom: 18 }); bulle([r.lng, r.lat], htmlResto(r)); }); }

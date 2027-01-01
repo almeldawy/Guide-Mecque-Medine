@@ -52,3 +52,13 @@ La carte utilise **MapLibre GL** avec un plan **Protomaps (PMTiles)** intégré 
 - Bibliothèques regroupées dans `lib/carte-outils.js` (esbuild) ; fichiers d’avant ce changement dans `outils/original/`.
 
 Sources : © les contributeurs d’OpenStreetMap (ODbL), Protomaps, Overture Maps Foundation (CDLA Permissive 2.0).
+
+## Design (janvier 2027)
+
+- Pictogrammes propres à chaque catégorie de lieu (liste, carte, fiches, chronologie).
+- Liste des lieux en « magazine » (un lieu à la une, puis lignes compactes) avec carte à côté sur grand écran.
+- Chronologie en frise par époques ; bandeau de ciel (étoilé la nuit) sur le guide et les parcours.
+- Transitions entre pages, barre de lecture, états vides animés, taille du texte et animations réglables.
+- Horaires des prières : compte à rebours à la seconde et courbe de l'année (ECharts, `lib/echarts-guide.js`, chargé à la demande).
+- Garde-fou visuel : `.github/workflows/captures.yml` photographie les pages principales (390 et 1366 px, clair et sombre) et signale les pixels changés ; références dans la branche `captures`.
+- Fichiers d'origine conservés dans `outils/original/*-avant-design.*`.
