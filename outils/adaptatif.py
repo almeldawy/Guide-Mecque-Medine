@@ -13,14 +13,14 @@ M_CLAIR = "--m-primary:#7c580d;--m-on-primary:#ffffff;--m-primary-container:#ffd
 M_SOMBRE = "--m-primary:#f0bf6d;--m-on-primary:#432c00;--m-primary-container:#604100;--m-on-primary-container:#ffdeac;--m-secondary-container:#55442a;--m-on-secondary-container:#f8dfbb;--m-tertiary:#b5cea4;--m-tertiary-container:#374c2c;--m-on-tertiary-container:#d0eabf;--m-surface:#17130b;--m-surface-container-lowest:#120d07;--m-surface-container-low:#201b13;--m-surface-container:#241f17;--m-surface-container-high:#2f2921;--m-surface-container-highest:#3a342b;--m-on-surface:#ece1d4;--m-on-surface-variant:#d2c4b4;--m-outline:#9b8f80;--m-outline-variant:#4e4539;--m-inverse-surface:#ece1d4;--m-inverse-on-surface:#362f27;--m-inverse-primary:#7c580d"
 
 # variables communes reprises par app.css
-IOS_CLAIR = ("color-scheme:light;--police:'Inter G','Alegreya Sans',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;"
+IOS_CLAIR = ("color-scheme:light;--police:'Inter G','Alegreya Sans',system-ui,sans-serif;"
   "--fond:#fff;--texte:#000;--doux:#6c6c70;--ligne:#c6c6c8;--creme:#f2f2f7;--cel:#fff;--gris:rgba(118,118,128,.12);--champ:#fff;"
   "--lien:#9a6200;--teinte:#b57a0e;--sur-or:#1c1400;--encre:#1c1c1e;--t-rouge:#c4362b;--t-bleu:#0060c7;--t-violet:#8a3fb0;"
   "--verre:rgba(249,249,249,.8);--sep:rgba(60,60,67,.29);--ombre:0 4px 24px rgba(0,0,0,.12)")
 IOS_SOMBRE = ("color-scheme:dark;--fond:#000;--texte:#fff;--doux:#98989f;--ligne:#38383a;--creme:#1c1c1e;--cel:#1c1c1e;--gris:rgba(118,118,128,.24);--champ:#1c1c1e;"
   "--lien:#f6b53c;--teinte:#f6b53c;--encre:#2c2c2e;--t-rouge:#ff6b5e;--t-bleu:#5eaeff;--t-violet:#d08cf0;"
   "--verre:rgba(22,22,23,.78);--sep:rgba(84,84,88,.6);--ombre:0 4px 24px rgba(0,0,0,.5)")
-MD_COMMUN = ("--police:'Roboto Flex G','Inter G','Alegreya Sans',Roboto,system-ui,sans-serif;--fond:var(--m-surface);--texte:var(--m-on-surface);--doux:var(--m-on-surface-variant);"
+MD_COMMUN = ("--police:'Roboto Flex G','Inter G','Alegreya Sans',system-ui,sans-serif;--fond:var(--m-surface);--texte:var(--m-on-surface);--doux:var(--m-on-surface-variant);"
   "--ligne:var(--m-outline-variant);--creme:var(--m-surface-container);--cel:var(--m-surface-container-low);--gris:var(--m-surface-container-high);--champ:var(--m-surface-container-highest);"
   "--lien:var(--m-primary);--teinte:var(--m-primary);--sur-or:var(--m-on-primary-container);--encre:#201b13;"
   "--ombre:0 1px 3px rgba(0,0,0,.18),0 4px 8px 3px rgba(0,0,0,.1)")
