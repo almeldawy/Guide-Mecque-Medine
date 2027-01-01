@@ -55,9 +55,10 @@ ui "document.querySelectorAll('.pe li').length" | grep -q "^6$"; res "Parcours :
 aller anecdotes; shot 4b-anecdotes
 ui "document.querySelector('.an').textContent.includes('sur 180')" | grep -q true; res "Anecdotes : les 180 sont là" $?
 aller guide-chrono; shot 5-chronologie
-ui "document.querySelectorAll('.ch li').length" | grep -qE "^[1-9][0-9]+$"; res "Guide : chronologie affichée" $?
+ui "document.querySelectorAll('.ere li').length" | grep -qE "^[1-9][0-9]+$"; res "Guide : chronologie affichée" $?
 aller guide-prieres; shot 5b-prieres
 ui "[...document.querySelectorAll('.ho .t')].length" | grep -q "^14$\|^12$"; res "Guide : horaires des prières affichés" $?
+sleep 3; ui "!!document.querySelector('#annee svg path') && /\\d:\\d\\d:\\d\\d/.test(document.querySelector('.cd').dataset.t)" | grep -q true; res "Prières : compte à rebours et courbe de l'année" $?
 ui "/^\\d+ \\S.* 1[45]\\d\\d H$/.test(PRIERES.hijri(new Date())) && !/juillet|J\\.-C/.test(document.querySelector('#gc').textContent)" | grep -q true; res "Date hégirienne correcte" $?
 aller umra; ui "document.querySelector('.um [data-e=\"2\"]').click(); 'ok'" >/dev/null; sleep 1; ui "document.querySelector('#u-plus').click(); 'ok'" >/dev/null; sleep 1; shot 6-umra
 ui "document.querySelector('.an7 p').textContent" | grep -q 1; res "ʿUmra : le compteur avance" $?
