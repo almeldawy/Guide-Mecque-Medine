@@ -22,7 +22,7 @@ PID=$(adb shell pidof $PKG | tr -d '\r'); [ -n "$PID" ]; res "L'application dém
 adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null
 ui "window.LIEUX.length" | tee $OUT/lieux.txt | grep -qE "^[1-9][0-9]+$"; res "Les fiches sont chargées ($(cat $OUT/lieux.txt) lieux)" $?
 ui "document.querySelectorAll('.q4 a').length + '-' + document.querySelectorAll('.sec .lg li').length" | grep -q "4-9"; res "Accueil : entrées et lieux à ne pas manquer" $?
-ui "document.documentElement.classList.contains('md') && getComputedStyle(document.querySelector('h1')).fontFamily" | grep -q "Roboto Flex G"; res "Style Google (Material) et polices locales appliqués" $?
+ui "document.documentElement.classList.contains('md') && getComputedStyle(document.querySelector('h1')).fontFamily" | grep -q "Alegreya"; res "Style Google (Material) et polices locales appliqués" $?
 ui "window.APP_VERSION" | grep -qE "^[0-9]+$"; res "Numéro de version inscrit (détection des mises à jour)" $?
 ui "window.verifierMaj && (window.APP_VERSION = 1, localStorage.removeItem('mm-maj-ignoree'), verifierMaj(true), 'lancé')" >/dev/null; sleep 8; shot 1b-mise-a-jour
 ui "!!document.querySelector('#maj')" | grep -q true; res "Mise à jour : la fenêtre de proposition s'affiche (connexion à GitHub)" $?
