@@ -18,6 +18,8 @@ adb shell settings put secure immersive_mode_confirmations confirmed
 adb shell pm grant $PKG android.permission.ACCESS_FINE_LOCATION 2>/dev/null
 adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 12
 shot 1-accueil
+fp() { echo "$1: $(adb shell dumpsys activity processes | grep -A60 'ProcessRecord{[^}]*guidemecquemedine' | grep -i -m3 'font\|emoji' | tr -d '\r' | tr '\n' ' ')" >> $OUT/fournisseur.txt; }
+fp depart
 PID=$(adb shell pidof $PKG | tr -d '\r'); [ -n "$PID" ]; res "L'application démarre" $?
 adb forward tcp:9222 localabstract:webview_devtools_remote_$PID >/dev/null
 ui "window.LIEUX.length" | tee $OUT/lieux.txt | grep -qE "^[1-9][0-9]+$"; res "Les fiches sont chargées ($(cat $OUT/lieux.txt) lieux)" $?
@@ -34,7 +36,9 @@ aller reglages
 ui "document.querySelector('.rg [data-t=dark]').click(); document.documentElement.dataset.theme" | grep -q dark; res "Réglages : thème sombre appliqué" $?
 shot 1c-reglages-sombre
 ui "document.querySelector('.rg [data-t=auto]').click(); document.documentElement.dataset.theme || 'auto'" | grep -q auto; res "Réglages : retour au thème automatique" $?
+fp avant-carte
 aller carte; sleep 8; shot 2-carte
+fp apres-carte
 ui "!!document.querySelector('.maplibregl-canvas')" | grep -q true; res "Carte vectorielle (MapLibre, WebGL) affichée" $?
 ui "document.querySelectorAll('.mk').length" | grep -qE "^[1-9][0-9]*$"; res "Carte : repères et regroupements affichés" $?
 ui "window.__carteGL && __carteGL.queryRenderedFeatures().length" | tee $OUT/entites.txt; grep -qE "^[1-9][0-9]*$" $OUT/entites.txt; res "Carte : plan hors connexion dessiné (PMTiles intégrés)" $?
