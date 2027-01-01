@@ -1,0 +1,67 @@
+name: Données de la carte
+
+# Lancé à la main : prépare le plan hors connexion (Protomaps PMTiles), les polices et icônes de la carte,
+# le réseau piéton (itinéraires), les bornes du Haram et les points pratiques (Overture Maps).
+# Le résultat est déposé dans la branche « donnees-carte », sans toucher au site.
+on:
+  workflow_dispatch:
+    inputs:
+      partie:
+        description: "tuiles, assets, graphe, bornes, poi ou tout"
+        default: "tout"
+
+permissions:
+  contents: write
+
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Reprendre la branche
+        run: git clone -q --depth 1 -b donnees-carte "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" /tmp/dc || (mkdir -p /tmp/dc && cd /tmp/dc && git init -q -b donnees-carte && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+      - name: Plan hors connexion (PMTiles Protomaps)
+        if: inputs.partie == 'tuiles' || inputs.partie == 'tout'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          URL=$(gh api repos/protomaps/go-pmtiles/releases/latest --jq '.assets[]|select(.name|test("Linux_x86_64"))|.browser_download_url')
+          curl -sL "$URL" | tar xz pmtiles
+          curl -s https://build-metadata.protomaps.dev/builds.json > builds.json
+          KEY=$(python3 -c "import json;b=json.load(open('builds.json'));print(sorted(x['key'] for x in b)[-1])")
+          echo "Construction Protomaps : $KEY"
+          mkdir -p /tmp/dc/tuiles
+          ./pmtiles extract "https://build.protomaps.com/$KEY" /tmp/dc/tuiles/mecque.pmtiles --bbox=39.55,21.20,40.15,21.65 --maxzoom=15
+          ./pmtiles extract "https://build.protomaps.com/$KEY" /tmp/dc/tuiles/medine.pmtiles --bbox=39.45,24.30,39.80,24.62 --maxzoom=15
+          ./pmtiles extract "https://build.protomaps.com/$KEY" /tmp/dc/tuiles/region.pmtiles --bbox=34.0,15.5,45.0,30.5 --maxzoom=9
+          echo "$KEY" > /tmp/dc/tuiles/source.txt
+          ls -la /tmp/dc/tuiles
+      - name: Polices et icônes de la carte (protomaps/basemaps-assets)
+        if: inputs.partie == 'assets' || inputs.partie == 'tout'
+        continue-on-error: true
+        run: |
+          set -e
+          git clone -q --depth 1 https://github.com/protomaps/basemaps-assets /tmp/ba
+          mkdir -p /tmp/dc/assets/fonts /tmp/dc/assets/sprites
+          for F in "Noto Sans Regular" "Noto Sans Medium" "Noto Sans Italic"; do
+            mkdir -p "/tmp/dc/assets/fonts/$F"
+            for R in 0-255 256-511 512-767 768-1023 1024-1279 1536-1791 1792-2047 2048-2303 8192-8447 8448-8703 64256-64511 64512-64767 64768-65023 65024-65279 65280-65535; do
+              [ -f "/tmp/ba/fonts/$F/$R.pbf" ] && cp "/tmp/ba/fonts/$F/$R.pbf" "/tmp/dc/assets/fonts/$F/" || true
+            done
+          done
+          cp -r /tmp/ba/sprites/v4 /tmp/dc/assets/sprites/ || cp -r /tmp/ba/sprites/* /tmp/dc/assets/sprites/
+          ls /tmp/ba/fonts | head -30; du -sh /tmp/dc/assets
+      - name: Réseau piéton, bornes du Haram, points pratiques
+        continue-on-error: true
+        run: |
+          case "${{ inputs.partie }}" in graphe|bornes|poi) P="${{ inputs.partie }}";; tout) P=tout;; *) P=;; esac
+          [ -n "$P" ] && python3 outils/carte_donnees.py /tmp/dc/donnees "$P" || true
+      - name: Enregistrer
+        run: |
+          cd /tmp/dc
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A && git commit -q -m "Données de la carte $(date -u +%F) (${{ inputs.partie }})" || true
+          for i in 1 2 3 4; do git pull -q --rebase origin donnees-carte 2>/dev/null; git push -q origin HEAD:donnees-carte && break; sleep 10; done
