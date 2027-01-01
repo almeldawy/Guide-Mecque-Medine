@@ -39,3 +39,16 @@ S'il y a plusieurs annonces valides, elles tournent : celle qui n'a jamais été
 **Aperçu :** ouvrir le site avec `?pub=apercu` à la fin de l'adresse affiche l'annonce tout de suite, même si `active` vaut `false`, sans tenir compte des dates ni de la fréquence.
 
 Le code se trouve dans ``pub.js`` ; les fichiers d'avant cet ajout sont conservés dans `outils/original/`.
+
+## Carte vectorielle (janvier 2027)
+
+La carte utilise **MapLibre GL** avec un plan **Protomaps (PMTiles)** intégré à l’application (`tuiles/`) : elle fonctionne entièrement hors connexion, s’incline et affiche les bâtiments en 3D. Sans WebGL (vieux téléphones), l’ancienne carte Leaflet reste utilisée.
+
+- Regroupement des repères : **Supercluster** ; calculs de distance, cercles et zones : **Turf** ; itinéraire à pied sans réseau : **ngraph.path** sur le réseau piéton OpenStreetMap (`carte/graphe-*.json`) ; dessin d’une zone : **Terra Draw**.
+- Limites du Haram : bornes officielles relevées dans OpenStreetMap (La Mecque), tracé approximatif (Médine) — `data/haram-limites.js`.
+- Routes historiques animées (Hégire, Badr, Hunayn, Tabûk) : `data/routes-hist.js`, tracés approximatifs.
+- Points pratiques (santé, banques, hôtels, commerces, transports, police, mosquées) : **Overture Maps Foundation** — `data/poi.js`.
+- Mise à jour des données : workflow « Données de la carte » (`.github/workflows/carte-donnees.yml`, outil `outils/carte_donnees.py`), résultat dans la branche `donnees-carte`.
+- Bibliothèques regroupées dans `lib/carte-outils.js` (esbuild) ; fichiers d’avant ce changement dans `outils/original/`.
+
+Sources : © les contributeurs d’OpenStreetMap (ODbL), Protomaps, Overture Maps Foundation (CDLA Permissive 2.0).

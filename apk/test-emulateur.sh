@@ -34,10 +34,16 @@ aller reglages
 ui "document.querySelector('.rg [data-t=dark]').click(); document.documentElement.dataset.theme" | grep -q dark; res "Réglages : thème sombre appliqué" $?
 shot 1c-reglages-sombre
 ui "document.querySelector('.rg [data-t=auto]').click(); document.documentElement.dataset.theme || 'auto'" | grep -q auto; res "Réglages : retour au thème automatique" $?
-aller carte; shot 2-carte
-ui "document.querySelectorAll('.leaflet-marker-icon').length" | grep -qE "^[1-9][0-9]+$"; res "Carte : marqueurs affichés" $?
-ui "document.querySelectorAll('.leaflet-tile-loaded').length" | tee $OUT/tuiles.txt; grep -qE "^[1-9][0-9]*$" $OUT/tuiles.txt; res "Carte : fond de carte chargé (internet)" $?
-ui "(() => { const r = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()), T = [...r('.vi'), ...r('.leaflet-control-layers'), ...r('.leaflet-control-zoom'), ...r('.leaflet-control-attribution'), ...r('.mo2 button,.mo2 a').filter(x => x.width)]; return T.every((a, i) => T.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1)); })()" | grep -q true; res "Carte : aucun bouton n'en recouvre un autre" $?
+aller carte; sleep 8; shot 2-carte
+ui "!!document.querySelector('.maplibregl-canvas')" | grep -q true; res "Carte vectorielle (MapLibre, WebGL) affichée" $?
+ui "document.querySelectorAll('.mk').length" | grep -qE "^[1-9][0-9]*$"; res "Carte : repères et regroupements affichés" $?
+ui "window.__carteGL && __carteGL.queryRenderedFeatures().length" | tee $OUT/entites.txt; grep -qE "^[1-9][0-9]*$" $OUT/entites.txt; res "Carte : plan hors connexion dessiné (PMTiles intégrés)" $?
+ui "(() => { const r = s => [...document.querySelectorAll(s)].map(e => e.getBoundingClientRect()).filter(x => x.width), T = [...r('.vi'), ...r('.maplibregl-ctrl-bottom-left .maplibregl-ctrl'), ...r('.maplibregl-ctrl-attrib'), ...r('.mo2 button,.mo2 a')]; return T.every((a, i) => T.every((b, j) => i === j || a.right <= b.left + 1 || b.right <= a.left + 1 || a.bottom <= b.top + 1 || b.bottom <= a.top + 1)); })()" | grep -q true; res "Carte : aucun bouton n'en recouvre un autre" $?
+ui "document.querySelector('#c-outils').click(); document.querySelector('[data-a=pied]').click(); const d = document.querySelector('#p-dep'), a = document.querySelector('#p-arr'); d.value = 'masjid-al-haram'; d.dispatchEvent(new Event('change')); a.value = 'maktaba-mawlid'; a.dispatchEvent(new Event('change')); document.querySelector('[data-a=calc]').click(); 'ok'" >/dev/null; sleep 10; shot 2b-itineraire
+ui "document.querySelector('#p-res').textContent" | tee $OUT/itineraire.txt | grep -q "min"; res "Carte : itinéraire à pied calculé sans connexion" $?
+ui "document.querySelector('[data-a=menu]').click(); document.querySelector('[data-a=hist]').click(); document.querySelector('[data-a=h-hijra]').click(); 'ok'" >/dev/null; sleep 9; shot 2c-hegire
+ui "document.querySelectorAll('.et-m').length" | grep -qE "^(9|10|11)$"; res "Carte : route de l'Hégire animée" $?
+ui "document.querySelector('#outils .x').click(); 'ok'" >/dev/null
 aller lieu-kaaba; shot 3-fiche-kaaba
 ui "document.querySelectorAll('.fi .bar').length" | grep -qE "^[1-9]$"; res "Fiche : textes arabes en blocs séparés" $?
 ui "(document.querySelector('.fi figure img')||{}).naturalWidth || 0" | grep -qE "^[1-9][0-9]+$"; res "Fiche : photo affichée (depuis l'APK)" $?

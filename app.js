@@ -237,10 +237,22 @@ function localiser() {
     toast("Lieu le plus proche : " + q[0].nom + " (" + fmtKm(q[1]) + ")");
   }, () => toast("Position refusée ou introuvable"), { enableHighAccuracy: true, timeout: 12000 });
 }
-let aFaire = null;
-vue.carte = () => { initCarte(); setTimeout(() => { map.invalidateSize(); if (aFaire) { const f = aFaire; aFaire = null; f(); } }, 60); };
-const voirSurCarte = l => { aFaire = () => { mVille = l.ville; mCat = ""; majCarte(); map.setView([l.lat, l.lng], l.ville === "excursion" ? 13 : 17, { animate: false }); choisir(l.id); }; location.hash = "#carte"; };
-const voirResto = r => { aFaire = () => { initRestos(); restoOn = true; restoCouche.addTo(map); choisir(null); majCarte(); map.setView([r.lat, r.lng], 18, { animate: false }); r.m.openPopup(); }; location.hash = "#carte"; };
+/* Carte vectorielle (MapLibre) chargée à la première ouverture ; sans WebGL, l'ancienne carte Leaflet ci-dessus */
+let aFaire = null, cgl = null, glP = null;
+const script = src => new Promise((ok, ko) => { const s = document.createElement("script"); s.src = RACINE + src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+const chargerGL = () => glP || (glP = (async () => {
+  try {
+    if (!document.querySelector('link[href$="maplibre-gl.css"]')) { const k = document.createElement("link"); k.rel = "stylesheet"; k.href = RACINE + "lib/maplibre-gl.css"; document.head.appendChild(k); }
+    await script("lib/maplibre-gl.js"); await script("lib/carte-outils.js");
+    await Promise.all(["data/poi.js", "data/haram-limites.js", "data/routes-hist.js", "carte-gl.js"].filter(f => !document.querySelector(`script[src$="${f}"]`)).map(script));
+    if (!window.carteGLPossible()) return null;
+    return cgl = window.creerCarteGL({ L, C, V, parId, esc, att, toast, lire, ecrire, dist, fmtKm, itin, HARAM, INIT, COURT, puce, RACINE, arabe, vignette, distHaram });
+  } catch (e) { console.warn("Carte vectorielle indisponible", e); return null; }
+})());
+const carteLeaflet = () => { $("#v-carte").classList.add("lf"); initCarte(); setTimeout(() => { map.invalidateSize(); if (aFaire) { const f = aFaire; aFaire = null; f(); } }, 60); };
+vue.carte = () => { chargerGL().then(g => { if (vueActive !== "carte") return; if (!g) return carteLeaflet(); g.vue(); if (aFaire) { const f = aFaire; aFaire = null; f(g); } }); };
+const voirSurCarte = l => { aFaire = g => g ? g.voirLieu(l) : (mVille = l.ville, mCat = "", majCarte(), map.setView([l.lat, l.lng], l.ville === "excursion" ? 13 : 17, { animate: false }), choisir(l.id)); location.hash = "#carte"; };
+const voirResto = r => { aFaire = g => g ? g.voirResto(r) : (initRestos(), restoOn = true, restoCouche.addTo(map), choisir(null), majCarte(), map.setView([r.lat, r.lng], 18, { animate: false }), r.m.openPopup()); location.hash = "#carte"; };
 
 /* ---------- fiche d'un lieu ---------- */
 let petites = [];
