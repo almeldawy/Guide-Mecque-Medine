@@ -1,0 +1,32 @@
+Installation de l'APK : OK
+L'application démarre : OK
+Les fiches sont chargées (91 lieux) : OK
+Accueil : entrées et lieux à ne pas manquer : OK
+Style Google (Material) et polices locales appliqués : OK
+Numéro de version inscrit (détection des mises à jour) : OK
+Mise à jour : la fenêtre de proposition s'affiche (connexion à GitHub) : OK
+En-tête et menu entiers, rien ne déborde : OK
+Plein écran : barres du téléphone masquées : OK
+Réglages : thème sombre appliqué : OK
+Réglages : retour au thème automatique : OK
+Carte vectorielle (MapLibre, WebGL) affichée : OK
+Carte : repères et regroupements affichés : OK
+Carte : plan hors connexion dessiné (PMTiles intégrés) : OK
+Carte : aucun bouton n'en recouvre un autre : OK
+Carte : itinéraire à pied calculé sans connexion : OK
+Carte : la vue se cadre sur l'itinéraire : OK
+Carte : route de l'Hégire animée : OK
+Fiche : textes arabes en blocs séparés : OK
+Fiche : photo affichée (depuis l'APK) : OK
+Fiche : auteur et licence de la photo indiqués : OK
+Écran maintenu allumé pendant la lecture : OK
+Parcours : étapes affichées : OK
+Anecdotes : les 180 sont là : OK
+Guide : chronologie affichée : OK
+Guide : horaires des prières affichés : OK
+Prières : compte à rebours et courbe de l'année : OK
+Date hégirienne correcte : OK
+ʿUmra : le compteur avance : OK
+ʿUmra : compteur gardé après fermeture de l'application : OK
+Aucun plantage dans le journal Android : OK
+Résultat : 31 réussis, 0 échecs

@@ -1,0 +1,25 @@
+  mCurrentFocus=Window{37706b4 u0 fr.almeldawy.guidemecquemedine/fr.almeldawy.guidemecquemedine.MainActivity}
+        InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        InsetsSource id=387e0000 type=statusBars frame=[0,0][320,24] visible=false flags= insetsRoundedCornerFrame=false
+        InsetsSource id=387e0005 type=mandatorySystemGestures frame=[0,0][320,24] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSource id=387e0006 type=tappableElement frame=[0,0][320,24] visible=true flags= insetsRoundedCornerFrame=false
+        InsetsSourceControl: {3 mType=ime mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0}}
+        InsetsSourceControl: {387e0000 mType=statusBars initiallyVisible mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=24, right=0, bottom=0}}
+    InsetsSourceProviders:
+      InsetsSourceProvider
+        mSource=InsetsSource id=387e0006 type=tappableElement frame=[0,0][320,24] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=387e0005 type=mandatorySystemGestures frame=[0,0][320,24] visible=true flags= insetsRoundedCornerFrame=false
+      InsetsSourceProvider
+        mSource=InsetsSource id=387e0000 type=statusBars frame=[0,0][320,24] visible=false flags= insetsRoundedCornerFrame=false
+        mControl=InsetsSourceControl mId=387e0000 mType=statusBars mLeash=Surface(name=Surface(name=8967444 StatusBar)/@0xf613ee6 - animation-leash of insets_animation)/@0x19860c mInitiallyVisible=true mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=24, right=0, bottom=0} mSkipAnimationOnce=false
+      ImeInsetsSourceProvider
+        mSource=InsetsSource id=3 type=ime frame=[0,0][0,0] visible=false flags= insetsRoundedCornerFrame=false
+        mControl=InsetsSourceControl mId=3 mType=ime mLeash=Surface(name=Surface(name=fa88d49 InputMethod)/@0xf2df36f - animation-leash of insets_animation)/@0xafdeb55 mInitiallyVisible=false mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
+        InsetsFrameProvider: {id=#387e0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=24, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#387e0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=24, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#387e0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=24, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#387e0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=24, right=0, bottom=0}}
+            InsetsFrameProvider: {id=#387e0000, index=0, type=statusBars, source=FRAME, flags=[], insetsSize=Insets{left=0, top=24, right=0, bottom=0}}
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@ddef6f8
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@2fee7d1
